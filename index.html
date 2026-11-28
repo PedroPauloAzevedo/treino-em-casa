@@ -53,6 +53,7 @@
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* vale também para os blocos "só com JS" */
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--barra) + 8px); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
@@ -118,9 +119,40 @@ main {
 /* ---------- itens do dia (checklist nativo) ---------- */
 .item { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); margin: 12px 0; padding: 14px; }
 .item h3 { display: flex; gap: 4px 8px; align-items: baseline; flex-wrap: wrap; margin: 0; }
-/* Cabeçalho do cartão: título e dose à esquerda, "Feito" à direita (sem rolar até o fim do cartão). */
-.item .cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.item .cab h3 { flex: 1 1 auto; min-width: 0; }
+/* Cabeçalho do cartão: título e dose à esquerda, "Feito" à direita (sem rolar até o fim do cartão).
+   O cartão é um <details>: fechado mostra só o cabeçalho; toque no título abre; marcar "Feito" fecha (com JS). */
+.item .cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.item .cab h3 { flex: 1 1 auto; min-width: 0; display: block; }
+.item .cab h3 .dose, .item .cab h3 .selo { display: inline-block; }
+details.item { padding: 0; }
+details.item > summary { list-style: none; cursor: pointer; padding: 10px 12px 10px 14px; min-height: 64px; color: var(--texto); font-weight: 400; margin: 0; }
+details.item > summary::-webkit-details-marker { display: none; }
+details.item > summary h3::before {
+  content: "▸"; display: inline-block; width: 1em; color: var(--suave); transition: transform .15s;
+}
+details.item[open] > summary h3::before { transform: rotate(90deg); }
+details.item[open] > summary { border-bottom: 1px solid var(--linha); }
+details.item > :not(summary) { margin-left: 14px; margin-right: 14px; }
+details.item > :last-child { margin-bottom: 14px; }
+details.item > .ex-corpo, details.item > p { margin-top: 12px; }
+.selo { font-size: .78rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--estabilizador); color: #2b2100; }
+.sugestao { background: var(--destaque-claro); border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
+.sugestao .opcao { margin: 8px 0; }
+.sugestao .opcao .botao { width: 100%; text-align: left; padding: 8px 12px; min-height: 48px; }
+.variacao { border-left: 4px solid var(--destaque); padding: 6px 0 6px 12px; margin-top: 12px; }
+.nota, .material { color: var(--suave); font-size: .92rem; }
+.alerta { color: var(--alerta); }
+.trocar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; }
+.trocar select { flex: 1 1 220px; }
+button.botao.discreto { background: transparent; border-color: transparent; color: var(--suave); }
+ul.progresso { margin: 6px 0; padding-left: 1.2em; }
+.fase { font-size: 1.05rem; }
+/* Caixa "Como ler as cores" recolhida */
+details.recolhivel > summary { list-style: none; }
+details.recolhivel > summary::-webkit-details-marker { display: none; }
+details.recolhivel > summary h2 { margin: 0; font-size: 1.15rem; }
+details.recolhivel > summary h2::before { content: "▸ "; color: var(--suave); }
+details.recolhivel[open] > summary h2::before { content: "▾ "; }
 .num { color: var(--suave); font-weight: 700; }
 .dose { font-weight: 600; color: var(--destaque); font-size: .95rem; }
 .feito {
@@ -232,7 +264,7 @@ select { min-height: 44px; font: inherit; padding: 0 8px; border-radius: 10px; b
     <a href="#dia-sexta" aria-label="Sexta">Sex</a>
     <a href="#dia-sabado" aria-label="Sábado">Sáb</a>
     <a href="#dia-domingo" aria-label="Domingo">Dom</a>
-    <a href="#progressao">Semanas</a>
+    <a href="#progresso">Progresso</a>
     <a href="#seguranca">Segurança</a>
   </nav>
 </div>
@@ -244,13 +276,42 @@ select { min-height: 44px; font: inherit; padding: 0 8px; border-radius: 10px; b
   Toque no dia na barra acima. Marque o que fizer; o progresso fica só neste aparelho.</p>
   <p><button type="button" class="botao" id="tela-ligada" aria-pressed="false" hidden>Manter tela ligada</button></p>
 </header>
-<div class="cartao aviso"><p><strong>Antes de começar:</strong> pare se sentir dor aguda, tontura, dor no peito,
-falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Segurança</a>.</p></div>
+
+<section class="secao" id="progresso">
+  <h2>Meu progresso</h2>
+  <div class="cartao">
+    <div class="so-js" data-progresso aria-live="polite"></div>
+    <details>
+      <summary>Como a progressão funciona</summary>
+      <p>Uma <strong>semana cumprida</strong> tem 2 dias de força concluídos e pelo menos
+      3 caminhadas marcadas. A fase muda pelas semanas cumpridas, não pelo calendário. A cada fase
+      as doses e o tempo de caminhada aumentam; quando um exercício fica fácil, o app sugere um nível novo ou uma
+      variação. Com dor ou cansaço fora do normal, segure a fase.</p>
+      <table class="tabela">
+        <thead><tr><th scope="col">Período</th><th scope="col">Força</th><th scope="col">Caminhada</th><th scope="col">Tempo</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Semanas 1–2</th>
+<td data-rotulo="Força">1–2 séries, segunda e quinta; reduzir a 1 se necessário</td><td data-rotulo="Caminhada">10–25 min conforme a ficha; domingo opcional</td>
+<td data-rotulo="Tempo">20–45 min nos dias ativos</td></tr>
+<tr><th scope="row">Semanas 3–4</th>
+<td data-rotulo="Força">2 séries conforme tolerância</td><td data-rotulo="Caminhada">20–25 min em 5–6 dias, dias leves mantidos</td>
+<td data-rotulo="Tempo">30–50 min</td></tr>
+<tr><th scope="row">Semanas 5–8</th>
+<td data-rotulo="Força">2 séries; progressão para 10–12 repetições quando apropriado; prancha 15–25 s; bird dog/dead bug 6–8 por lado; terceira sessão opcional (seg/qua/sex alternando A/B) somente se recuperado</td><td data-rotulo="Caminhada">25–30 min em 5 dias</td>
+<td data-rotulo="Tempo">Até 50–55 min</td></tr>
+<tr><th scope="row">Semanas 9–12</th>
+<td data-rotulo="Força">2–3 séries quando toleradas, alternando A/B em dias não consecutivos; aumentar uma variável por vez</td><td data-rotulo="Caminhada">Avançar até 150 min moderados semanais, por exemplo 30 min × 5; somar os minutos reais</td>
+<td data-rotulo="Tempo">Até 60 min/dia</td></tr></tbody>
+      </table>
+      <ul><li>Meta geral: 150 minutos/semana de atividade moderada e 2 ou mais dias de força. Caminhada leve é útil, mas não conta automaticamente como moderada.</li><li>Não avançar pelo calendário se houver fadiga ou dor. Não compensar sessões perdidas.</li><li>Não fazer dieta de emagrecimento: manter energia e proteína suficientes e sono regular. Baixo peso importante, perda involuntária, fadiga incomum ou condição clínica conhecida pedem avaliação antes de intensificar.</li><li>Não prender a respiração nem forçar alongamentos. Não treinar até a falha. Cadeiras e apoios firmes e antiderrapantes.</li></ul>
+    </details>
+  </div>
+</section>
 <div class="cartao"><h2>Regras de todos os dias</h2><ul><li>Todos os dias começam com caminhada leve (ou descanso no domingo).</li><li>Nos dias de força, a caminhada pode ser dividida: aquecimento antes e o restante depois.</li><li>Pausas de 60–90 s entre séries; termine cada série com 2–3 repetições em reserva.</li><li>Alongar sem dor.</li><li>Teste da fala na caminhada: você deve conseguir conversar.</li><li>A duração é um teto flexível; não precisa ser preenchida.</li></ul></div>
 
 <section class="secao" id="cores">
-  <h2>Como ler as cores</h2>
-  <div class="cartao">
+  <details class="cartao recolhivel">
+    <summary><h2>Como ler as cores</h2></summary>
     <ul class="musculos"><li style="--c:#C64940">Principal</li><li style="--c:#DB873B">Auxiliar</li><li style="--c:#E3B23C">Estabilizador</li><li style="--c:#397DBA">Alongado</li></ul>
     <p>Do amarelo ao vermelho: quanto mais quente, mais o músculo participa do movimento. <strong>Principal</strong>
     (vermelho) produz o movimento; <strong>auxiliar</strong> (laranja) ajuda; <strong>estabilizador</strong> (amarelo)
@@ -258,10 +319,10 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <p class="rodape">As cores são didáticas, baseadas em anatomia funcional. Não são medição de atividade muscular
     (eletromiografia) e a cor não muda com o esforço. O boneco é um modelo 3D simplificado, em cinza, sem roupa e sem
     detalhes íntimos, para destacar os músculos.</p>
-  </div>
+  </details>
 </section>
 
-<section class="dia secao" id="dia-segunda" aria-labelledby="titulo-segunda">
+<section class="dia secao" id="dia-segunda" data-dia="segunda" aria-labelledby="titulo-segunda">
   <header>
     <h2 id="titulo-segunda">Segunda</h2>
     <span class="etiqueta">Força A</span>
@@ -269,18 +330,21 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   <p class="resumo-dia">Duração aproximada: 30–45 min (teto flexível). 7 exercícios.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
-<article class="item" id="segunda-caminhada">
-  <div class="cab">
-    <h3><span class="num">0.</span> Caminhada leve <span class="dose">10–15 min</span></h3>
+<details class="item" id="segunda-caminhada" data-ex="caminhada">
+  <summary class="cab">
+    <h3><span class="num">0.</span> Caminhada leve <span class="dose" data-dose>10–15 min</span></h3>
     <label class="feito"><input type="checkbox" data-chave="segunda:caminhada"> Feito</label>
-  </div>
+  </summary>
   <p>Intensidade leve: você consegue conversar (teste da fala). Em dia de força, pode dividir: parte antes como aquecimento, o restante depois.</p>
-</article>
-<article class="item" id="segunda-squat">
-  <div class="cab">
-    <h3><span class="num">1.</span> Sentar e levantar <span class="dose">1–2 × 8–10</span></h3>
+</details>
+<details class="item" id="segunda-squat" data-ex="squat">
+  <summary class="cab">
+    <h3><span class="num">1.</span> <span data-nome>Sentar e levantar</span> <span class="dose" data-dose>1–2 × 8–10</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="segunda:squat"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-squat" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de sentar e levantar. Fases: Em pé, pés na largura do quadril; Inspire: quadril para trás e para baixo; Toque leve no assento; Expire: empurre o chão e levante; Em pé. Em destaque como principal: Glúteo máximo, Quadríceps (reto femoral), Quadríceps (vasto lateral), Quadríceps (vasto medial). Em destaque como auxiliar: Isquiotibiais (bíceps femoral), Isquiotibiais (semitendíneo/semimembranáceo). Em destaque como estabilizador: Reto abdominal, Oblíquo externo, Eretores da espinha."></div></div>
     <div>
@@ -301,12 +365,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Pernas e glúteos; sustentação do corpo.</p>
     <p class="regioes"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="segunda-push">
-  <div class="cab">
-    <h3><span class="num">2.</span> Flexão na parede <span class="dose">1–2 × 6–10</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="segunda-push" data-ex="push">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Flexão na parede</span> <span class="dose" data-dose>1–2 × 6–10</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="segunda:push"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-push" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, levemente de frente, de flexão na parede. Fases: Mãos na parede, corpo alinhado; Inspire: dobre os cotovelos e aproxime o peito; Pausa breve; Expire: empurre a parede; Volte alinhado. Em destaque como principal: Peitoral maior, Tríceps braquial. Em destaque como auxiliar: Deltoide anterior. Em destaque como estabilizador: Reto abdominal, Oblíquo externo."></div></div>
     <div>
@@ -327,12 +395,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Peito, ombros e braços; suporte do peso corporal.</p>
     <p class="regioes"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="segunda-bridge">
-  <div class="cab">
-    <h3><span class="num">3.</span> Elevação pélvica <span class="dose">1–2 × 10–12</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="segunda-bridge" data-ex="bridge">
+  <summary class="cab">
+    <h3><span class="num">3.</span> <span data-nome>Elevação pélvica</span> <span class="dose" data-dose>1–2 × 10–12</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="segunda:bridge"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-bridge" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de elevação pélvica. Fases: Posição inicial; Expire e eleve o quadril; Sustente 1 segundo; Inspire e desça devagar; Relaxe. Em destaque como principal: Glúteo máximo. Em destaque como auxiliar: Isquiotibiais (bíceps femoral), Isquiotibiais (semitendíneo/semimembranáceo). Em destaque como estabilizador: Reto abdominal, Oblíquo externo, Eretores da espinha."></div></div>
     <div>
@@ -353,12 +425,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Glúteos e controle do quadril.</p>
     <p class="regioes"><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851?s=11" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="segunda-bird">
-  <div class="cab">
-    <h3><span class="num">4.</span> Bird dog (quatro apoios) <span class="dose">1–2 × 5–6 por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="segunda-bird" data-ex="bird">
+  <summary class="cab">
+    <h3><span class="num">4.</span> <span data-nome>Bird dog (quatro apoios)</span> <span class="dose" data-dose>1–2 × 5–6 por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="segunda:bird"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-bird" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de bird dog (quatro apoios). Fases: Quatro apoios, coluna neutra; Expire: estenda braço direito e perna esquerda; Sustente 2 s, quadril nivelado; Inspire: volte devagar; Depois, troque de lado. Em destaque como principal: Glúteo máximo, Eretores da espinha, Oblíquo externo. Em destaque como auxiliar: Deltoide anterior, Deltoide lateral, Isquiotibiais (bíceps femoral), Isquiotibiais (semitendíneo/semimembranáceo). Em destaque como estabilizador: Reto abdominal."></div></div>
     <div>
@@ -379,12 +455,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Estabilidade do tronco, equilíbrio e coordenação.</p>
     <p class="regioes"><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851?s=11" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="segunda-row">
-  <div class="cab">
-    <h3><span class="num">5.</span> Remada com mochila <span class="dose">1–2 × 8 por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="segunda-row" data-ex="row">
+  <summary class="cab">
+    <h3><span class="num">5.</span> <span data-nome>Remada com mochila</span> <span class="dose" data-dose>1–2 × 8 por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="segunda:row"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-row" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, por trás e de cima, de remada com mochila. Fases: Tronco inclinado, costas retas; Expire: puxe o cotovelo para trás e para cima; Aproxime as escápulas por 1 s; Inspire: baixe com controle; Braço estendido; troque de lado na série. Em destaque como principal: Grande dorsal, Romboides e trapézio médio. Em destaque como auxiliar: Bíceps braquial, Deltoide posterior. Em destaque como estabilizador: Eretores da espinha, Oblíquo externo."></div></div>
     <div>
@@ -405,12 +485,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Costas e braços; equilibra o trabalho das flexões.</p>
     <p class="regioes"><a href="https://www.nasm.org/workout-exercise-guidance" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="segunda-hip">
-  <div class="cab">
-    <h3><span class="num">6.</span> Alongamento do flexor do quadril <span class="dose">20–30 s por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="segunda-hip" data-ex="hip">
+  <summary class="cab">
+    <h3><span class="num">6.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20–30 s por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="segunda:hip"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-hip" data-anim role="img" aria-label="Animação 3D, vista 3/4 esquerda, de frente, de alongamento do flexor do quadril. Fases: Ajoelhe, tronco ereto; Encaixe a pelve: contraia o glúteo de trás; Avance o quadril um pouco; Sustente 20–30 s respirando; Volte devagar e troque de lado. Em destaque como alongado: Flexores do quadril (iliopsoas), Quadríceps (reto femoral). Em destaque como estabilizador: Glúteo máximo."></div></div>
     <div>
@@ -431,12 +515,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da frente do quadril.</p>
     <p class="regioes"><a href="https://www.hss.edu/health-library/move-better/hip-flexor-stretch" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="segunda-breath">
-  <div class="cab">
-    <h3><span class="num">7.</span> Respiração diafragmática <span class="dose">3–5 min</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="segunda-breath" data-ex="breath">
+  <summary class="cab">
+    <h3><span class="num">7.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3–5 min</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="segunda:breath"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-breath" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de respiração diafragmática. Fases: Inspire pelo nariz: a barriga sobe; Expire devagar, sem forçar: a barriga desce. Em destaque como principal: Diafragma (esquema)."></div></div>
     <div>
@@ -457,11 +545,12 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento e consciência respiratória.</p>
     <p class="regioes"><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
+  <div class="so-js" data-trocar hidden></div>
+</details>
   <p class="so-js"><button type="button" class="botao" data-reiniciar>Reiniciar segunda</button></p>
   <p><a class="topo" href="#inicio">↑ Voltar ao início</a></p>
 </section>
-<section class="dia secao" id="dia-terca" aria-labelledby="titulo-terca">
+<section class="dia secao" id="dia-terca" data-dia="terca" aria-labelledby="titulo-terca">
   <header>
     <h2 id="titulo-terca">Terça</h2>
     <span class="etiqueta">Caminhada + mobilidade</span>
@@ -469,18 +558,21 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   <p class="resumo-dia">Duração aproximada: 30–40 min (teto flexível). 6 exercícios.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
-<article class="item" id="terca-caminhada">
-  <div class="cab">
-    <h3><span class="num">0.</span> Caminhada leve <span class="dose">15–20 min</span></h3>
+<details class="item" id="terca-caminhada" data-ex="caminhada">
+  <summary class="cab">
+    <h3><span class="num">0.</span> Caminhada leve <span class="dose" data-dose>15–20 min</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:caminhada"> Feito</label>
-  </div>
+  </summary>
   <p>Intensidade leve: você consegue conversar (teste da fala). Em dia de força, pode dividir: parte antes como aquecimento, o restante depois.</p>
-</article>
-<article class="item" id="terca-cat">
-  <div class="cab">
-    <h3><span class="num">1.</span> Gato-vaca <span class="dose">6–10 movimentos</span></h3>
+</details>
+<details class="item" id="terca-cat" data-ex="cat">
+  <summary class="cab">
+    <h3><span class="num">1.</span> <span data-nome>Gato-vaca</span> <span class="dose" data-dose>6–10 movimentos</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:cat"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-cat" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de gato-vaca. Fases: Quatro apoios, coluna neutra; Expire: arredonde as costas; Inspire: volte e deixe a barriga descer; Volte ao neutro. Em destaque como auxiliar: Reto abdominal, Oblíquo externo. Em destaque como alongado: Eretores da espinha."></div></div>
     <div>
@@ -501,12 +593,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da coluna e da pelve.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="terca-hip">
-  <div class="cab">
-    <h3><span class="num">2.</span> Alongamento do flexor do quadril <span class="dose">20–30 s por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="terca-hip" data-ex="hip">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20–30 s por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:hip"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-hip" data-anim role="img" aria-label="Animação 3D, vista 3/4 esquerda, de frente, de alongamento do flexor do quadril. Fases: Ajoelhe, tronco ereto; Encaixe a pelve: contraia o glúteo de trás; Avance o quadril um pouco; Sustente 20–30 s respirando; Volte devagar e troque de lado. Em destaque como alongado: Flexores do quadril (iliopsoas), Quadríceps (reto femoral). Em destaque como estabilizador: Glúteo máximo."></div></div>
     <div>
@@ -527,12 +623,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da frente do quadril.</p>
     <p class="regioes"><a href="https://www.hss.edu/health-library/move-better/hip-flexor-stretch" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="terca-butterfly">
-  <div class="cab">
-    <h3><span class="num">3.</span> Alongamento borboleta <span class="dose">20–30 s</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="terca-butterfly" data-ex="butterfly">
+  <summary class="cab">
+    <h3><span class="num">3.</span> <span data-nome>Alongamento borboleta</span> <span class="dose" data-dose>20–30 s</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:butterfly"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-butterfly" data-anim role="img" aria-label="Animação 3D, vista de frente, levemente pela esquerda e de cima, de alongamento borboleta. Fases: Sente com as solas dos pés juntas; Deixe os joelhos abrirem para os lados; Sustente 20–30 s respirando; Volte devagar. Em destaque como alongado: Adutores. Em destaque como estabilizador: Eretores da espinha."></div></div>
     <div>
@@ -553,12 +653,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da parte interna das coxas.</p>
     <p class="regioes"><a href="https://www.nasm.org/workout-exercise-guidance" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="terca-child">
-  <div class="cab">
-    <h3><span class="num">4.</span> Postura da criança <span class="dose">20–40 s</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="terca-child" data-ex="child">
+  <summary class="cab">
+    <h3><span class="num">4.</span> <span data-nome>Postura da criança</span> <span class="dose" data-dose>20–40 s</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:child"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-child" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de postura da criança. Fases: Quatro apoios, mãos um pouco à frente; Leve o quadril em direção aos calcanhares; Relaxe e respire 20–40 s; Volte devagar. Em destaque como alongado: Eretores da espinha, Grande dorsal, Glúteo máximo."></div></div>
     <div>
@@ -579,12 +683,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento de costas e quadril.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="terca-calf">
-  <div class="cab">
-    <h3><span class="num">5.</span> Alongamento de panturrilha <span class="dose">20–30 s por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="terca-calf" data-ex="calf">
+  <summary class="cab">
+    <h3><span class="num">5.</span> <span data-nome>Alongamento de panturrilha</span> <span class="dose" data-dose>20–30 s por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:calf"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-calf" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, levemente por trás, de alongamento de panturrilha. Fases: Mãos na parede, pé esquerdo atrás; Dobre o joelho da frente e leve o corpo à frente; Sustente 20–30 s com o calcanhar no chão; Volte devagar e troque de lado. Em destaque como alongado: Gastrocnêmio."></div></div>
     <div>
@@ -605,12 +713,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade do tornozelo para a caminhada.</p>
     <p class="regioes"><a href="https://www.nhs.uk/live-well/exercise/flexibility-exercises/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="terca-breath">
-  <div class="cab">
-    <h3><span class="num">6.</span> Respiração diafragmática <span class="dose">3–5 min</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="terca-breath" data-ex="breath">
+  <summary class="cab">
+    <h3><span class="num">6.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3–5 min</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:breath"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-breath" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de respiração diafragmática. Fases: Inspire pelo nariz: a barriga sobe; Expire devagar, sem forçar: a barriga desce. Em destaque como principal: Diafragma (esquema)."></div></div>
     <div>
@@ -631,11 +743,12 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento e consciência respiratória.</p>
     <p class="regioes"><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
+  <div class="so-js" data-trocar hidden></div>
+</details>
   <p class="so-js"><button type="button" class="botao" data-reiniciar>Reiniciar terça</button></p>
   <p><a class="topo" href="#inicio">↑ Voltar ao início</a></p>
 </section>
-<section class="dia secao" id="dia-quarta" aria-labelledby="titulo-quarta">
+<section class="dia secao" id="dia-quarta" data-dia="quarta" aria-labelledby="titulo-quarta">
   <header>
     <h2 id="titulo-quarta">Quarta</h2>
     <span class="etiqueta">Recuperação ativa</span>
@@ -643,18 +756,21 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   <p class="resumo-dia">Duração aproximada: 20–30 min (teto flexível). 3 exercícios.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
-<article class="item" id="quarta-caminhada">
-  <div class="cab">
-    <h3><span class="num">0.</span> Caminhada leve <span class="dose">10–15 min</span></h3>
+<details class="item" id="quarta-caminhada" data-ex="caminhada">
+  <summary class="cab">
+    <h3><span class="num">0.</span> Caminhada leve <span class="dose" data-dose>10–15 min</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quarta:caminhada"> Feito</label>
-  </div>
+  </summary>
   <p>Intensidade leve: você consegue conversar (teste da fala). Em dia de força, pode dividir: parte antes como aquecimento, o restante depois.</p>
-</article>
-<article class="item" id="quarta-cat">
-  <div class="cab">
-    <h3><span class="num">1.</span> Gato-vaca <span class="dose">6–10 movimentos</span></h3>
+</details>
+<details class="item" id="quarta-cat" data-ex="cat">
+  <summary class="cab">
+    <h3><span class="num">1.</span> <span data-nome>Gato-vaca</span> <span class="dose" data-dose>6–10 movimentos</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quarta:cat"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-cat" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de gato-vaca. Fases: Quatro apoios, coluna neutra; Expire: arredonde as costas; Inspire: volte e deixe a barriga descer; Volte ao neutro. Em destaque como auxiliar: Reto abdominal, Oblíquo externo. Em destaque como alongado: Eretores da espinha."></div></div>
     <div>
@@ -675,12 +791,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da coluna e da pelve.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="quarta-child">
-  <div class="cab">
-    <h3><span class="num">2.</span> Postura da criança <span class="dose">20–40 s</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quarta-child" data-ex="child">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Postura da criança</span> <span class="dose" data-dose>20–40 s</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quarta:child"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-child" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de postura da criança. Fases: Quatro apoios, mãos um pouco à frente; Leve o quadril em direção aos calcanhares; Relaxe e respire 20–40 s; Volte devagar. Em destaque como alongado: Eretores da espinha, Grande dorsal, Glúteo máximo."></div></div>
     <div>
@@ -701,12 +821,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento de costas e quadril.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="quarta-breath">
-  <div class="cab">
-    <h3><span class="num">3.</span> Respiração diafragmática <span class="dose">3–5 min</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quarta-breath" data-ex="breath">
+  <summary class="cab">
+    <h3><span class="num">3.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3–5 min</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quarta:breath"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-breath" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de respiração diafragmática. Fases: Inspire pelo nariz: a barriga sobe; Expire devagar, sem forçar: a barriga desce. Em destaque como principal: Diafragma (esquema)."></div></div>
     <div>
@@ -727,11 +851,12 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento e consciência respiratória.</p>
     <p class="regioes"><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
+  <div class="so-js" data-trocar hidden></div>
+</details>
   <p class="so-js"><button type="button" class="botao" data-reiniciar>Reiniciar quarta</button></p>
   <p><a class="topo" href="#inicio">↑ Voltar ao início</a></p>
 </section>
-<section class="dia secao" id="dia-quinta" aria-labelledby="titulo-quinta">
+<section class="dia secao" id="dia-quinta" data-dia="quinta" aria-labelledby="titulo-quinta">
   <header>
     <h2 id="titulo-quinta">Quinta</h2>
     <span class="etiqueta">Força B</span>
@@ -739,18 +864,21 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   <p class="resumo-dia">Duração aproximada: 30–45 min (teto flexível). 7 exercícios.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
-<article class="item" id="quinta-caminhada">
-  <div class="cab">
-    <h3><span class="num">0.</span> Caminhada leve <span class="dose">10–15 min</span></h3>
+<details class="item" id="quinta-caminhada" data-ex="caminhada">
+  <summary class="cab">
+    <h3><span class="num">0.</span> Caminhada leve <span class="dose" data-dose>10–15 min</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:caminhada"> Feito</label>
-  </div>
+  </summary>
   <p>Intensidade leve: você consegue conversar (teste da fala). Em dia de força, pode dividir: parte antes como aquecimento, o restante depois.</p>
-</article>
-<article class="item" id="quinta-squat">
-  <div class="cab">
-    <h3><span class="num">1.</span> Sentar e levantar <span class="dose">1–2 × 8–10</span></h3>
+</details>
+<details class="item" id="quinta-squat" data-ex="squat">
+  <summary class="cab">
+    <h3><span class="num">1.</span> <span data-nome>Sentar e levantar</span> <span class="dose" data-dose>1–2 × 8–10</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:squat"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-squat" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de sentar e levantar. Fases: Em pé, pés na largura do quadril; Inspire: quadril para trás e para baixo; Toque leve no assento; Expire: empurre o chão e levante; Em pé. Em destaque como principal: Glúteo máximo, Quadríceps (reto femoral), Quadríceps (vasto lateral), Quadríceps (vasto medial). Em destaque como auxiliar: Isquiotibiais (bíceps femoral), Isquiotibiais (semitendíneo/semimembranáceo). Em destaque como estabilizador: Reto abdominal, Oblíquo externo, Eretores da espinha."></div></div>
     <div>
@@ -771,12 +899,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Pernas e glúteos; sustentação do corpo.</p>
     <p class="regioes"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="quinta-push">
-  <div class="cab">
-    <h3><span class="num">2.</span> Flexão na parede <span class="dose">1–2 × 6–10</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quinta-push" data-ex="push">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Flexão na parede</span> <span class="dose" data-dose>1–2 × 6–10</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:push"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-push" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, levemente de frente, de flexão na parede. Fases: Mãos na parede, corpo alinhado; Inspire: dobre os cotovelos e aproxime o peito; Pausa breve; Expire: empurre a parede; Volte alinhado. Em destaque como principal: Peitoral maior, Tríceps braquial. Em destaque como auxiliar: Deltoide anterior. Em destaque como estabilizador: Reto abdominal, Oblíquo externo."></div></div>
     <div>
@@ -797,12 +929,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Peito, ombros e braços; suporte do peso corporal.</p>
     <p class="regioes"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="quinta-bridge">
-  <div class="cab">
-    <h3><span class="num">3.</span> Elevação pélvica <span class="dose">1–2 × 10–12</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quinta-bridge" data-ex="bridge">
+  <summary class="cab">
+    <h3><span class="num">3.</span> <span data-nome>Elevação pélvica</span> <span class="dose" data-dose>1–2 × 10–12</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:bridge"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-bridge" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de elevação pélvica. Fases: Posição inicial; Expire e eleve o quadril; Sustente 1 segundo; Inspire e desça devagar; Relaxe. Em destaque como principal: Glúteo máximo. Em destaque como auxiliar: Isquiotibiais (bíceps femoral), Isquiotibiais (semitendíneo/semimembranáceo). Em destaque como estabilizador: Reto abdominal, Oblíquo externo, Eretores da espinha."></div></div>
     <div>
@@ -823,12 +959,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Glúteos e controle do quadril.</p>
     <p class="regioes"><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851?s=11" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="quinta-dead">
-  <div class="cab">
-    <h3><span class="num">4.</span> Dead bug simplificado <span class="dose">1–2 × 5–6 por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quinta-dead" data-ex="dead">
+  <summary class="cab">
+    <h3><span class="num">4.</span> <span data-nome>Dead bug simplificado</span> <span class="dose" data-dose>1–2 × 5–6 por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:dead"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-dead" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de dead bug simplificado. Fases: Braços para o teto, joelhos a 90°; Expire: abaixe o calcanhar esquerdo devagar; Toque leve, lombar parada; Inspire: volte ao centro; Depois, alterne o lado. Em destaque como principal: Reto abdominal, Oblíquo externo. Em destaque como auxiliar: Flexores do quadril (iliopsoas), Quadríceps (reto femoral)."></div></div>
     <div>
@@ -849,12 +989,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Abdômen e controle do movimento das pernas.</p>
     <p class="regioes"><a href="https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/pelvic-health-core-and-diastasis-recti-abdominis-exercises" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="quinta-plank">
-  <div class="cab">
-    <h3><span class="num">5.</span> Prancha com joelhos <span class="dose">1–2 × 10–20 s</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quinta-plank" data-ex="plank">
+  <summary class="cab">
+    <h3><span class="num">5.</span> <span data-nome>Prancha com joelhos</span> <span class="dose" data-dose>1–2 × 10–20 s</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:plank"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-plank" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de prancha com joelhos. Fases: Antebraços e joelhos no chão; Eleve o quadril até alinhar ombros e joelhos; Sustente 10–20 s respirando; Desça devagar. Em destaque como principal: Reto abdominal, Oblíquo externo. Em destaque como auxiliar: Glúteo máximo, Deltoide anterior."></div></div>
     <div>
@@ -875,12 +1019,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Resistência abdominal e estabilidade do tronco.</p>
     <p class="regioes"><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851?s=11" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="quinta-row">
-  <div class="cab">
-    <h3><span class="num">6.</span> Remada com mochila <span class="dose">1–2 × 8 por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quinta-row" data-ex="row">
+  <summary class="cab">
+    <h3><span class="num">6.</span> <span data-nome>Remada com mochila</span> <span class="dose" data-dose>1–2 × 8 por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:row"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-row" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, por trás e de cima, de remada com mochila. Fases: Tronco inclinado, costas retas; Expire: puxe o cotovelo para trás e para cima; Aproxime as escápulas por 1 s; Inspire: baixe com controle; Braço estendido; troque de lado na série. Em destaque como principal: Grande dorsal, Romboides e trapézio médio. Em destaque como auxiliar: Bíceps braquial, Deltoide posterior. Em destaque como estabilizador: Eretores da espinha, Oblíquo externo."></div></div>
     <div>
@@ -901,12 +1049,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Costas e braços; equilibra o trabalho das flexões.</p>
     <p class="regioes"><a href="https://www.nasm.org/workout-exercise-guidance" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="quinta-breath">
-  <div class="cab">
-    <h3><span class="num">7.</span> Respiração diafragmática <span class="dose">3–5 min</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quinta-breath" data-ex="breath">
+  <summary class="cab">
+    <h3><span class="num">7.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3–5 min</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:breath"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-breath" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de respiração diafragmática. Fases: Inspire pelo nariz: a barriga sobe; Expire devagar, sem forçar: a barriga desce. Em destaque como principal: Diafragma (esquema)."></div></div>
     <div>
@@ -927,11 +1079,12 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento e consciência respiratória.</p>
     <p class="regioes"><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
+  <div class="so-js" data-trocar hidden></div>
+</details>
   <p class="so-js"><button type="button" class="botao" data-reiniciar>Reiniciar quinta</button></p>
   <p><a class="topo" href="#inicio">↑ Voltar ao início</a></p>
 </section>
-<section class="dia secao" id="dia-sexta" aria-labelledby="titulo-sexta">
+<section class="dia secao" id="dia-sexta" data-dia="sexta" aria-labelledby="titulo-sexta">
   <header>
     <h2 id="titulo-sexta">Sexta</h2>
     <span class="etiqueta">Caminhada + mobilidade</span>
@@ -939,18 +1092,21 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   <p class="resumo-dia">Duração aproximada: 30–40 min (teto flexível). 6 exercícios.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
-<article class="item" id="sexta-caminhada">
-  <div class="cab">
-    <h3><span class="num">0.</span> Caminhada leve <span class="dose">15–20 min</span></h3>
+<details class="item" id="sexta-caminhada" data-ex="caminhada">
+  <summary class="cab">
+    <h3><span class="num">0.</span> Caminhada leve <span class="dose" data-dose>15–20 min</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:caminhada"> Feito</label>
-  </div>
+  </summary>
   <p>Intensidade leve: você consegue conversar (teste da fala). Em dia de força, pode dividir: parte antes como aquecimento, o restante depois.</p>
-</article>
-<article class="item" id="sexta-cat">
-  <div class="cab">
-    <h3><span class="num">1.</span> Gato-vaca <span class="dose">6–10 movimentos</span></h3>
+</details>
+<details class="item" id="sexta-cat" data-ex="cat">
+  <summary class="cab">
+    <h3><span class="num">1.</span> <span data-nome>Gato-vaca</span> <span class="dose" data-dose>6–10 movimentos</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:cat"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-cat" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de gato-vaca. Fases: Quatro apoios, coluna neutra; Expire: arredonde as costas; Inspire: volte e deixe a barriga descer; Volte ao neutro. Em destaque como auxiliar: Reto abdominal, Oblíquo externo. Em destaque como alongado: Eretores da espinha."></div></div>
     <div>
@@ -971,12 +1127,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da coluna e da pelve.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sexta-hip">
-  <div class="cab">
-    <h3><span class="num">2.</span> Alongamento do flexor do quadril <span class="dose">20–30 s por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sexta-hip" data-ex="hip">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20–30 s por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:hip"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-hip" data-anim role="img" aria-label="Animação 3D, vista 3/4 esquerda, de frente, de alongamento do flexor do quadril. Fases: Ajoelhe, tronco ereto; Encaixe a pelve: contraia o glúteo de trás; Avance o quadril um pouco; Sustente 20–30 s respirando; Volte devagar e troque de lado. Em destaque como alongado: Flexores do quadril (iliopsoas), Quadríceps (reto femoral). Em destaque como estabilizador: Glúteo máximo."></div></div>
     <div>
@@ -997,12 +1157,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da frente do quadril.</p>
     <p class="regioes"><a href="https://www.hss.edu/health-library/move-better/hip-flexor-stretch" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sexta-butterfly">
-  <div class="cab">
-    <h3><span class="num">3.</span> Alongamento borboleta <span class="dose">20–30 s</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sexta-butterfly" data-ex="butterfly">
+  <summary class="cab">
+    <h3><span class="num">3.</span> <span data-nome>Alongamento borboleta</span> <span class="dose" data-dose>20–30 s</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:butterfly"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-butterfly" data-anim role="img" aria-label="Animação 3D, vista de frente, levemente pela esquerda e de cima, de alongamento borboleta. Fases: Sente com as solas dos pés juntas; Deixe os joelhos abrirem para os lados; Sustente 20–30 s respirando; Volte devagar. Em destaque como alongado: Adutores. Em destaque como estabilizador: Eretores da espinha."></div></div>
     <div>
@@ -1023,12 +1187,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da parte interna das coxas.</p>
     <p class="regioes"><a href="https://www.nasm.org/workout-exercise-guidance" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sexta-child">
-  <div class="cab">
-    <h3><span class="num">4.</span> Postura da criança <span class="dose">20–40 s</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sexta-child" data-ex="child">
+  <summary class="cab">
+    <h3><span class="num">4.</span> <span data-nome>Postura da criança</span> <span class="dose" data-dose>20–40 s</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:child"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-child" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de postura da criança. Fases: Quatro apoios, mãos um pouco à frente; Leve o quadril em direção aos calcanhares; Relaxe e respire 20–40 s; Volte devagar. Em destaque como alongado: Eretores da espinha, Grande dorsal, Glúteo máximo."></div></div>
     <div>
@@ -1049,12 +1217,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento de costas e quadril.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sexta-calf">
-  <div class="cab">
-    <h3><span class="num">5.</span> Alongamento de panturrilha <span class="dose">20–30 s por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sexta-calf" data-ex="calf">
+  <summary class="cab">
+    <h3><span class="num">5.</span> <span data-nome>Alongamento de panturrilha</span> <span class="dose" data-dose>20–30 s por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:calf"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-calf" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, levemente por trás, de alongamento de panturrilha. Fases: Mãos na parede, pé esquerdo atrás; Dobre o joelho da frente e leve o corpo à frente; Sustente 20–30 s com o calcanhar no chão; Volte devagar e troque de lado. Em destaque como alongado: Gastrocnêmio."></div></div>
     <div>
@@ -1075,12 +1247,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade do tornozelo para a caminhada.</p>
     <p class="regioes"><a href="https://www.nhs.uk/live-well/exercise/flexibility-exercises/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sexta-breath">
-  <div class="cab">
-    <h3><span class="num">6.</span> Respiração diafragmática <span class="dose">3–5 min</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sexta-breath" data-ex="breath">
+  <summary class="cab">
+    <h3><span class="num">6.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3–5 min</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:breath"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-breath" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de respiração diafragmática. Fases: Inspire pelo nariz: a barriga sobe; Expire devagar, sem forçar: a barriga desce. Em destaque como principal: Diafragma (esquema)."></div></div>
     <div>
@@ -1101,11 +1277,12 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento e consciência respiratória.</p>
     <p class="regioes"><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
+  <div class="so-js" data-trocar hidden></div>
+</details>
   <p class="so-js"><button type="button" class="botao" data-reiniciar>Reiniciar sexta</button></p>
   <p><a class="topo" href="#inicio">↑ Voltar ao início</a></p>
 </section>
-<section class="dia secao" id="dia-sabado" aria-labelledby="titulo-sabado">
+<section class="dia secao" id="dia-sabado" data-dia="sabado" aria-labelledby="titulo-sabado">
   <header>
     <h2 id="titulo-sabado">Sábado</h2>
     <span class="etiqueta">Resistência + mobilidade</span>
@@ -1113,18 +1290,21 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   <p class="resumo-dia">Duração aproximada: 30–45 min (teto flexível). 5 exercícios.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
-<article class="item" id="sabado-caminhada">
-  <div class="cab">
-    <h3><span class="num">0.</span> Caminhada leve <span class="dose">20–25 min</span></h3>
+<details class="item" id="sabado-caminhada" data-ex="caminhada">
+  <summary class="cab">
+    <h3><span class="num">0.</span> Caminhada leve <span class="dose" data-dose>20–25 min</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:caminhada"> Feito</label>
-  </div>
+  </summary>
   <p>Intensidade leve: você consegue conversar (teste da fala). Em dia de força, pode dividir: parte antes como aquecimento, o restante depois.</p>
-</article>
-<article class="item" id="sabado-cat">
-  <div class="cab">
-    <h3><span class="num">1.</span> Gato-vaca <span class="dose">6–10 movimentos</span></h3>
+</details>
+<details class="item" id="sabado-cat" data-ex="cat">
+  <summary class="cab">
+    <h3><span class="num">1.</span> <span data-nome>Gato-vaca</span> <span class="dose" data-dose>6–10 movimentos</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:cat"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-cat" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de gato-vaca. Fases: Quatro apoios, coluna neutra; Expire: arredonde as costas; Inspire: volte e deixe a barriga descer; Volte ao neutro. Em destaque como auxiliar: Reto abdominal, Oblíquo externo. Em destaque como alongado: Eretores da espinha."></div></div>
     <div>
@@ -1145,12 +1325,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da coluna e da pelve.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sabado-hip">
-  <div class="cab">
-    <h3><span class="num">2.</span> Alongamento do flexor do quadril <span class="dose">20–30 s por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sabado-hip" data-ex="hip">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20–30 s por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:hip"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-hip" data-anim role="img" aria-label="Animação 3D, vista 3/4 esquerda, de frente, de alongamento do flexor do quadril. Fases: Ajoelhe, tronco ereto; Encaixe a pelve: contraia o glúteo de trás; Avance o quadril um pouco; Sustente 20–30 s respirando; Volte devagar e troque de lado. Em destaque como alongado: Flexores do quadril (iliopsoas), Quadríceps (reto femoral). Em destaque como estabilizador: Glúteo máximo."></div></div>
     <div>
@@ -1171,12 +1355,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da frente do quadril.</p>
     <p class="regioes"><a href="https://www.hss.edu/health-library/move-better/hip-flexor-stretch" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sabado-butterfly">
-  <div class="cab">
-    <h3><span class="num">3.</span> Alongamento borboleta <span class="dose">20–30 s</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sabado-butterfly" data-ex="butterfly">
+  <summary class="cab">
+    <h3><span class="num">3.</span> <span data-nome>Alongamento borboleta</span> <span class="dose" data-dose>20–30 s</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:butterfly"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-butterfly" data-anim role="img" aria-label="Animação 3D, vista de frente, levemente pela esquerda e de cima, de alongamento borboleta. Fases: Sente com as solas dos pés juntas; Deixe os joelhos abrirem para os lados; Sustente 20–30 s respirando; Volte devagar. Em destaque como alongado: Adutores. Em destaque como estabilizador: Eretores da espinha."></div></div>
     <div>
@@ -1197,12 +1385,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade da parte interna das coxas.</p>
     <p class="regioes"><a href="https://www.nasm.org/workout-exercise-guidance" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sabado-calf">
-  <div class="cab">
-    <h3><span class="num">4.</span> Alongamento de panturrilha <span class="dose">20–30 s por lado</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sabado-calf" data-ex="calf">
+  <summary class="cab">
+    <h3><span class="num">4.</span> <span data-nome>Alongamento de panturrilha</span> <span class="dose" data-dose>20–30 s por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:calf"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-calf" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, levemente por trás, de alongamento de panturrilha. Fases: Mãos na parede, pé esquerdo atrás; Dobre o joelho da frente e leve o corpo à frente; Sustente 20–30 s com o calcanhar no chão; Volte devagar e troque de lado. Em destaque como alongado: Gastrocnêmio."></div></div>
     <div>
@@ -1223,12 +1415,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Mobilidade do tornozelo para a caminhada.</p>
     <p class="regioes"><a href="https://www.nhs.uk/live-well/exercise/flexibility-exercises/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="sabado-breath">
-  <div class="cab">
-    <h3><span class="num">5.</span> Respiração diafragmática <span class="dose">3–5 min</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sabado-breath" data-ex="breath">
+  <summary class="cab">
+    <h3><span class="num">5.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3–5 min</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:breath"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-breath" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de respiração diafragmática. Fases: Inspire pelo nariz: a barriga sobe; Expire devagar, sem forçar: a barriga desce. Em destaque como principal: Diafragma (esquema)."></div></div>
     <div>
@@ -1249,11 +1445,12 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento e consciência respiratória.</p>
     <p class="regioes"><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
+  <div class="so-js" data-trocar hidden></div>
+</details>
   <p class="so-js"><button type="button" class="botao" data-reiniciar>Reiniciar sábado</button></p>
   <p><a class="topo" href="#inicio">↑ Voltar ao início</a></p>
 </section>
-<section class="dia secao" id="dia-domingo" aria-labelledby="titulo-domingo">
+<section class="dia secao" id="dia-domingo" data-dia="domingo" aria-labelledby="titulo-domingo">
   <header>
     <h2 id="titulo-domingo">Domingo</h2>
     <span class="etiqueta">Descanso ativo (opcional)</span>
@@ -1261,18 +1458,21 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   <p class="resumo-dia">Duração aproximada: 0–25 min (teto flexível). 2 exercícios.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
-<article class="item" id="domingo-caminhada">
-  <div class="cab">
-    <h3><span class="num">0.</span> Caminhada leve <span class="dose">0–15 min (opcional)</span></h3>
+<details class="item" id="domingo-caminhada" data-ex="caminhada">
+  <summary class="cab">
+    <h3><span class="num">0.</span> Caminhada leve <span class="dose" data-dose>0–15 min (opcional)</span></h3>
     <label class="feito"><input type="checkbox" data-chave="domingo:caminhada"> Feito</label>
-  </div>
+  </summary>
   <p>Intensidade leve: você consegue conversar (teste da fala). Em dia de força, pode dividir: parte antes como aquecimento, o restante depois.</p>
-</article>
-<article class="item" id="domingo-child">
-  <div class="cab">
-    <h3><span class="num">1.</span> Postura da criança <span class="dose">20–40 s</span></h3>
+</details>
+<details class="item" id="domingo-child" data-ex="child">
+  <summary class="cab">
+    <h3><span class="num">1.</span> <span data-nome>Postura da criança</span> <span class="dose" data-dose>20–40 s</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="domingo:child"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-child" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de postura da criança. Fases: Quatro apoios, mãos um pouco à frente; Leve o quadril em direção aos calcanhares; Relaxe e respire 20–40 s; Volte devagar. Em destaque como alongado: Eretores da espinha, Grande dorsal, Glúteo máximo."></div></div>
     <div>
@@ -1293,12 +1493,16 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento de costas e quadril.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
-<article class="item" id="domingo-breath">
-  <div class="cab">
-    <h3><span class="num">2.</span> Respiração diafragmática <span class="dose">3–5 min</span></h3>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="domingo-breath" data-ex="breath">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3–5 min</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="domingo:breath"> Feito</label>
-  </div>
+  </summary>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
     <div><div class="anim anim-breath" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de respiração diafragmática. Fases: Inspire pelo nariz: a barriga sobe; Expire devagar, sem forçar: a barriga desce. Em destaque como principal: Diafragma (esquema)."></div></div>
     <div>
@@ -1319,34 +1523,10 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <strong>Para quê:</strong> Relaxamento e consciência respiratória.</p>
     <p class="regioes"><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
-</article>
+  <div class="so-js" data-trocar hidden></div>
+</details>
   <p class="so-js"><button type="button" class="botao" data-reiniciar>Reiniciar domingo</button></p>
   <p><a class="topo" href="#inicio">↑ Voltar ao início</a></p>
-</section>
-
-<section class="secao" id="progressao">
-  <h2>Progressão de 12 semanas</h2>
-  <div class="cartao">
-    <p class="so-js"><label for="semana"><strong>Em que semana você está?</strong></label><br>
-      <select id="semana"><option value="0">Semanas 1–2</option><option value="1">Semanas 3–4</option><option value="2">Semanas 5–8</option><option value="3">Semanas 9–12</option></select> <span data-fase-texto></span></p>
-    <table class="tabela">
-      <thead><tr><th scope="col">Período</th><th scope="col">Força</th><th scope="col">Caminhada</th><th scope="col">Tempo</th></tr></thead>
-      <tbody>
-<tr data-fase="0"><th scope="row">Semanas 1–2</th>
-<td data-rotulo="Força">1–2 séries, segunda e quinta; reduzir a 1 se necessário</td><td data-rotulo="Caminhada">10–25 min conforme a ficha; domingo opcional</td>
-<td data-rotulo="Tempo">20–45 min nos dias ativos</td></tr>
-<tr data-fase="1"><th scope="row">Semanas 3–4</th>
-<td data-rotulo="Força">2 séries conforme tolerância</td><td data-rotulo="Caminhada">20–25 min em 5–6 dias, dias leves mantidos</td>
-<td data-rotulo="Tempo">30–50 min</td></tr>
-<tr data-fase="2"><th scope="row">Semanas 5–8</th>
-<td data-rotulo="Força">2 séries; progressão para 10–12 repetições quando apropriado; prancha 15–25 s; bird dog/dead bug 6–8 por lado; terceira sessão opcional (seg/qua/sex alternando A/B) somente se recuperado</td><td data-rotulo="Caminhada">25–30 min em 5 dias</td>
-<td data-rotulo="Tempo">Até 50–55 min</td></tr>
-<tr data-fase="3"><th scope="row">Semanas 9–12</th>
-<td data-rotulo="Força">2–3 séries quando toleradas, alternando A/B em dias não consecutivos; aumentar uma variável por vez</td><td data-rotulo="Caminhada">Avançar até 150 min moderados semanais, por exemplo 30 min × 5; somar os minutos reais</td>
-<td data-rotulo="Tempo">Até 60 min/dia</td></tr></tbody>
-    </table>
-    <ul><li>Meta geral: 150 minutos/semana de atividade moderada e 2 ou mais dias de força. Caminhada leve é útil, mas não conta automaticamente como moderada.</li><li>Não avançar pelo calendário se houver fadiga ou dor. Não compensar sessões perdidas.</li><li>Não fazer dieta de emagrecimento: manter energia e proteína suficientes e sono regular. Baixo peso importante, perda involuntária, fadiga incomum ou condição clínica conhecida pedem avaliação antes de intensificar.</li><li>Não prender a respiração nem forçar alongamentos. Não treinar até a falha. Cadeiras e apoios firmes e antiderrapantes.</li></ul>
-  </div>
 </section>
 
 <section class="secao" id="seguranca">
@@ -1369,15 +1549,17 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     <details><summary>Modelo 3D</summary><ul><li>MakeHuman / MPFB2 — malha, esqueleto e pesos — CC0 1.0 (dados)</li><li>MakeHuman 1.x — alvos de forma (macrodetails) — CC0 1.0 (dados)</li><li>de Leva P. (1996), J Biomech 29(9):1223–1230 — massa dos segmentos corporais, usada na checagem de equilíbrio das animações — referência científica</li></ul></details>
     <p class="rodape">Material educativo, de uso pessoal. Não é prescrição médica individualizada. A técnica mostrada
     nas animações ainda não foi revisada por profissional de educação física ou fisioterapia.</p>
-    <p class="rodape">Versão do manual: <span data-versao>93c3a6c516</span></p>
+    <p class="rodape">Versão do manual: <span data-versao>dca2eb3fe5</span></p>
   </div>
 </section>
+<script type="application/json" id="dados-app">{"fases":[{"periodo":"Semanas 1–2","forca":"1–2 séries, segunda e quinta; reduzir a 1 se necessário","caminhada":"10–25 min conforme a ficha; domingo opcional","tempo":"20–45 min nos dias ativos"},{"periodo":"Semanas 3–4","forca":"2 séries conforme tolerância","caminhada":"20–25 min em 5–6 dias, dias leves mantidos","tempo":"30–50 min"},{"periodo":"Semanas 5–8","forca":"2 séries; progressão para 10–12 repetições quando apropriado; prancha 15–25 s; bird dog/dead bug 6–8 por lado; terceira sessão opcional (seg/qua/sex alternando A/B) somente se recuperado","caminhada":"25–30 min em 5 dias","tempo":"Até 50–55 min"},{"periodo":"Semanas 9–12","forca":"2–3 séries quando toleradas, alternando A/B em dias não consecutivos; aumentar uma variável por vez","caminhada":"Avançar até 150 min moderados semanais, por exemplo 30 min × 5; somar os minutos reais","tempo":"Até 60 min/dia"}],"automatica":{"sessoes_forca":2,"minimo_itens_forca":5,"dias_caminhada":3,"semanas_para_fase":[0,2,4,8],"sessoes_para_sugerir":6,"adiar_sessoes":4},"caminhada_por_fase":{"normal":[null,"20–25 min","25–30 min","30 min"],"quarta":[null,"15–20 min","20–25 min","20–30 min"],"domingo":[null,"0–20 min (opcional)","0–25 min (opcional)","0–30 min (opcional)"]},"exercicios":{"squat":{"doses":["1–2 × 8–10","2 × 8–10","2 × 10–12","2–3 × 10–12"],"niveis":[{"id":"squat-sem-maos","nome":"Sentar e levantar sem as mãos, descendo em 3 s","nivel":2,"fase_min":1,"equipamento":"Cadeira firme encostada na parede","diferenca":"Braços cruzados no peito e descida lenta: as coxas e os glúteos trabalham mais tempo sob carga.","passos":["Cruze os braços no peito.","Desça contando 3 segundos até tocar o assento de leve, sem desabar.","Levante empurrando o chão, soltando o ar."]},{"id":"squat-afundo","nome":"Afundo parado com apoio na parede","nivel":2,"fase_min":1,"equipamento":"Parede ou encosto de cadeira para apoiar uma mão","diferenca":"Variação para não enjoar: trabalha uma perna de cada vez e o equilíbrio.","passos":["Fique de lado para a parede, com uma mão apoiada; dê um passo largo à frente.","Desça o joelho de trás em direção ao chão, tronco reto, joelho da frente sobre o pé.","Suba empurrando com a perna da frente. Faça todas de um lado e troque."],"doses":["1–2 × 6 por lado","2 × 6–8 por lado","2 × 8–10 por lado","2–3 × 8–10 por lado"],"variedade":true},{"id":"squat-mochila","nome":"Agachamento até a cadeira abraçando a mochila","nivel":3,"fase_min":2,"equipamento":"Cadeira firme + mochila com carga leve (livros, garrafas)","diferenca":"Carga extra: segure a mochila junto ao peito. Comece leve (2–4 kg) e só aumente se a técnica continuar igual.","passos":["Abrace a mochila junto ao peito.","Leve o quadril para trás e desça até tocar a cadeira de leve.","Suba sem impulso, soltando o ar."]},{"id":"squat-bulgaro","nome":"Agachamento búlgaro (pé de trás na cadeira)","nivel":4,"fase_min":3,"equipamento":"Cadeira firme encostada na parede; mochila opcional","diferenca":"Bem mais difícil: quase todo o peso numa perna. Use uma mão na parede no começo.","passos":["De costas para a cadeira, apoie o peito do pé de trás no assento.","Desça o joelho de trás com o tronco levemente inclinado à frente.","Suba com a perna da frente. Todas de um lado, depois troque."],"doses":["1 × 6 por lado","1–2 × 6–8 por lado","2 × 6–8 por lado","2–3 × 8 por lado"]}]},"push":{"doses":["1–2 × 6–10","2 × 8–10","2 × 10–12","2–3 × 10–12"],"niveis":[{"id":"push-bancada","nome":"Flexão inclinada na bancada","nivel":2,"fase_min":1,"equipamento":"Bancada ou mesa pesada na altura do quadril (não pode deslizar)","diferenca":"O corpo fica mais inclinado: mais peso nas mãos, peitoral e tríceps trabalham mais.","passos":["Mãos na borda da bancada, um pouco além da largura dos ombros.","Corpo reto da cabeça aos calcanhares, abdômen firme.","Desça o peito até perto da borda e empurre de volta."]},{"id":"push-fechada","nome":"Flexão na parede com mãos próximas","nivel":2,"fase_min":1,"equipamento":"Parede","diferenca":"Variação para não enjoar: mãos na largura do peito e cotovelos junto ao corpo, mais tríceps.","passos":["Mãos na parede, na altura do peito, quase juntas.","Desça mantendo os cotovelos perto do corpo.","Empurre de volta sem deixar o quadril cair."],"variedade":true},{"id":"push-cadeira","nome":"Flexão inclinada na cadeira","nivel":3,"fase_min":2,"equipamento":"Cadeira firme encostada na parede (altura do joelho)","diferenca":"Apoio mais baixo: degrau entre a bancada e o chão.","passos":["Encoste a cadeira na parede e apoie as mãos no assento.","Corpo reto, abdômen firme.","Desça até o peito chegar perto do assento e empurre."]},{"id":"push-joelhos","nome":"Flexão com joelhos no chão","nivel":4,"fase_min":2,"equipamento":"Colchonete","diferenca":"Quase no chão; o joelho apoiado reduz a carga.","passos":["Mãos no chão abaixo dos ombros, joelhos no colchonete.","Linha reta dos ombros aos joelhos.","Desça o peito até perto do chão e empurre."]},{"id":"push-chao","nome":"Flexão no chão","nivel":5,"fase_min":3,"equipamento":"Chão","diferenca":"Último degrau: o peso do corpo quase todo nas mãos.","passos":["Mãos abaixo dos ombros, pés juntos, corpo reto.","Desça com cotovelos a cerca de 45° do tronco.","Empurre sem deixar o quadril cair. Se perder a forma, volte para os joelhos."],"doses":["1 × 3–5","1–2 × 4–6","2 × 5–8","2–3 × 6–10"]}]},"bridge":{"doses":["1–2 × 10–12","2 × 10–12","2 × 12–15","2–3 × 12–15"],"niveis":[{"id":"bridge-pausa","nome":"Elevação pélvica com pausa de 2 s em cima","nivel":2,"fase_min":1,"equipamento":"Chão","diferenca":"Segurar no alto mantém o glúteo contraído por mais tempo, sem precisar de peso.","passos":["Suba como de costume.","No alto, segure 2 segundos contraindo os glúteos.","Desça devagar, sem arquear a lombar."]},{"id":"bridge-peso","nome":"Elevação pélvica com mochila no quadril","nivel":2,"fase_min":1,"equipamento":"Mochila com carga (segure-a sobre o quadril)","diferenca":"Carga extra: mais força nos glúteos. Comece com 3–5 kg e uma toalha dobrada embaixo da mochila.","passos":["Deite e apoie a mochila sobre o quadril, segurando com as duas mãos.","Suba até alinhar ombros, quadril e joelhos.","Desça devagar."]},{"id":"bridge-marcha","nome":"Elevação pélvica com marcha","nivel":3,"fase_min":2,"equipamento":"Chão","diferenca":"Variação: no alto, levante um pé de cada vez sem deixar o quadril cair ou girar.","passos":["Suba e fique no alto.","Tire um pé do chão alguns centímetros, volte, troque.","Cada levantada conta como uma repetição; desça ao final."],"doses":["1–2 × 6 por lado","2 × 6 por lado","2 × 8 por lado","2–3 × 8–10 por lado"],"variedade":true},{"id":"bridge-uma-perna","nome":"Elevação pélvica com uma perna","nivel":3,"fase_min":2,"equipamento":"Chão","diferenca":"Um glúteo segura o quadril sozinho: bem mais difícil e evita que a pelve gire.","passos":["Uma perna dobrada com o pé no chão; a outra estendida, na altura da coxa.","Suba empurrando com o pé apoiado, sem girar o quadril.","Desça devagar. Todas de um lado, depois troque."],"doses":["1 × 6 por lado","1–2 × 6–8 por lado","2 × 8–10 por lado","2–3 × 10 por lado"]},{"id":"bridge-sofa","nome":"Elevação pélvica com costas no sofá e mochila","nivel":4,"fase_min":3,"equipamento":"Sofá ou banco firme encostado na parede + mochila","diferenca":"Maior amplitude (as costas apoiadas no alto) e carga: o passo seguinte quando a de uma perna ficar fácil.","passos":["Apoie a parte de baixo das escápulas na borda do sofá, pés no chão, mochila no quadril.","Suba até o tronco ficar alinhado com as coxas, queixo levemente para baixo.","Desça controlando, sem arquear a lombar."]}]},"row":{"doses":["1–2 × 8 por lado","2 × 8–10 por lado","2 × 10–12 por lado","2–3 × 10–12 por lado"],"niveis":[{"id":"row-pausa","nome":"Remada com mochila mais pesada e pausa","nivel":2,"fase_min":1,"equipamento":"Mochila (acrescente 1–2 kg) + bancada","diferenca":"Mais carga e 1 s parado com a mochila junto às costelas.","passos":["Acrescente 1–2 kg à mochila.","Puxe até as costelas e segure 1 segundo.","Desça devagar, sem girar o tronco."]},{"id":"row-elastico","nome":"Remada sentada com elástico","nivel":2,"fase_min":1,"equipamento":"Elástico (tubo com pegadores ou faixa longa) passando pela sola dos pés","diferenca":"Variação para não enjoar: tronco reto e sentado, poupa a lombar; o elástico pesa mais no fim da puxada.","passos":["Sente no chão, joelhos levemente dobrados, elástico passando pela sola dos pés.","Tronco reto; puxe os cotovelos para trás, junto ao corpo, aproximando as escápulas.","Volte devagar, sem curvar as costas."],"doses":["1–2 × 10","2 × 10–12","2 × 12–15","2–3 × 12–15"],"variedade":true},{"id":"row-duas-maos","nome":"Remada curvada com mochila nas duas mãos","nivel":3,"fase_min":2,"equipamento":"Mochila com carga","diferenca":"Sem a mão de apoio: as costas e o abdômen seguram a inclinação. Só com a lombar sem dor.","passos":["Pés na largura do quadril, joelhos levemente dobrados, segure a mochila pelas duas alças.","Incline o tronco (cerca de 45°) com costas neutras.","Puxe a mochila até a barriga e desça devagar."],"doses":["1–2 × 8","2 × 8–10","2 × 10","2–3 × 10–12"],"alerta":"Pare se sentir a lombar; volte para a remada apoiada."}]},"bird":{"doses":["1–2 × 5–6 por lado","2 × 6 por lado","2 × 6–8 por lado","2–3 × 8 por lado"],"niveis":[{"id":"bird-pausa","nome":"Bird dog com pausa de 3 s","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Segurar estendido 3 segundos exige mais controle do abdômen e do glúteo.","passos":["Estenda braço e perna opostos.","Segure 3 segundos sem o quadril girar.","Volte devagar e alterne."]},{"id":"bird-toque","nome":"Bird dog com toque cotovelo-joelho","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"Variação: depois de estender, encolha e toque o cotovelo no joelho por baixo do corpo.","passos":["Estenda braço e perna opostos.","Encolha os dois até o cotovelo tocar o joelho embaixo do tronco.","Estenda de novo; faça todas de um lado e troque."],"variedade":true}]},"dead":{"doses":["1–2 × 5–6 por lado","2 × 6 por lado","2 × 6–8 por lado","2–3 × 8 por lado"],"niveis":[{"id":"dead-completo","nome":"Dead bug completo (braço e perna opostos)","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Mexe braço e perna opostos ao mesmo tempo: mais trabalho para o abdômen manter a lombar no chão.","passos":["Joelhos dobrados sobre o quadril, braços para cima.","Solte o ar e leve um braço para trás e a perna oposta para frente, juntos.","Volte ao centro e alterne, sem a lombar arquear."]},{"id":"dead-estendido","nome":"Dead bug com perna mais estendida","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"A perna vai mais longe e mais reta: alavanca maior.","passos":["Como o completo, mas estenda a perna quase reta, perto do chão.","Pare antes da lombar sair do chão.","Volte e alterne."]}]},"plank":{"doses":["1–2 × 10–20 s","2 × 15–20 s","2 × 15–25 s","2–3 × 20–30 s"],"niveis":[{"id":"plank-lateral","nome":"Prancha lateral com joelhos","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Variação: trabalha a lateral do abdômen (oblíquos) e o glúteo médio.","passos":["Deite de lado apoiado no antebraço, joelhos dobrados.","Eleve o quadril formando uma linha dos ombros aos joelhos.","Segure respirando; troque de lado."],"doses":["1–2 × 10–15 s por lado","2 × 15–20 s por lado","2 × 20 s por lado","2–3 × 20–30 s por lado"],"variedade":true},{"id":"plank-completa","nome":"Prancha completa (sobre os pés)","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"Sem os joelhos no chão: o abdômen segura o corpo inteiro.","passos":["Antebraços no chão, cotovelos abaixo dos ombros, pernas estendidas.","Corpo reto da cabeça aos calcanhares.","Segure sem prender a respiração; pare se a lombar arquear."],"doses":["1 × 10 s","1–2 × 10–15 s","2 × 15–25 s","2–3 × 20–30 s"]},{"id":"plank-ombro","nome":"Prancha alta com toque no ombro","nivel":4,"fase_min":3,"equipamento":"Colchonete","diferenca":"Braços estendidos e tirar uma mão de cada vez: o tronco não pode girar.","passos":["Posição de flexão, braços estendidos, pés afastados.","Toque uma mão no ombro oposto, volte, troque.","O quadril fica parado."],"doses":["1 × 6 por lado","1–2 × 6 por lado","2 × 8 por lado","2–3 × 10 por lado"]}]},"hip":{"doses":["20–30 s por lado","30 s por lado","30–40 s por lado","30–45 s por lado"],"niveis":[{"id":"hip-braco","nome":"Flexor do quadril com braço para cima","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Elevar o braço do lado de trás aumenta o alongamento da frente do quadril e do abdômen.","passos":["Na mesma posição, eleve o braço do lado do joelho de trás.","Incline levemente o tronco para o lado oposto.","Respire e segure, sem arquear a lombar."]}]},"cat":{"doses":["6–10 movimentos","8–10 movimentos","10 movimentos","10–12 movimentos"],"niveis":[]},"butterfly":{"doses":["20–30 s","30 s","30–40 s","30–45 s"],"niveis":[]},"child":{"doses":["20–40 s","30–45 s","40–60 s","45–60 s"],"niveis":[{"id":"child-lateral","nome":"Postura da criança com mãos para o lado","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Variação: leve as duas mãos para um lado e depois para o outro, alongando a lateral das costas.","passos":["Na postura da criança, caminhe as mãos para a direita.","Respire 3–4 vezes e volte ao centro.","Repita para a esquerda."],"variedade":true}]},"calf":{"doses":["20–30 s por lado","30 s por lado","30–40 s por lado","30–45 s por lado"],"niveis":[{"id":"calf-soleo","nome":"Panturrilha com joelho dobrado","nivel":2,"fase_min":1,"equipamento":"Parede","diferenca":"Com o joelho de trás dobrado, o alongamento vai para a parte de baixo da panturrilha (sóleo).","passos":["Na mesma posição, dobre o joelho de trás mantendo o calcanhar no chão.","Sinta mais embaixo, perto do tornozelo.","Segure e troque de lado."]}]},"breath":{"doses":["3–5 min","5 min","5–6 min","5–8 min"],"niveis":[]}},"base":{"squat":{"nome":"Sentar e levantar","dose":"1–2 × 8–10","tipo":"forca"},"push":{"nome":"Flexão na parede","dose":"1–2 × 6–10","tipo":"forca"},"bridge":{"nome":"Elevação pélvica","dose":"1–2 × 10–12","tipo":"forca"},"bird":{"nome":"Bird dog (quatro apoios)","dose":"1–2 × 5–6 por lado","tipo":"forca"},"row":{"nome":"Remada com mochila","dose":"1–2 × 8 por lado","tipo":"forca"},"hip":{"nome":"Alongamento do flexor do quadril","dose":"20–30 s por lado","tipo":"alongamento"},"breath":{"nome":"Respiração diafragmática","dose":"3–5 min","tipo":"respiracao"},"cat":{"nome":"Gato-vaca","dose":"6–10 movimentos","tipo":"mobilidade"},"butterfly":{"nome":"Alongamento borboleta","dose":"20–30 s","tipo":"alongamento"},"child":{"nome":"Postura da criança","dose":"20–40 s","tipo":"alongamento"},"calf":{"nome":"Alongamento de panturrilha","dose":"20–30 s por lado","tipo":"alongamento"},"dead":{"nome":"Dead bug simplificado","dose":"1–2 × 5–6 por lado","tipo":"forca"},"plank":{"nome":"Prancha com joelhos","dose":"1–2 × 10–20 s","tipo":"sustentacao"}},"dias":[{"id":"segunda","nome":"Segunda","tipo":"forca","caminhada":"10–15 min","exercicios":["squat","push","bridge","bird","row","hip","breath"]},{"id":"terca","nome":"Terça","tipo":"mobilidade","caminhada":"15–20 min","exercicios":["cat","hip","butterfly","child","calf","breath"]},{"id":"quarta","nome":"Quarta","tipo":"recuperacao","caminhada":"10–15 min","exercicios":["cat","child","breath"]},{"id":"quinta","nome":"Quinta","tipo":"forca","caminhada":"10–15 min","exercicios":["squat","push","bridge","dead","plank","row","breath"]},{"id":"sexta","nome":"Sexta","tipo":"mobilidade","caminhada":"15–20 min","exercicios":["cat","hip","butterfly","child","calf","breath"]},{"id":"sabado","nome":"Sábado","tipo":"resistencia","caminhada":"20–25 min","exercicios":["cat","hip","butterfly","calf","breath"]},{"id":"domingo","nome":"Domingo","tipo":"descanso","caminhada":"0–15 min (opcional)","exercicios":["child","breath"]}]}</script>
 
 </main>
 <script>
 /* Melhorias opcionais. Sem este script o manual continua completo: navegação, conteúdo e checklist funcionam.
-   Aqui só: guardar o checklist no próprio aparelho, contadores, "reiniciar dia", escolher a semana,
-   destacar o dia de hoje e tocar na animação para pausar. Nenhum dado sai do aparelho. */
+   Aqui: checklist guardado por data (cada semana começa limpa), contadores, "reiniciar dia", cartões que fecham ao
+   marcar "Feito", progressão automática (fase pelas semanas cumpridas, doses, níveis e variações — D-020),
+   barra de dias, manter a tela ligada e pausar a animação. Nenhum dado sai do aparelho. */
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
@@ -1388,33 +1570,289 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
     apagar: function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* idem */ } }
   };
   var PREFIXO = "manual-anatomico:";
+  var CHAVE = PREFIXO + "dados";
+  var D = {};
+  try { D = JSON.parse(document.getElementById("dados-app").textContent); } catch (e) { D = null; }
 
-  function atualizarContador(dia) {
-    var caixas = dia.querySelectorAll("input[type=checkbox][data-chave]");
+  // ---------- datas (semana de segunda a domingo, horário do aparelho) ----------
+  var IDS = ["domingo", "segunda", "terca", "quarta", "quinta", "sexta", "sabado"];
+  function iso(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function deIso(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function inicioSemana(d) {  // segunda-feira da semana de d
+    var r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    r.setDate(r.getDate() - ((r.getDay() + 6) % 7));
+    return r;
+  }
+  var HOJE = new Date();
+  var SEGUNDA = inicioSemana(HOJE);
+  function dataDoDia(dia) {  // data deste dia da rotina na semana atual
+    var r = new Date(SEGUNDA);
+    r.setDate(r.getDate() + ((IDS.indexOf(dia) + 6) % 7));
+    return iso(r);
+  }
+  function diaDaData(s) { return IDS[deIso(s).getDay()]; }
+
+  // ---------- estado guardado ----------
+  var estado = { marcas: {}, nivel: {}, adiado: {}, fase_fixa: null, ultima_fase: 0 };
+  try {
+    var salvo = JSON.parse(memoria.ler(CHAVE) || "null");
+    if (salvo && salvo.marcas) estado = Object.assign(estado, salvo);
+  } catch (e) { /* começa vazio */ }
+  // Versão antiga guardava "manual-anatomico:<dia>:<exercício>" = "1", sem data: passa para a semana atual.
+  try {
+    for (var i = window.localStorage.length - 1; i >= 0; i--) {
+      var k = window.localStorage.key(i);
+      var m = k && k.match(/^manual-anatomico:([a-z]+):([a-z]+)$/);
+      if (m && IDS.indexOf(m[1]) >= 0) {
+        var dt = dataDoDia(m[1]);
+        (estado.marcas[dt] = estado.marcas[dt] || {})[m[2]] = "base";
+        window.localStorage.removeItem(k);
+      }
+    }
+    window.localStorage.removeItem(PREFIXO + "semana");
+  } catch (e) { /* sem memória */ }
+  function guardar() { memoria.gravar(CHAVE, JSON.stringify(estado)); }
+
+  // ---------- progressão (D-020) ----------
+  var diasRotina = {};
+  if (D) D.dias.forEach(function (d) { diasRotina[d.id] = d; });
+  function nivelAtual(ex) { return estado.nivel[ex] || "base"; }
+  function variante(ex, id) {
+    var p = D && D.exercicios[ex];
+    if (!p || id === "base") return null;
+    for (var j = 0; j < p.niveis.length; j++) if (p.niveis[j].id === id) return p.niveis[j];
+    return null;
+  }
+  function numeroNivel(ex, id) { var v = variante(ex, id); return v ? v.nivel : 1; }
+  function sessoes(ex, id) {  // quantas vezes este exercício foi feito deste jeito
+    var n = 0;
+    Object.keys(estado.marcas).forEach(function (dt) { if (estado.marcas[dt][ex] === id) n++; });
+    return n;
+  }
+  function jaUsou(ex, id) { return sessoes(ex, id) > 0; }
+
+  function resumoSemanas() {
+    var a = D.automatica, semanas = {};
+    Object.keys(estado.marcas).forEach(function (dt) {
+      var marc = estado.marcas[dt], dia = diasRotina[diaDaData(dt)];
+      if (!dia) return;
+      var s = iso(inicioSemana(deIso(dt)));
+      var w = semanas[s] = semanas[s] || { forca: 0, caminhada: 0 };
+      if (marc.caminhada) w.caminhada++;
+      if (dia.tipo === "forca") {
+        var feitos = dia.exercicios.filter(function (x) { return marc[x]; }).length;
+        if (feitos >= Math.min(a.minimo_itens_forca, dia.exercicios.length)) w.forca++;
+      }
+    });
+    var cumpridas = 0;
+    Object.keys(semanas).forEach(function (s) {
+      if (semanas[s].forca >= a.sessoes_forca && semanas[s].caminhada >= a.dias_caminhada) cumpridas++;
+    });
+    var atual = semanas[iso(SEGUNDA)] || { forca: 0, caminhada: 0 };
+    return { cumpridas: cumpridas, atual: atual };
+  }
+  function faseAutomatica(cumpridas) {
+    var f = 0;
+    D.automatica.semanas_para_fase.forEach(function (min, i) { if (cumpridas >= min) f = i; });
+    return f;
+  }
+  function doseDe(ex, fase) {
+    var v = variante(ex, nivelAtual(ex)), p = D.exercicios[ex];
+    if (v && v.doses) return v.doses[fase];
+    if (p) return p.doses[fase];
+    return D.base[ex] ? D.base[ex].dose : "";
+  }
+  function caminhadaDe(dia, fase) {
+    var tab = D.caminhada_por_fase, lista = tab[dia] || tab.normal;
+    return (fase > 0 && lista[fase]) ? lista[fase] : diasRotina[dia].caminhada;
+  }
+  function sugestoes(ex, fase) {
+    var p = D.exercicios[ex], a = D.automatica;
+    if (!p || !p.niveis.length) return [];
+    var atual = nivelAtual(ex), n = sessoes(ex, atual);
+    var limite = Math.max(a.sessoes_para_sugerir, (estado.adiado[ex] || 0));
+    if (n < limite) return [];
+    var L = numeroNivel(ex, atual);
+    return p.niveis.filter(function (v) {
+      if (v.id === atual || v.fase_min > fase) return false;
+      return v.nivel === L + 1 || (v.nivel === L && !jaUsou(ex, v.id));
+    });
+  }
+
+  // ---------- tela ----------
+  function el(tag, attrs, filhos) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === "texto") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    (filhos || []).forEach(function (f) { if (f) n.appendChild(typeof f === "string" ? document.createTextNode(f) : f); });
+    return n;
+  }
+  function limpar(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  function marcado(dia, ex) { var m = estado.marcas[dataDoDia(dia)]; return !!(m && m[ex]); }
+
+  function atualizarContador(secao) {
+    var caixas = secao.querySelectorAll("input[type=checkbox][data-chave]");
     var feitos = 0;
     caixas.forEach(function (c) { if (c.checked) feitos++; });
-    var alvo = dia.querySelector("[data-contador]");
+    var alvo = secao.querySelector("[data-contador]");
     if (alvo) alvo.textContent = feitos + " de " + caixas.length + " feitos";
   }
 
-  document.querySelectorAll("section.dia").forEach(function (dia) {
-    dia.querySelectorAll("input[type=checkbox][data-chave]").forEach(function (c) {
-      var chave = PREFIXO + c.getAttribute("data-chave");
-      if (memoria.ler(chave) === "1") c.checked = true;
+  function painelVariacao(caixa, ex) {
+    var v = variante(ex, nivelAtual(ex));
+    limpar(caixa);
+    caixa.hidden = !v;
+    if (!v) return;
+    var passos = el("ol", { "class": "passos" }, v.passos.map(function (p) { return el("li", { texto: p }); }));
+    caixa.appendChild(el("p", {}, [el("strong", { texto: "Nível " + v.nivel + ": " + v.nome + ". " }), v.diferenca]));
+    caixa.appendChild(el("p", { "class": "material" }, [el("strong", { texto: "Material: " }), v.equipamento]));
+    caixa.appendChild(passos);
+    if (v.alerta) caixa.appendChild(el("p", { "class": "alerta" }, [el("strong", { texto: "Atenção: " }), v.alerta]));
+    caixa.appendChild(el("p", { "class": "nota", texto: "A animação abaixo mostra o nível 1 (mesmos músculos principais)." }));
+  }
+
+  function painelSugestao(caixa, selo, ex, fase) {
+    var lista = sugestoes(ex, fase);
+    limpar(caixa);
+    caixa.hidden = !lista.length;
+    if (selo) selo.hidden = !lista.length;
+    if (!lista.length) return;
+    var n = sessoes(ex, nivelAtual(ex));
+    caixa.className = "sugestao";
+    caixa.appendChild(el("p", {}, [el("strong", { texto: "Hora de evoluir? " }),
+      "Você já fez " + n + " sessões deste jeito. Se a última série terminou com 2–3 repetições sobrando e sem dor, experimente:"]));
+    lista.forEach(function (v) {
+      var b = el("button", { type: "button", "class": "botao", texto: (v.variedade ? "Para variar: " : "Experimentar: ") + v.nome });
+      b.addEventListener("click", function () { escolherNivel(ex, v.id); });
+      caixa.appendChild(el("div", { "class": "opcao" }, [b, el("p", { "class": "nota", texto: v.diferenca + " Material: " + v.equipamento + "." })]));
+    });
+    var adiar = el("button", { type: "button", "class": "botao discreto", texto: "Agora não" });
+    adiar.addEventListener("click", function () {
+      estado.adiado[ex] = n + D.automatica.adiar_sessoes;
+      guardar(); atualizarTudo();
+    });
+    caixa.appendChild(adiar);
+  }
+
+  function painelTrocar(caixa, ex, fase) {
+    var p = D.exercicios[ex];
+    limpar(caixa);
+    if (!p || !p.niveis.length) { caixa.hidden = true; return; }
+    var atual = nivelAtual(ex), L = numeroNivel(ex, atual);
+    // Opções liberadas: o nível 1, tudo até o nível atual e variações já usadas.
+    var opcoes = [{ id: "base", nome: D.base[ex].nome, nivel: 1 }].concat(p.niveis.filter(function (v) {
+      return v.id === atual || jaUsou(ex, v.id) || (v.nivel <= L && v.fase_min <= fase);
+    }));
+    if (opcoes.length < 2) { caixa.hidden = true; return; }
+    caixa.hidden = false;
+    var id = "trocar-" + caixa.closest("details.item").id;
+    var sel = el("select", { id: id }, opcoes.map(function (o) {
+      var op = el("option", { value: o.id, texto: "Nível " + o.nivel + " · " + o.nome });
+      if (o.id === atual) op.selected = true;
+      return op;
+    }));
+    sel.addEventListener("change", function () { escolherNivel(ex, sel.value); });
+    caixa.className = "trocar";
+    caixa.appendChild(el("label", { "for": id, texto: "Fazer deste jeito:" }));
+    caixa.appendChild(sel);
+  }
+
+  function escolherNivel(ex, id) {
+    if (id === "base") delete estado.nivel[ex]; else estado.nivel[ex] = id;
+    delete estado.adiado[ex];
+    guardar(); atualizarTudo();
+  }
+
+  function painelProgresso(fase, auto, r) {
+    var alvo = document.querySelector("[data-progresso]");
+    if (!alvo) return;
+    var f = D.fases[fase], a = D.automatica, prox = a.semanas_para_fase[fase + 1];
+    limpar(alvo);
+    if (fase > (estado.ultima_fase || 0)) estado.aviso_fase = true;
+    if (estado.aviso_fase) {
+      var ok = el("button", { type: "button", "class": "botao", texto: "Entendi" });
+      ok.addEventListener("click", function () { estado.aviso_fase = false; guardar(); atualizarTudo(); });
+      alvo.appendChild(el("div", { "class": "sugestao" }, [el("p", {}, [el("strong", { texto: "Você avançou de fase! " }),
+        "Doses, caminhada e tempo foram atualizados. Se sentir dor ou cansaço fora do normal, segure a fase abaixo."]), ok]));
+    }
+    alvo.appendChild(el("p", { "class": "fase" }, [el("strong", { texto: "Fase " + (fase + 1) + " de " + D.fases.length + ": " }), f.periodo,
+      estado.fase_fixa !== null ? " (fixada por você)" : ""]));
+    var lista = el("ul", { "class": "progresso" }, [
+      el("li", {}, [el("strong", { texto: "Semanas cumpridas: " }), String(r.cumpridas) +
+        (prox !== undefined && estado.fase_fixa === null ? " (faltam " + Math.max(0, prox - r.cumpridas) + " para a próxima fase)" : "")]),
+      el("li", {}, [el("strong", { texto: "Esta semana: " }), "força " + Math.min(r.atual.forca, a.sessoes_forca) + "/" + a.sessoes_forca +
+        " · caminhadas " + Math.min(r.atual.caminhada, a.dias_caminhada) + "/" + a.dias_caminhada +
+        (r.atual.forca >= a.sessoes_forca && r.atual.caminhada >= a.dias_caminhada ? " ✓ cumprida" : "")]),
+      el("li", {}, [el("strong", { texto: "Tempo por dia: " }), f.tempo]),
+      el("li", {}, [el("strong", { texto: "Caminhada: " }), f.caminhada]),
+      el("li", {}, [el("strong", { texto: "Força: " }), f.forca])
+    ]);
+    alvo.appendChild(lista);
+    var sel = el("select", { id: "fase-fixa" }, [el("option", { value: "auto", texto: "Automática (pelas semanas cumpridas)" })]
+      .concat(D.fases.map(function (x, i) { return el("option", { value: String(i), texto: "Segurar em: " + x.periodo }); })));
+    sel.value = estado.fase_fixa === null ? "auto" : String(estado.fase_fixa);
+    sel.addEventListener("change", function () {
+      estado.fase_fixa = sel.value === "auto" ? null : +sel.value;
+      guardar(); atualizarTudo();
+    });
+    alvo.appendChild(el("p", {}, [el("label", { "for": "fase-fixa", texto: "Fase: " }), sel]));
+  }
+
+  function atualizarTudo() {
+    if (!D) return;
+    var r = resumoSemanas();
+    var auto = faseAutomatica(r.cumpridas);
+    var fase = estado.fase_fixa !== null ? estado.fase_fixa : auto;
+    painelProgresso(fase, auto, r);
+    if (fase !== estado.ultima_fase) { estado.ultima_fase = fase; guardar(); }
+    document.querySelectorAll("section.dia").forEach(function (secao) {
+      var dia = secao.getAttribute("data-dia");
+      secao.querySelectorAll("details.item[data-ex]").forEach(function (item) {
+        var ex = item.getAttribute("data-ex");
+        var dose = item.querySelector("[data-dose]");
+        if (ex === "caminhada") { if (dose) dose.textContent = caminhadaDe(dia, fase); return; }
+        var v = variante(ex, nivelAtual(ex));
+        var nome = item.querySelector("[data-nome]");
+        if (nome) nome.textContent = v ? v.nome : D.base[ex].nome;
+        if (dose) dose.textContent = doseDe(ex, fase);
+        painelVariacao(item.querySelector("[data-variacao]"), ex);
+        painelSugestao(item.querySelector("[data-sugestao]"), item.querySelector("[data-selo]"), ex, fase);
+        painelTrocar(item.querySelector("[data-trocar]"), ex, fase);
+      });
+    });
+  }
+
+  // ---------- checklist ----------
+  document.querySelectorAll("section.dia").forEach(function (secao) {
+    var dia = secao.getAttribute("data-dia");
+    secao.querySelectorAll("input[type=checkbox][data-chave]").forEach(function (c) {
+      var ex = c.getAttribute("data-chave").split(":")[1];
+      c.checked = marcado(dia, ex);
       c.addEventListener("change", function () {
-        if (c.checked) memoria.gravar(chave, "1"); else memoria.apagar(chave);
-        atualizarContador(dia);
+        var dt = dataDoDia(dia);
+        var marc = estado.marcas[dt] = estado.marcas[dt] || {};
+        if (c.checked) marc[ex] = ex === "caminhada" ? "base" : nivelAtual(ex);
+        else delete marc[ex];
+        if (!Object.keys(marc).length) delete estado.marcas[dt];
+        guardar();
+        atualizarContador(secao);
+        if (c.checked) { var item = c.closest("details.item"); if (item) item.open = false; }
+        atualizarTudo();
       });
     });
-    var botao = dia.querySelector("[data-reiniciar]");
+    var botao = secao.querySelector("[data-reiniciar]");
     if (botao) botao.addEventListener("click", function () {
-      dia.querySelectorAll("input[type=checkbox][data-chave]").forEach(function (c) {
-        c.checked = false; memoria.apagar(PREFIXO + c.getAttribute("data-chave"));
-      });
-      atualizarContador(dia);
+      delete estado.marcas[dataDoDia(dia)];
+      guardar();
+      secao.querySelectorAll("input[type=checkbox][data-chave]").forEach(function (c) { c.checked = false; });
+      atualizarContador(secao);
+      atualizarTudo();
     });
-    atualizarContador(dia);
+    atualizarContador(secao);
   });
+  atualizarTudo();
 
   // Barra de dias: bolinha no dia de HOJE e fundo preenchido no dia que está na tela (muda ao tocar ou rolar).
   var menu = document.querySelector(".barra nav");
@@ -1443,8 +1881,11 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   var pendente = false;
   function conferirRolagem() {
     pendente = false;
-    var limite = (barra ? barra.offsetHeight : 56) + 24, escolhido = null;
-    alvos.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= limite) escolhido = links[i]; });
+    var limite = (barra ? barra.offsetHeight : 56) + 24, escolhido = null, melhor = -Infinity;
+    alvos.forEach(function (s, i) {  // a seção que começou mais perto do topo (a ordem do menu não importa)
+      var topo = s ? s.getBoundingClientRect().top : Infinity;
+      if (topo <= limite && topo > melhor) { melhor = topo; escolhido = links[i]; }
+    });
     marcarAtual(escolhido);
   }
   window.addEventListener("scroll", function () {
@@ -1452,27 +1893,6 @@ falta de ar fora do esperado ou se desmaiar. Detalhes em <a href="#seguranca">Se
   }, { passive: true });
   links.forEach(function (a) { a.addEventListener("click", function () { marcarAtual(a); }); });
   conferirRolagem();
-
-  // Semana do programa: destaca a linha da progressão correspondente.
-  var seletor = document.getElementById("semana");
-  function marcarSemana(v) {
-    document.querySelectorAll("[data-fase]").forEach(function (l) {
-      l.classList.toggle("atual", l.getAttribute("data-fase") === v);
-    });
-    document.querySelectorAll("[data-fase-texto]").forEach(function (t) {
-      var linha = document.querySelector('[data-fase="' + v + '"] th');
-      t.textContent = linha ? "Fase atual: " + linha.textContent : "";
-    });
-  }
-  if (seletor) {
-    var salva = memoria.ler(PREFIXO + "semana");
-    if (salva) seletor.value = salva;
-    marcarSemana(seletor.value);
-    seletor.addEventListener("change", function () {
-      memoria.gravar(PREFIXO + "semana", seletor.value);
-      marcarSemana(seletor.value);
-    });
-  }
 
   // Manter a tela ligada durante o treino (só se o aparelho permitir; nada é enviado).
   var botaoTela = document.getElementById("tela-ligada");
