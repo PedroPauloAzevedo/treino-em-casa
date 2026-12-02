@@ -2,7 +2,7 @@
    Estratégia "rede primeiro": com internet, abre sempre a versão mais nova (o navegador só baixa de novo se o
    arquivo mudou); sem internet, abre a última versão guardada. Nada além dos arquivos do próprio app é guardado. */
 "use strict";
-var VERSAO = "dca2eb3fe5";
+var VERSAO = "c495675861";
 var CACHE = "manual-" + VERSAO;
 var ARQUIVOS = ["./index.html", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png", "./icone-mascara-512.png"];
 
