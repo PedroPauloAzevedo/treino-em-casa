@@ -240,9 +240,9 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Mobilidade de tornozelo (joelho em direção à parede)
 
-- **ID:** `tornozelo` · **Tipo:** mobilidade · **Padrão:** Mobilidade dinâmica — tornozelo · **Dias:** Terça, Quarta · **Animação 3D:** pendente
+- **ID:** `tornozelo` · **Tipo:** mobilidade · **Padrão:** Mobilidade dinâmica — tornozelo · **Dias:** Terça, Quarta · **Animação 3D:** sim
 - **Objetivo:** Tornozelo mais livre para agachar, subir escadas e caminhar. Região principal: Panturrilha e tornozelo (amplitude ativa). Auxiliares/controle: Tibial anterior puxa o joelho à frente.
-- **Músculos:** Sóleo (alongado); Gastrocnêmio (alongado); Tibial anterior (auxiliar); Quadríceps (reto femoral) (estabilizador)
+- **Músculos:** Tibial anterior (auxiliar); Quadríceps (reto femoral) (estabilizador); Sóleo (alongado); Gastrocnêmio (alongado)
 - **Execução:**
   1. De frente para a parede, com as mãos apoiadas, coloque um pé à frente, a um palmo da parede.
   2. Leve o joelho da frente em direção à parede, na linha do segundo dedo, sem tirar o calcanhar do chão.
@@ -285,7 +285,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Apoio em uma perna com a mão na parede
 
-- **ID:** `equilibrio` · **Tipo:** equilibrio · **Padrão:** Equilíbrio e transferência · **Dias:** Quarta · **Animação 3D:** pendente
+- **ID:** `equilibrio` · **Tipo:** equilibrio · **Padrão:** Equilíbrio e transferência · **Dias:** Quarta · **Animação 3D:** sim
 - **Objetivo:** Equilíbrio e controle do quadril para caminhar e trocar de direção. Região principal: Glúteo médio e músculos do tornozelo. Auxiliares/controle: Fibulares e sóleo; tronco estabiliza.
 - **Músculos:** Glúteo médio (principal); Fibulares (auxiliar); Sóleo (auxiliar); Oblíquo externo (estabilizador)
 - **Execução:**
@@ -322,7 +322,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Elevação de panturrilha em pé
 
-- **ID:** `calfraise` · **Tipo:** forca · **Padrão:** Flexão plantar · **Dias:** Quarta · **Animação 3D:** pendente
+- **ID:** `calfraise` · **Tipo:** forca · **Padrão:** Flexão plantar · **Dias:** Quarta · **Animação 3D:** sim
 - **Objetivo:** Força da panturrilha para caminhar, subir escadas e equilíbrio. Região principal: Panturrilha (gastrocnêmio). Auxiliares/controle: Sóleo; fibulares estabilizam o tornozelo.
 - **Músculos:** Gastrocnêmio (principal); Sóleo (auxiliar); Fibulares (estabilizador)
 - **Execução:**
@@ -341,7 +341,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Agachamento dividido com apoio
 
-- **ID:** `split` · **Tipo:** forca · **Padrão:** Unilateral de membros inferiores · **Dias:** Quinta · **Animação 3D:** pendente
+- **ID:** `split` · **Tipo:** forca · **Padrão:** Unilateral de membros inferiores · **Dias:** Quinta · **Animação 3D:** sim
 - **Objetivo:** Força de uma perna por vez, equilíbrio e controle pélvico. Região principal: Quadríceps e glúteo da perna da frente. Auxiliares/controle: Adutores; glúteo médio no controle da pelve.
 - **Músculos:** Quadríceps (reto femoral) (principal); Quadríceps (vasto lateral) (principal); Glúteo máximo (principal); Adutores (auxiliar); Isquiotibiais (bíceps femoral) (auxiliar); Glúteo médio (estabilizador); Oblíquo externo (estabilizador)
 - **Execução:**
@@ -362,7 +362,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Desenvolvimento unilateral leve
 
-- **ID:** `press` · **Tipo:** forca · **Padrão:** Empurrar vertical · **Dias:** Quinta · **Animação 3D:** pendente
+- **ID:** `press` · **Tipo:** forca · **Padrão:** Empurrar vertical · **Dias:** Quinta · **Animação 3D:** sim
 - **Objetivo:** Empurrar acima da cabeça: completa o trabalho das flexões. Região principal: Ombros (deltoides) e tríceps. Auxiliares/controle: Trapézio e serrátil; tronco resiste à inclinação.
 - **Músculos:** Deltoide anterior (principal); Deltoide lateral (principal); Tríceps braquial (principal); Trapézio superior (auxiliar); Serrátil anterior (auxiliar); Oblíquo externo (estabilizador); Reto abdominal (estabilizador)
 - **Execução:**
@@ -381,7 +381,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Dobradiça de quadril com mochila (terra romeno)
 
-- **ID:** `hinge` · **Tipo:** forca · **Padrão:** Dobradiça de quadril (hinge) · **Dias:** Quinta · **Animação 3D:** pendente
+- **ID:** `hinge` · **Tipo:** forca · **Padrão:** Dobradiça de quadril (hinge) · **Dias:** Quinta · **Animação 3D:** sim
 - **Objetivo:** Cadeia posterior: levantar coisas do chão com o quadril, não com a lombar. Região principal: Glúteo máximo e posteriores da coxa. Auxiliares/controle: Adutor magno; eretores da espinha seguram a coluna.
 - **Músculos:** Glúteo máximo (principal); Isquiotibiais (bíceps femoral) (principal); Isquiotibiais (semitendíneo/semimembranáceo) (principal); Adutor magno (auxiliar); Eretores da espinha (estabilizador); Reto abdominal (estabilizador)
 - **Execução:**
@@ -401,7 +401,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Prancha lateral com joelhos
 
-- **ID:** `lateral` · **Tipo:** sustentacao · **Padrão:** Anti-flexão lateral (tronco) · **Dias:** Quinta · **Animação 3D:** pendente
+- **ID:** `lateral` · **Tipo:** sustentacao · **Padrão:** Anti-flexão lateral (tronco) · **Dias:** Quinta · **Animação 3D:** sim
 - **Objetivo:** Resistir à inclinação para o lado: completa o trabalho do bird dog e do dead bug. Região principal: Oblíquos e quadrado lombar. Auxiliares/controle: Glúteo médio; ombro de apoio estabiliza.
 - **Músculos:** Oblíquo externo (principal); Quadrado lombar (principal); Glúteo médio (auxiliar); Reto abdominal (estabilizador); Deltoide lateral (estabilizador)
 - **Execução:**
@@ -420,9 +420,9 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Rotação torácica deitado de lado (livro aberto)
 
-- **ID:** `toracica` · **Tipo:** mobilidade · **Padrão:** Mobilidade dinâmica — coluna torácica · **Dias:** Sexta · **Animação 3D:** pendente
+- **ID:** `toracica` · **Tipo:** mobilidade · **Padrão:** Mobilidade dinâmica — coluna torácica · **Dias:** Sexta · **Animação 3D:** sim
 - **Objetivo:** Rodar o tronco com conforto; contrapõe muitas horas sentado. Região principal: Coluna torácica e peitoral (amplitude ativa). Auxiliares/controle: Romboides e trapézio médio aproximam a escápula.
-- **Músculos:** Peitoral maior (alongado); Oblíquo externo (alongado); Romboides e trapézio médio (auxiliar)
+- **Músculos:** Romboides e trapézio médio (auxiliar); Peitoral maior (alongado); Oblíquo externo (alongado)
 - **Execução:**
   1. Deite de lado com quadril e joelhos dobrados à frente (almofada entre os joelhos) e os braços estendidos à frente, juntos.
   2. Abra o braço de cima em arco, girando o peito para o teto e acompanhando a mão com o olhar.
@@ -435,7 +435,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Deslizamento na parede (ombros e escápulas)
 
-- **ID:** `ombro` · **Tipo:** controle · **Padrão:** Controle de ombro e escápula · **Dias:** Sexta · **Animação 3D:** pendente
+- **ID:** `ombro` · **Tipo:** controle · **Padrão:** Controle de ombro e escápula · **Dias:** Sexta · **Animação 3D:** sim
 - **Objetivo:** Controle das escápulas para empurrar e elevar os braços. Região principal: Serrátil anterior e trapézio inferior. Auxiliares/controle: Deltoide; abdômen evita arquear a lombar.
 - **Músculos:** Serrátil anterior (principal); Trapézio inferior (principal); Deltoide anterior (auxiliar); Reto abdominal (estabilizador)
 - **Execução:**
@@ -469,7 +469,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Circuito de resistência (30s por estação)
 
-- **ID:** `circuito` · **Tipo:** condicionamento · **Padrão:** Condicionamento — circuito e locomoção · **Dias:** Sábado · **Animação 3D:** pendente
+- **ID:** `circuito` · **Tipo:** condicionamento · **Padrão:** Condicionamento — circuito e locomoção · **Dias:** Sábado · **Animação 3D:** miniaturas das estações
 - **Objetivo:** Resistência cardiorrespiratória e muscular sem equipamento caro. Região principal: Corpo inteiro, com ênfase em pernas. Auxiliares/controle: Peito, costas e braços; tronco estabiliza.
 - **Músculos:** Quadríceps (reto femoral) (principal); Glúteo máximo (principal); Peitoral maior (auxiliar); Grande dorsal (auxiliar); Reto abdominal (estabilizador)
 - **Execução:**

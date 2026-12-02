@@ -13,7 +13,7 @@ O `index.html` original não foi alterado.
 
 A Força B passa a cobrir padrões que faltavam: unilateral de pernas, dobradiça de quadril, empurrar vertical,
 anti-flexão lateral e panturrilha (relatório, seções 2 e 7.3). Os exercícios novos têm passos, respiração, erros,
-cuidados, músculos e 3 a 5 níveis de progressão, mas **ainda não têm animação 3D** (aparece uma caixa listrada).
+cuidados, músculos e 3 a 5 níveis de progressão, e **animação 3D** no mesmo padrão das antigas (veja "Animações").
 
 ## Semana reequilibrada (resistência e mobilidade)
 
@@ -77,11 +77,31 @@ equilíbrio, e o sábado "Resistência" era só caminhada e alongamento.
   - escala de evidência e limites;
   - catálogo completo dos 21 exercícios (execução, músculos, doses por fase, níveis, confiança);
   - referências.
-- `ANIMACOES_PENDENTES.md` — briefing para criar as 10 animações 3D que faltam, no padrão das existentes.
+- `ANIMACOES_PENDENTES.md` — briefing usado para criar as animações dos exercícios novos (concluído).
 - `ferramentas/` — os geradores. `gerar_copia.py index.html manual-atualizado.html` recria a cópia.
   `gerar_base_md.py manual-atualizado.html` gera o catálogo, que se junta a `base_cabecalho.md`.
-  Se o manual for editado direto (por exemplo, para colocar as animações), não rode o gerador de novo sem incorporar
-  essas edições nele.
+  Para recriar a cópia, rode `gerar_copia.py` e depois `aplicar_animacoes.py manual-atualizado.html`. O script das
+  animações está no branch `claude/animacoes-entrega`, na pasta `entrega/treino-em-casa/`. Se rodar só o
+  `gerar_copia.py`, as animações novas somem.
+
+## Animações
+
+As animações dos exercícios novos foram feitas no repositório do manual anatômico, a partir de
+`ANIMACOES_PENDENTES.md`, e aplicadas com `aplicar_animacoes.py` (entrega no branch `claude/animacoes-entrega`,
+commit `38c5683`).
+
+- **9 animações novas:** dobradiça de quadril, agachamento dividido, desenvolvimento, prancha lateral, elevação de
+  panturrilha, apoio em uma perna, tornozelo na parede (terça e quarta), deslizamento na parede e rotação torácica.
+  Seguem o padrão das antigas: animação de 72 quadros, quadro parado "Início / Ponto final" ao tocar, e versão parada
+  para quem pede menos movimento.
+- **Circuito de sábado:** em vez de uma animação, uma grade com as estações. As que já têm animação (sentar e
+  levantar, flexão, remada, avanço) mostram o quadro "Início / Ponto final". As demais aparecem só como texto.
+- Cada cartão novo ganhou a legenda de cores e a lista "Músculos destacados na animação", iguais ao que a animação
+  pinta.
+- **Diferenças em relação ao briefing:** o desenvolvimento usa um halter leve. O apoio em uma perna usa a ponta dos
+  dedos numa bancada (o título do cartão ainda diz "mão na parede"; os passos dizem "parede ou bancada"). A prancha
+  lateral é vista mais de cima, para mostrar o oblíquo.
+- O arquivo passou de 4,2 para 6,9 MB.
 
 ## Técnico
 

@@ -28,7 +28,7 @@ for ex in ordem:
     b, c = D["base"][ex], card(ex)
     dias = ", ".join(NOMES_DIA[d] for d in DIAS if ex in DIAS[d]["exercicios"])
     out.append(f"### {b['nome']}\n")
-    out.append(f"- **ID:** `{ex}` · **Tipo:** {b['tipo']} · **Padrão:** {c['padrao']} · **Dias:** {dias} · **Animação 3D:** {'sim' if c['anim'] else 'pendente'}")
+    out.append(f"- **ID:** `{ex}` · **Tipo:** {b['tipo']} · **Padrão:** {c['padrao']} · **Dias:** {dias} · **Animação 3D:** {('miniaturas das estações' if ex == 'circuito' else 'sim') if c['anim'] else 'pendente'}")
     out.append(f"- **Objetivo:** {c['praque']} Região principal: {c['regiao']}. Auxiliares/controle: {c['aux']}.")
     out.append("- **Músculos:** " + "; ".join(f"{n} ({r})" for n, r in c["musc"]))
     out.append("- **Execução:**\n" + "\n".join(f"  {i}. {p}" for i, p in enumerate(c["passos"], 1)))

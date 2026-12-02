@@ -1,5 +1,8 @@
 # Animações 3D pendentes
 
+> **Concluído.** As animações foram criadas e aplicadas no `manual-atualizado.html` (veja a seção "Animações" de
+> `MUDANCAS.md`). Este briefing fica como registro de como elas foram especificadas.
+
 Briefing para uma sessão dedicada a criar as animações que faltam no `manual-atualizado.html`. São **10 movimentos**
 que hoje aparecem com uma caixa listrada ("Exercício novo desta versão: ainda sem animação 3D").
 
