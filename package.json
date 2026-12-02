@@ -1,0 +1,8 @@
+{
+  "name": "treino-em-casa",
+  "private": true,
+  "description": "Atalho para o Project Minder servir o app estático.",
+  "scripts": {
+    "dev": "python -m http.server 8092 --bind 127.0.0.1"
+  }
+}
