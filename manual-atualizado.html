@@ -405,6 +405,20 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 </section>
 <div class="cartao"><h2>Regras de todos os dias</h2><ul><li>Todos os dias começam com caminhada leve (ou descanso no domingo).</li><li>Nos dias de força, aqueça 5 a 10min (a caminhada leve serve) e faça a primeira série de cada exercício mais fácil. O restante da caminhada pode ficar para depois.</li><li>Pausas de 60 a 90s entre séries (até 2 a 3min nos mais difíceis). Termine cada série com 1 a 3 repetições em reserva — 2 a 3 no começo. Chegar à falha não é necessário.</li><li>Alongamento parado e longo fica para o fim do treino ou para os dias de mobilidade; antes da força, prefira movimentos ativos. Alongar sem dor.</li><li>Teste da fala: moderado = você fala frases; vigoroso = só poucas palavras. Na escala de 0 a 10, moderado é 5 a 6.</li><li>Ao marcar “Feito” num exercício de força, diga como foi: isso decide quando evoluir.</li><li>A duração é um teto flexível; não precisa ser preenchida.</li></ul></div>
 
+<div class="cartao"><h2>Equilíbrio da semana</h2>
+  <table class="tabela"><thead><tr><th scope="col">Dia</th><th scope="col">Foco</th><th scope="col">Itens</th></tr></thead><tbody>
+  <tr><th scope="row">Seg</th><td data-rotulo="Foco">Força A — agachar, empurrar, quadril, puxar, anti-rotação</td><td data-rotulo="Itens">7</td></tr>
+  <tr><th scope="row">Ter</th><td data-rotulo="Foco">Mobilidade de quadril e tornozelo</td><td data-rotulo="Itens">6</td></tr>
+  <tr><th scope="row">Qua</th><td data-rotulo="Foco">Equilíbrio, controle do tronco e panturrilha (carga baixa)</td><td data-rotulo="Itens">6</td></tr>
+  <tr><th scope="row">Qui</th><td data-rotulo="Foco">Força B — uma perna, empurrar vertical, dobradiça, puxar, prancha lateral</td><td data-rotulo="Itens">6</td></tr>
+  <tr><th scope="row">Sex</th><td data-rotulo="Foco">Mobilidade de coluna torácica e ombros</td><td data-rotulo="Itens">6</td></tr>
+  <tr><th scope="row">Sáb</th><td data-rotulo="Foco">Resistência: caminhada + circuito moderado</td><td data-rotulo="Itens">6</td></tr>
+  <tr><th scope="row">Dom</th><td data-rotulo="Foco">Descanso ativo</td><td data-rotulo="Itens">2</td></tr>
+  </tbody></table>
+  <p class="nota">Força pesada fica em dias não seguidos (seg e qui). Quarta usa carga baixa para não atrapalhar a
+  recuperação. Alongamento parado aparece no fim dos dias de mobilidade e de resistência; antes da força, só movimentos ativos.</p>
+</div>
+
 <section class="secao" id="cores">
   <details class="cartao recolhivel">
     <summary><h2>Como ler as cores</h2></summary>
@@ -671,9 +685,10 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 <section class="dia secao" id="dia-terca" data-dia="terca" data-tipo="mobilidade" aria-labelledby="titulo-terca">
   <header>
     <h2 id="titulo-terca">Terça</h2>
-    <span class="etiqueta">Caminhada + mobilidade</span>
+    <span class="etiqueta">Mobilidade: quadril e tornozelo</span>
   </header>
   <p class="resumo-dia">Duração aproximada: 30 a 40min (teto flexível). 6 exercícios.
+    Foco: mobilidade dinâmica do tornozelo e alongamento de quadril e panturrilha.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
 <details class="item" id="terca-caminhada" data-ex="caminhada">
@@ -716,9 +731,42 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
+<details class="item" id="terca-tornozelo" data-ex="tornozelo">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Mobilidade de tornozelo (joelho em direção à parede)</span> <span class="dose" data-dose>2 séries de 8 repetições por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
+    <label class="feito"><input type="checkbox" data-chave="terca:tornozelo" aria-label="Feito"></label>
+  </summary>
+  <div class="so-js" data-retorno hidden></div>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
+  <div class="ex-corpo">
+    <div><div class="anim pendente" role="img" aria-label="Sem animação para mobilidade de tornozelo (joelho em direção à parede)">Exercício novo desta versão: ainda sem animação 3D. Siga os passos.</div></div>
+    <div>
+      <ol class="passos"><li>De frente para a parede, com as mãos apoiadas, coloque um pé à frente, a um palmo da parede.</li><li>Leve o joelho da frente em direção à parede, na linha do segundo dedo, sem tirar o calcanhar do chão.</li><li>Volte devagar. Se o joelho encosta fácil, afaste o pé um pouco. Todas de um lado e troque.</li></ol>
+      <p><strong>Atenção:</strong> Movimento ativo, sem dor; não é alongamento forçado. Dor na frente do tornozelo pede amplitude menor.</p>
+      <dl class="tecnica">
+        <dt>Respiração</dt><dd>Respire normalmente; movimento lento e ritmado.</dd>
+        <dt>Evite</dt><dd>Levantar o calcanhar, deixar o joelho cair para dentro ou forçar no fim da amplitude.</dd>
+      </dl>
+    </div>
+  </div>
+  <details>
+    <summary>Músculos e objetivo</summary>
+    <div class="legenda" aria-hidden="true"><span style="--c:#397DBA">Alongado</span><span style="--c:#DB873B">Auxiliar</span><span style="--c:#E3B23C">Estabilizador</span></div>
+    <ul class="musculos" aria-label="Músculos envolvidos"><li style="--c:#397DBA">Sóleo <span class="sr">(alongado)</span></li><li style="--c:#397DBA">Gastrocnêmio <span class="sr">(alongado)</span></li><li style="--c:#DB873B">Tibial anterior <span class="sr">(auxiliar)</span></li><li style="--c:#E3B23C">Quadríceps (reto femoral) <span class="sr">(estabilizador)</span></li></ul>
+    <p class="regioes"><strong>Região principal:</strong> Panturrilha e tornozelo (amplitude ativa)<br>
+    <strong>Auxiliares / controle:</strong> Tibial anterior puxa o joelho à frente<br>
+    <strong>Para quê:</strong> Tornozelo mais livre para agachar, subir escadas e caminhar.</p>
+    <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade dinâmica — tornozelo<br>
+    <strong>Confiança:</strong> A dorsiflexão do tornozelo se associa à mecânica do agachamento, mas não está provado que aumentá-la isoladamente previna lesão. Dose: orientação prática.</p>
+    <p class="regioes">Base: relatório científico, seção 4. Participação muscular esperada, não medição.</p>
+  </details>
+  <div class="so-js" data-trocar hidden></div>
+</details>
 <details class="item" id="terca-hip" data-ex="hip">
   <summary class="cab">
-    <h3><span class="num">2.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20 a 30s por lado</span>
+    <h3><span class="num">3.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20 a 30s por lado</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:hip" aria-label="Feito"></label>
   </summary>
@@ -751,7 +799,7 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 </details>
 <details class="item" id="terca-butterfly" data-ex="butterfly">
   <summary class="cab">
-    <h3><span class="num">3.</span> <span data-nome>Alongamento borboleta</span> <span class="dose" data-dose>20 a 30s</span>
+    <h3><span class="num">4.</span> <span data-nome>Alongamento borboleta</span> <span class="dose" data-dose>20 a 30s</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="terca:butterfly" aria-label="Feito"></label>
   </summary>
@@ -779,39 +827,6 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
     <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade — alongamento estático<br>
     <strong>Confiança:</strong> Alongamento/mobilidade: útil para amplitude e bem-estar; sem promessa de prevenir lesão. Dose (tempo por posição): orientação prática, não protocolo.</p>
     <p class="regioes"><a href="https://www.nasm.org/workout-exercise-guidance" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
-  </details>
-  <div class="so-js" data-trocar hidden></div>
-</details>
-<details class="item" id="terca-child" data-ex="child">
-  <summary class="cab">
-    <h3><span class="num">4.</span> <span data-nome>Postura da criança</span> <span class="dose" data-dose>20 a 40s</span>
-      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
-    <label class="feito"><input type="checkbox" data-chave="terca:child" aria-label="Feito"></label>
-  </summary>
-  <div class="so-js" data-retorno hidden></div>
-  <div class="so-js" data-sugestao hidden></div>
-  <div class="so-js variacao" data-variacao hidden></div>
-  <div class="ex-corpo">
-    <div><div class="anim anim-child" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de postura da criança. Fases: Quatro apoios, mãos um pouco à frente; Leve o quadril em direção aos calcanhares; Relaxe e respire 20–40 s; Volte devagar. Em destaque como alongado: Eretores da espinha, Grande dorsal, Glúteo máximo."></div></div>
-    <div>
-      <ol class="passos"><li>Ajoelhe no colchonete, com as mãos no chão.</li><li>Leve o quadril para trás, aproximando-o dos calcanhares sem forçar os joelhos.</li><li>Estenda os braços à frente, relaxe o pescoço e respire. Use almofada se necessário.</li></ol>
-      
-      <dl class="tecnica">
-        <dt>Respiração</dt><dd>Respire lentamente, relaxando o tronco.</dd>
-        <dt>Evite</dt><dd>Forçar joelhos ou tornozelos, prender a respiração, comprimir o pescoço.</dd>
-      </dl>
-    </div>
-  </div>
-  <details>
-    <summary>Músculos e objetivo</summary>
-    <div class="legenda" aria-hidden="true"><span style="--c:#397DBA">Alongado</span></div>
-    <ul class="musculos" aria-label="Músculos destacados na animação"><li style="--c:#397DBA">Eretores da espinha <span class="sr">(alongado)</span></li><li style="--c:#397DBA">Grande dorsal <span class="sr">(alongado)</span></li><li style="--c:#397DBA">Glúteo máximo <span class="sr">(alongado)</span></li></ul>
-    <p class="regioes"><strong>Região principal:</strong> Costas e glúteos (alongamento)<br>
-    <strong>Auxiliares / controle:</strong> Ombros e quadril: mobilidade<br>
-    <strong>Para quê:</strong> Relaxamento de costas e quadril.</p>
-    <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade — alongamento estático<br>
-    <strong>Confiança:</strong> Alongamento/mobilidade: útil para amplitude e bem-estar; sem promessa de prevenir lesão. Dose (tempo por posição): orientação prática, não protocolo.</p>
-    <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
@@ -887,9 +902,10 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 <section class="dia secao" id="dia-quarta" data-dia="quarta" data-tipo="recuperacao" aria-labelledby="titulo-quarta">
   <header>
     <h2 id="titulo-quarta">Quarta</h2>
-    <span class="etiqueta">Recuperação ativa</span>
+    <span class="etiqueta">Controle e equilíbrio (leve)</span>
   </header>
-  <p class="resumo-dia">Duração aproximada: 20 a 30min (teto flexível). 3 exercícios.
+  <p class="resumo-dia">Duração aproximada: 25 a 35min (teto flexível). 6 exercícios.
+    Foco: equilíbrio, controle do tronco e panturrilha, com carga baixa — não cansa para a Força B de quinta.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
 <details class="item" id="quarta-caminhada" data-ex="caminhada">
@@ -932,42 +948,141 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
-<details class="item" id="quarta-child" data-ex="child">
+<details class="item" id="quarta-tornozelo" data-ex="tornozelo">
   <summary class="cab">
-    <h3><span class="num">2.</span> <span data-nome>Postura da criança</span> <span class="dose" data-dose>20 a 40s</span>
+    <h3><span class="num">2.</span> <span data-nome>Mobilidade de tornozelo (joelho em direção à parede)</span> <span class="dose" data-dose>2 séries de 8 repetições por lado</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
-    <label class="feito"><input type="checkbox" data-chave="quarta:child" aria-label="Feito"></label>
+    <label class="feito"><input type="checkbox" data-chave="quarta:tornozelo" aria-label="Feito"></label>
   </summary>
   <div class="so-js" data-retorno hidden></div>
   <div class="so-js" data-sugestao hidden></div>
   <div class="so-js variacao" data-variacao hidden></div>
   <div class="ex-corpo">
-    <div><div class="anim anim-child" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de postura da criança. Fases: Quatro apoios, mãos um pouco à frente; Leve o quadril em direção aos calcanhares; Relaxe e respire 20–40 s; Volte devagar. Em destaque como alongado: Eretores da espinha, Grande dorsal, Glúteo máximo."></div></div>
+    <div><div class="anim pendente" role="img" aria-label="Sem animação para mobilidade de tornozelo (joelho em direção à parede)">Exercício novo desta versão: ainda sem animação 3D. Siga os passos.</div></div>
     <div>
-      <ol class="passos"><li>Ajoelhe no colchonete, com as mãos no chão.</li><li>Leve o quadril para trás, aproximando-o dos calcanhares sem forçar os joelhos.</li><li>Estenda os braços à frente, relaxe o pescoço e respire. Use almofada se necessário.</li></ol>
-      
+      <ol class="passos"><li>De frente para a parede, com as mãos apoiadas, coloque um pé à frente, a um palmo da parede.</li><li>Leve o joelho da frente em direção à parede, na linha do segundo dedo, sem tirar o calcanhar do chão.</li><li>Volte devagar. Se o joelho encosta fácil, afaste o pé um pouco. Todas de um lado e troque.</li></ol>
+      <p><strong>Atenção:</strong> Movimento ativo, sem dor; não é alongamento forçado. Dor na frente do tornozelo pede amplitude menor.</p>
       <dl class="tecnica">
-        <dt>Respiração</dt><dd>Respire lentamente, relaxando o tronco.</dd>
-        <dt>Evite</dt><dd>Forçar joelhos ou tornozelos, prender a respiração, comprimir o pescoço.</dd>
+        <dt>Respiração</dt><dd>Respire normalmente; movimento lento e ritmado.</dd>
+        <dt>Evite</dt><dd>Levantar o calcanhar, deixar o joelho cair para dentro ou forçar no fim da amplitude.</dd>
       </dl>
     </div>
   </div>
   <details>
     <summary>Músculos e objetivo</summary>
-    <div class="legenda" aria-hidden="true"><span style="--c:#397DBA">Alongado</span></div>
-    <ul class="musculos" aria-label="Músculos destacados na animação"><li style="--c:#397DBA">Eretores da espinha <span class="sr">(alongado)</span></li><li style="--c:#397DBA">Grande dorsal <span class="sr">(alongado)</span></li><li style="--c:#397DBA">Glúteo máximo <span class="sr">(alongado)</span></li></ul>
-    <p class="regioes"><strong>Região principal:</strong> Costas e glúteos (alongamento)<br>
-    <strong>Auxiliares / controle:</strong> Ombros e quadril: mobilidade<br>
-    <strong>Para quê:</strong> Relaxamento de costas e quadril.</p>
-    <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade — alongamento estático<br>
-    <strong>Confiança:</strong> Alongamento/mobilidade: útil para amplitude e bem-estar; sem promessa de prevenir lesão. Dose (tempo por posição): orientação prática, não protocolo.</p>
-    <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
+    <div class="legenda" aria-hidden="true"><span style="--c:#397DBA">Alongado</span><span style="--c:#DB873B">Auxiliar</span><span style="--c:#E3B23C">Estabilizador</span></div>
+    <ul class="musculos" aria-label="Músculos envolvidos"><li style="--c:#397DBA">Sóleo <span class="sr">(alongado)</span></li><li style="--c:#397DBA">Gastrocnêmio <span class="sr">(alongado)</span></li><li style="--c:#DB873B">Tibial anterior <span class="sr">(auxiliar)</span></li><li style="--c:#E3B23C">Quadríceps (reto femoral) <span class="sr">(estabilizador)</span></li></ul>
+    <p class="regioes"><strong>Região principal:</strong> Panturrilha e tornozelo (amplitude ativa)<br>
+    <strong>Auxiliares / controle:</strong> Tibial anterior puxa o joelho à frente<br>
+    <strong>Para quê:</strong> Tornozelo mais livre para agachar, subir escadas e caminhar.</p>
+    <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade dinâmica — tornozelo<br>
+    <strong>Confiança:</strong> A dorsiflexão do tornozelo se associa à mecânica do agachamento, mas não está provado que aumentá-la isoladamente previna lesão. Dose: orientação prática.</p>
+    <p class="regioes">Base: relatório científico, seção 4. Participação muscular esperada, não medição.</p>
+  </details>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quarta-equilibrio" data-ex="equilibrio">
+  <summary class="cab">
+    <h3><span class="num">3.</span> <span data-nome>Apoio em uma perna com a mão na parede</span> <span class="dose" data-dose>2 vezes de 10 a 20s por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
+    <label class="feito"><input type="checkbox" data-chave="quarta:equilibrio" aria-label="Feito"></label>
+  </summary>
+  <div class="so-js" data-retorno hidden></div>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
+  <div class="ex-corpo">
+    <div><div class="anim pendente" role="img" aria-label="Sem animação para apoio em uma perna com a mão na parede">Exercício novo desta versão: ainda sem animação 3D. Siga os passos.</div></div>
+    <div>
+      <ol class="passos"><li>Fique ao lado de uma parede ou bancada firme, com a ponta dos dedos apoiada.</li><li>Tire um pé do chão alguns centímetros, quadril nivelado, olhar à frente.</li><li>Sustente respirando; apoie o pé quando precisar. Troque de lado.</li></ol>
+      <p><strong>Atenção:</strong> Sempre com apoio firme ao alcance e espaço livre. Com histórico de quedas, faça com alguém por perto.</p>
+      <dl class="tecnica">
+        <dt>Respiração</dt><dd>Respire normalmente; não prenda o ar para se equilibrar.</dd>
+        <dt>Evite</dt><dd>Quadril caindo para o lado da perna livre, joelho de apoio travado ou apoiar todo o peso na mão.</dd>
+      </dl>
+    </div>
+  </div>
+  <details>
+    <summary>Músculos e objetivo</summary>
+    <div class="legenda" aria-hidden="true"><span style="--c:#C64940">Principal</span><span style="--c:#DB873B">Auxiliar</span><span style="--c:#E3B23C">Estabilizador</span></div>
+    <ul class="musculos" aria-label="Músculos envolvidos"><li style="--c:#C64940">Glúteo médio <span class="sr">(principal)</span></li><li style="--c:#DB873B">Fibulares <span class="sr">(auxiliar)</span></li><li style="--c:#DB873B">Sóleo <span class="sr">(auxiliar)</span></li><li style="--c:#E3B23C">Oblíquo externo <span class="sr">(estabilizador)</span></li></ul>
+    <p class="regioes"><strong>Região principal:</strong> Glúteo médio e músculos do tornozelo<br>
+    <strong>Auxiliares / controle:</strong> Fibulares e sóleo; tronco estabiliza<br>
+    <strong>Para quê:</strong> Equilíbrio e controle do quadril para caminhar e trocar de direção.</p>
+    <p class="regioes"><strong>Padrão de movimento:</strong> Equilíbrio e transferência<br>
+    <strong>Confiança:</strong> Equilíbrio melhora com treino em casa em idosos saudáveis (efeito pequeno a moderado); em adultos jovens a evidência é menos direta. Progressão: orientação prática.</p>
+    <p class="regioes">Base: relatório científico, seção 2 (padrão 17). Participação muscular esperada, não medição.</p>
+  </details>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quarta-dead" data-ex="dead">
+  <summary class="cab">
+    <h3><span class="num">4.</span> <span data-nome>Dead bug simplificado</span> <span class="dose" data-dose>1 a 2 séries de 5 a 6 repetições por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
+    <label class="feito"><input type="checkbox" data-chave="quarta:dead" aria-label="Feito"></label>
+  </summary>
+  <div class="so-js" data-retorno hidden></div>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
+  <div class="ex-corpo">
+    <div><div class="anim anim-dead" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de dead bug simplificado. Fases: Braços para o teto, joelhos a 90°; Expire: abaixe o calcanhar esquerdo devagar; Toque leve, lombar parada; Inspire: volte ao centro; Depois, alterne o lado. Em destaque como principal: Reto abdominal, Oblíquo externo. Em destaque como auxiliar: Flexores do quadril (iliopsoas), Quadríceps (reto femoral)."></div></div>
+    <div>
+      <ol class="passos"><li>Deite de costas com braços para cima e joelhos dobrados sobre o quadril.</li><li>Solte o ar e abaixe um calcanhar em direção ao chão, sem deixar a lombar arquear.</li><li>Volte ao centro e alterne. Reduza a amplitude se perder o controle.</li></ol>
+      <p><strong>Atenção:</strong> Fase inicial: braços parados apontando para o teto; só um calcanhar desce por vez.</p>
+      <dl class="tecnica">
+        <dt>Respiração</dt><dd>Expire ao abaixar a perna; inspire ao retornar.</dd>
+        <dt>Evite</dt><dd>Arquear a lombar, estender demais a perna ou prender o ar.</dd>
+      </dl>
+    </div>
+  </div>
+  <details>
+    <summary>Músculos e objetivo</summary>
+    <div class="legenda" aria-hidden="true"><span style="--c:#C64940">Principal</span><span style="--c:#DB873B">Auxiliar</span></div>
+    <ul class="musculos" aria-label="Músculos destacados na animação"><li style="--c:#C64940">Reto abdominal <span class="sr">(principal)</span></li><li style="--c:#C64940">Oblíquo externo <span class="sr">(principal)</span></li><li style="--c:#DB873B">Flexores do quadril (iliopsoas) <span class="sr">(auxiliar)</span></li><li style="--c:#DB873B">Quadríceps (reto femoral) <span class="sr">(auxiliar)</span></li></ul>
+    <p class="regioes"><strong>Região principal:</strong> Abdômen profundo e reto abdominal<br>
+    <strong>Auxiliares / controle:</strong> Flexores do quadril: controle das pernas<br>
+    <strong>Para quê:</strong> Abdômen e controle do movimento das pernas.</p>
+    <p class="regioes"><strong>Padrão de movimento:</strong> Anti-extensão (tronco)<br>
+    <strong>Confiança:</strong> Sequência de core: inferência prática; dor irradiada ou dormência não é “falta de força”.</p>
+    <p class="regioes"><a href="https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/pelvic-health-core-and-diastasis-recti-abdominis-exercises" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
+  </details>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="quarta-calfraise" data-ex="calfraise">
+  <summary class="cab">
+    <h3><span class="num">5.</span> <span data-nome>Elevação de panturrilha em pé</span> <span class="dose" data-dose>1 a 2 séries de 10 a 15 repetições</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
+    <label class="feito"><input type="checkbox" data-chave="quarta:calfraise" aria-label="Feito"></label>
+  </summary>
+  <div class="so-js" data-retorno hidden></div>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
+  <div class="ex-corpo">
+    <div><div class="anim pendente" role="img" aria-label="Sem animação para elevação de panturrilha em pé">Exercício novo desta versão: ainda sem animação 3D. Siga os passos.</div></div>
+    <div>
+      <ol class="passos"><li>De frente para a parede ou um encosto firme, segure com as mãos.</li><li>Suba na ponta dos pés e pare 1 segundo no alto.</li><li>Desça devagar até o calcanhar tocar o chão, mantendo o tornozelo alinhado.</li></ol>
+      <p><strong>Atenção:</strong> Dor aguda no tendão (atrás do tornozelo), inchaço súbito ou perda de força: pare e procure avaliação.</p>
+      <dl class="tecnica">
+        <dt>Respiração</dt><dd>Respire normalmente; subida controlada e descida lenta.</dd>
+        <dt>Evite</dt><dd>Quicar, encurtar a amplitude ou deixar o tornozelo virar para dentro ou para fora.</dd>
+      </dl>
+    </div>
+  </div>
+  <details>
+    <summary>Músculos e objetivo</summary>
+    <div class="legenda" aria-hidden="true"><span style="--c:#C64940">Principal</span><span style="--c:#DB873B">Auxiliar</span><span style="--c:#E3B23C">Estabilizador</span></div>
+    <ul class="musculos" aria-label="Músculos envolvidos"><li style="--c:#C64940">Gastrocnêmio <span class="sr">(principal)</span></li><li style="--c:#DB873B">Sóleo <span class="sr">(auxiliar)</span></li><li style="--c:#E3B23C">Fibulares <span class="sr">(estabilizador)</span></li></ul>
+    <p class="regioes"><strong>Região principal:</strong> Panturrilha (gastrocnêmio)<br>
+    <strong>Auxiliares / controle:</strong> Sóleo; fibulares estabilizam o tornozelo<br>
+    <strong>Para quê:</strong> Força da panturrilha para caminhar, subir escadas e equilíbrio.</p>
+    <p class="regioes"><strong>Padrão de movimento:</strong> Flexão plantar<br>
+    <strong>Confiança:</strong> Benefício do treino de força: moderada-alta (sínteses amplas em adultos saudáveis). Escolha desta variação, cadência e técnica: orientação prática.</p>
+    <p class="regioes">Base: relatório científico, seção 3.6. Participação muscular esperada, não medição.</p>
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
 <details class="item" id="quarta-breath" data-ex="breath">
   <summary class="cab">
-    <h3><span class="num">3.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3 a 5min</span>
+    <h3><span class="num">6.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3 a 5min</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quarta:breath" aria-label="Feito"></label>
   </summary>
@@ -1006,8 +1121,8 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
     <h2 id="titulo-quinta">Quinta</h2>
     <span class="etiqueta">Força B</span>
   </header>
-  <p class="resumo-dia">Duração aproximada: 35 a 45min (teto flexível). 8 exercícios.
-    Padrões: unilateral de pernas, empurrar vertical, dobradiça de quadril, puxar, anti-extensão, anti-flexão lateral e panturrilha.
+  <p class="resumo-dia">Duração aproximada: 30 a 45min (teto flexível). 6 exercícios.
+    Padrões: unilateral de pernas, empurrar vertical, dobradiça de quadril, puxar e anti-flexão lateral.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
 <details class="item" id="quinta-caminhada" data-ex="caminhada">
@@ -1149,42 +1264,9 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
-<details class="item" id="quinta-dead" data-ex="dead">
-  <summary class="cab">
-    <h3><span class="num">5.</span> <span data-nome>Dead bug simplificado</span> <span class="dose" data-dose>1 a 2 séries de 5 a 6 repetições por lado</span>
-      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
-    <label class="feito"><input type="checkbox" data-chave="quinta:dead" aria-label="Feito"></label>
-  </summary>
-  <div class="so-js" data-retorno hidden></div>
-  <div class="so-js" data-sugestao hidden></div>
-  <div class="so-js variacao" data-variacao hidden></div>
-  <div class="ex-corpo">
-    <div><div class="anim anim-dead" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, de dead bug simplificado. Fases: Braços para o teto, joelhos a 90°; Expire: abaixe o calcanhar esquerdo devagar; Toque leve, lombar parada; Inspire: volte ao centro; Depois, alterne o lado. Em destaque como principal: Reto abdominal, Oblíquo externo. Em destaque como auxiliar: Flexores do quadril (iliopsoas), Quadríceps (reto femoral)."></div></div>
-    <div>
-      <ol class="passos"><li>Deite de costas com braços para cima e joelhos dobrados sobre o quadril.</li><li>Solte o ar e abaixe um calcanhar em direção ao chão, sem deixar a lombar arquear.</li><li>Volte ao centro e alterne. Reduza a amplitude se perder o controle.</li></ol>
-      <p><strong>Atenção:</strong> Fase inicial: braços parados apontando para o teto; só um calcanhar desce por vez.</p>
-      <dl class="tecnica">
-        <dt>Respiração</dt><dd>Expire ao abaixar a perna; inspire ao retornar.</dd>
-        <dt>Evite</dt><dd>Arquear a lombar, estender demais a perna ou prender o ar.</dd>
-      </dl>
-    </div>
-  </div>
-  <details>
-    <summary>Músculos e objetivo</summary>
-    <div class="legenda" aria-hidden="true"><span style="--c:#C64940">Principal</span><span style="--c:#DB873B">Auxiliar</span></div>
-    <ul class="musculos" aria-label="Músculos destacados na animação"><li style="--c:#C64940">Reto abdominal <span class="sr">(principal)</span></li><li style="--c:#C64940">Oblíquo externo <span class="sr">(principal)</span></li><li style="--c:#DB873B">Flexores do quadril (iliopsoas) <span class="sr">(auxiliar)</span></li><li style="--c:#DB873B">Quadríceps (reto femoral) <span class="sr">(auxiliar)</span></li></ul>
-    <p class="regioes"><strong>Região principal:</strong> Abdômen profundo e reto abdominal<br>
-    <strong>Auxiliares / controle:</strong> Flexores do quadril: controle das pernas<br>
-    <strong>Para quê:</strong> Abdômen e controle do movimento das pernas.</p>
-    <p class="regioes"><strong>Padrão de movimento:</strong> Anti-extensão (tronco)<br>
-    <strong>Confiança:</strong> Sequência de core: inferência prática; dor irradiada ou dormência não é “falta de força”.</p>
-    <p class="regioes"><a href="https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/pelvic-health-core-and-diastasis-recti-abdominis-exercises" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
-  </details>
-  <div class="so-js" data-trocar hidden></div>
-</details>
 <details class="item" id="quinta-lateral" data-ex="lateral">
   <summary class="cab">
-    <h3><span class="num">6.</span> <span data-nome>Prancha lateral com joelhos</span> <span class="dose" data-dose>1 a 2 séries de 10 a 15s por lado</span>
+    <h3><span class="num">5.</span> <span data-nome>Prancha lateral com joelhos</span> <span class="dose" data-dose>1 a 2 séries de 10 a 15s por lado</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:lateral" aria-label="Feito"></label>
   </summary>
@@ -1215,42 +1297,9 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
-<details class="item" id="quinta-calfraise" data-ex="calfraise">
-  <summary class="cab">
-    <h3><span class="num">7.</span> <span data-nome>Elevação de panturrilha em pé</span> <span class="dose" data-dose>1 a 2 séries de 10 a 15 repetições</span>
-      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
-    <label class="feito"><input type="checkbox" data-chave="quinta:calfraise" aria-label="Feito"></label>
-  </summary>
-  <div class="so-js" data-retorno hidden></div>
-  <div class="so-js" data-sugestao hidden></div>
-  <div class="so-js variacao" data-variacao hidden></div>
-  <div class="ex-corpo">
-    <div><div class="anim pendente" role="img" aria-label="Sem animação para elevação de panturrilha em pé">Exercício novo desta versão: ainda sem animação 3D. Siga os passos.</div></div>
-    <div>
-      <ol class="passos"><li>De frente para a parede ou um encosto firme, segure com as mãos.</li><li>Suba na ponta dos pés e pare 1 segundo no alto.</li><li>Desça devagar até o calcanhar tocar o chão, mantendo o tornozelo alinhado.</li></ol>
-      <p><strong>Atenção:</strong> Dor aguda no tendão (atrás do tornozelo), inchaço súbito ou perda de força: pare e procure avaliação.</p>
-      <dl class="tecnica">
-        <dt>Respiração</dt><dd>Respire normalmente; subida controlada e descida lenta.</dd>
-        <dt>Evite</dt><dd>Quicar, encurtar a amplitude ou deixar o tornozelo virar para dentro ou para fora.</dd>
-      </dl>
-    </div>
-  </div>
-  <details>
-    <summary>Músculos e objetivo</summary>
-    <div class="legenda" aria-hidden="true"><span style="--c:#C64940">Principal</span><span style="--c:#DB873B">Auxiliar</span><span style="--c:#E3B23C">Estabilizador</span></div>
-    <ul class="musculos" aria-label="Músculos envolvidos"><li style="--c:#C64940">Gastrocnêmio <span class="sr">(principal)</span></li><li style="--c:#DB873B">Sóleo <span class="sr">(auxiliar)</span></li><li style="--c:#E3B23C">Fibulares <span class="sr">(estabilizador)</span></li></ul>
-    <p class="regioes"><strong>Região principal:</strong> Panturrilha (gastrocnêmio)<br>
-    <strong>Auxiliares / controle:</strong> Sóleo; fibulares estabilizam o tornozelo<br>
-    <strong>Para quê:</strong> Força da panturrilha para caminhar, subir escadas e equilíbrio.</p>
-    <p class="regioes"><strong>Padrão de movimento:</strong> Flexão plantar<br>
-    <strong>Confiança:</strong> Benefício do treino de força: moderada-alta (sínteses amplas em adultos saudáveis). Escolha desta variação, cadência e técnica: orientação prática.</p>
-    <p class="regioes">Base: relatório científico, seção 3.6. Participação muscular esperada, não medição.</p>
-  </details>
-  <div class="so-js" data-trocar hidden></div>
-</details>
 <details class="item" id="quinta-breath" data-ex="breath">
   <summary class="cab">
-    <h3><span class="num">8.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3 a 5min</span>
+    <h3><span class="num">6.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3 a 5min</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="quinta:breath" aria-label="Feito"></label>
   </summary>
@@ -1287,9 +1336,10 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 <section class="dia secao" id="dia-sexta" data-dia="sexta" data-tipo="mobilidade" aria-labelledby="titulo-sexta">
   <header>
     <h2 id="titulo-sexta">Sexta</h2>
-    <span class="etiqueta">Caminhada + mobilidade</span>
+    <span class="etiqueta">Mobilidade: coluna e ombros</span>
   </header>
   <p class="resumo-dia">Duração aproximada: 30 a 40min (teto flexível). 6 exercícios.
+    Foco: rotação da coluna torácica, controle das escápulas e frente do quadril.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
 <details class="item" id="sexta-caminhada" data-ex="caminhada">
@@ -1332,9 +1382,75 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
+<details class="item" id="sexta-toracica" data-ex="toracica">
+  <summary class="cab">
+    <h3><span class="num">2.</span> <span data-nome>Rotação torácica deitado de lado (livro aberto)</span> <span class="dose" data-dose>6 movimentos por lado</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
+    <label class="feito"><input type="checkbox" data-chave="sexta:toracica" aria-label="Feito"></label>
+  </summary>
+  <div class="so-js" data-retorno hidden></div>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
+  <div class="ex-corpo">
+    <div><div class="anim pendente" role="img" aria-label="Sem animação para rotação torácica deitado de lado (livro aberto)">Exercício novo desta versão: ainda sem animação 3D. Siga os passos.</div></div>
+    <div>
+      <ol class="passos"><li>Deite de lado com quadril e joelhos dobrados à frente (almofada entre os joelhos) e os braços estendidos à frente, juntos.</li><li>Abra o braço de cima em arco, girando o peito para o teto e acompanhando a mão com o olhar.</li><li>Pare onde for confortável, sem os joelhos se separarem; volte devagar. Todas de um lado e troque.</li></ol>
+      <p><strong>Atenção:</strong> Amplitude sem dor. Formigamento no braço: diminua a abertura e, se persistir, procure avaliação.</p>
+      <dl class="tecnica">
+        <dt>Respiração</dt><dd>Expire ao abrir; inspire ao voltar.</dd>
+        <dt>Evite</dt><dd>Girar a pelve junto, forçar o ombro até o chão ou prender o ar.</dd>
+      </dl>
+    </div>
+  </div>
+  <details>
+    <summary>Músculos e objetivo</summary>
+    <div class="legenda" aria-hidden="true"><span style="--c:#397DBA">Alongado</span><span style="--c:#DB873B">Auxiliar</span></div>
+    <ul class="musculos" aria-label="Músculos envolvidos"><li style="--c:#397DBA">Peitoral maior <span class="sr">(alongado)</span></li><li style="--c:#397DBA">Oblíquo externo <span class="sr">(alongado)</span></li><li style="--c:#DB873B">Romboides e trapézio médio <span class="sr">(auxiliar)</span></li></ul>
+    <p class="regioes"><strong>Região principal:</strong> Coluna torácica e peitoral (amplitude ativa)<br>
+    <strong>Auxiliares / controle:</strong> Romboides e trapézio médio aproximam a escápula<br>
+    <strong>Para quê:</strong> Rodar o tronco com conforto; contrapõe muitas horas sentado.</p>
+    <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade dinâmica — coluna torácica<br>
+    <strong>Confiança:</strong> Orientação prática de mobilidade; não há prova de que corrija postura ou previna lesão.</p>
+    <p class="regioes">Base: relatório científico, seção 2 (padrão 14) e 4. Participação muscular esperada, não medição.</p>
+  </details>
+  <div class="so-js" data-trocar hidden></div>
+</details>
+<details class="item" id="sexta-ombro" data-ex="ombro">
+  <summary class="cab">
+    <h3><span class="num">3.</span> <span data-nome>Deslizamento na parede (ombros e escápulas)</span> <span class="dose" data-dose>1 a 2 séries de 8 repetições</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
+    <label class="feito"><input type="checkbox" data-chave="sexta:ombro" aria-label="Feito"></label>
+  </summary>
+  <div class="so-js" data-retorno hidden></div>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
+  <div class="ex-corpo">
+    <div><div class="anim pendente" role="img" aria-label="Sem animação para deslizamento na parede (ombros e escápulas)">Exercício novo desta versão: ainda sem animação 3D. Siga os passos.</div></div>
+    <div>
+      <ol class="passos"><li>De frente para a parede, apoie os antebraços na altura dos ombros, mãos na largura dos ombros, um pé à frente.</li><li>Deslize os antebraços para cima, em leve “V”, afastando suavemente as escápulas e sem encolher os ombros.</li><li>Suba só até onde não dói e desça devagar.</li></ol>
+      <p><strong>Atenção:</strong> Amplitude sem dor. Dor no ombro que persiste ou piora pede avaliação.</p>
+      <dl class="tecnica">
+        <dt>Respiração</dt><dd>Expire ao subir; inspire ao descer.</dd>
+        <dt>Evite</dt><dd>Encolher os ombros, arquear a lombar ou subir até sentir pinçar.</dd>
+      </dl>
+    </div>
+  </div>
+  <details>
+    <summary>Músculos e objetivo</summary>
+    <div class="legenda" aria-hidden="true"><span style="--c:#C64940">Principal</span><span style="--c:#DB873B">Auxiliar</span><span style="--c:#E3B23C">Estabilizador</span></div>
+    <ul class="musculos" aria-label="Músculos envolvidos"><li style="--c:#C64940">Serrátil anterior <span class="sr">(principal)</span></li><li style="--c:#C64940">Trapézio inferior <span class="sr">(principal)</span></li><li style="--c:#DB873B">Deltoide anterior <span class="sr">(auxiliar)</span></li><li style="--c:#E3B23C">Reto abdominal <span class="sr">(estabilizador)</span></li></ul>
+    <p class="regioes"><strong>Região principal:</strong> Serrátil anterior e trapézio inferior<br>
+    <strong>Auxiliares / controle:</strong> Deltoide; abdômen evita arquear a lombar<br>
+    <strong>Para quê:</strong> Controle das escápulas para empurrar e elevar os braços.</p>
+    <p class="regioes"><strong>Padrão de movimento:</strong> Controle de ombro e escápula<br>
+    <strong>Confiança:</strong> Um estudo não randomizado mostrou melhora de dor e função com controle motor em jovens com dor no ombro; não permite generalizar a sequência nem prometer prevenção.</p>
+    <p class="regioes">Base: relatório científico, seção 4. Participação muscular esperada, não medição.</p>
+  </details>
+  <div class="so-js" data-trocar hidden></div>
+</details>
 <details class="item" id="sexta-hip" data-ex="hip">
   <summary class="cab">
-    <h3><span class="num">2.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20 a 30s por lado</span>
+    <h3><span class="num">4.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20 a 30s por lado</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:hip" aria-label="Feito"></label>
   </summary>
@@ -1365,42 +1481,9 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
-<details class="item" id="sexta-butterfly" data-ex="butterfly">
-  <summary class="cab">
-    <h3><span class="num">3.</span> <span data-nome>Alongamento borboleta</span> <span class="dose" data-dose>20 a 30s</span>
-      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
-    <label class="feito"><input type="checkbox" data-chave="sexta:butterfly" aria-label="Feito"></label>
-  </summary>
-  <div class="so-js" data-retorno hidden></div>
-  <div class="so-js" data-sugestao hidden></div>
-  <div class="so-js variacao" data-variacao hidden></div>
-  <div class="ex-corpo">
-    <div><div class="anim anim-butterfly" data-anim role="img" aria-label="Animação 3D, vista de frente, levemente pela esquerda e de cima, de alongamento borboleta. Fases: Sente com as solas dos pés juntas; Deixe os joelhos abrirem para os lados; Sustente 20–30 s respirando; Volte devagar. Em destaque como alongado: Adutores. Em destaque como estabilizador: Eretores da espinha."></div></div>
-    <div>
-      <ol class="passos"><li>Sente com a coluna confortável e junte as solas dos pés.</li><li>Deixe os joelhos abrirem naturalmente, apoiando-os em almofadas se precisar.</li><li>Respire sem empurrar os joelhos; mantenha a posição sem dor.</li></ol>
-      
-      <dl class="tecnica">
-        <dt>Respiração</dt><dd>Respire devagar durante toda a posição.</dd>
-        <dt>Evite</dt><dd>Empurrar os joelhos, balançar as pernas ou forçar a virilha.</dd>
-      </dl>
-    </div>
-  </div>
-  <details>
-    <summary>Músculos e objetivo</summary>
-    <div class="legenda" aria-hidden="true"><span style="--c:#E3B23C">Estabilizador</span><span style="--c:#397DBA">Alongado</span></div>
-    <ul class="musculos" aria-label="Músculos destacados na animação"><li style="--c:#E3B23C">Eretores da espinha <span class="sr">(estabilizador)</span></li><li style="--c:#397DBA">Adutores <span class="sr">(alongado)</span></li></ul>
-    <p class="regioes"><strong>Região principal:</strong> Adutores, parte interna das coxas (alongamento)<br>
-    <strong>Auxiliares / controle:</strong> Tronco e quadril: sustentação leve<br>
-    <strong>Para quê:</strong> Mobilidade da parte interna das coxas.</p>
-    <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade — alongamento estático<br>
-    <strong>Confiança:</strong> Alongamento/mobilidade: útil para amplitude e bem-estar; sem promessa de prevenir lesão. Dose (tempo por posição): orientação prática, não protocolo.</p>
-    <p class="regioes"><a href="https://www.nasm.org/workout-exercise-guidance" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
-  </details>
-  <div class="so-js" data-trocar hidden></div>
-</details>
 <details class="item" id="sexta-child" data-ex="child">
   <summary class="cab">
-    <h3><span class="num">4.</span> <span data-nome>Postura da criança</span> <span class="dose" data-dose>20 a 40s</span>
+    <h3><span class="num">5.</span> <span data-nome>Postura da criança</span> <span class="dose" data-dose>20 a 40s</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sexta:child" aria-label="Feito"></label>
   </summary>
@@ -1428,39 +1511,6 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
     <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade — alongamento estático<br>
     <strong>Confiança:</strong> Alongamento/mobilidade: útil para amplitude e bem-estar; sem promessa de prevenir lesão. Dose (tempo por posição): orientação prática, não protocolo.</p>
     <p class="regioes"><a href="https://www.royalfree.nhs.uk/services/therapy-services/physiotherapy/musculoskeletal-outpatient-physiotherapy" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
-  </details>
-  <div class="so-js" data-trocar hidden></div>
-</details>
-<details class="item" id="sexta-calf" data-ex="calf">
-  <summary class="cab">
-    <h3><span class="num">5.</span> <span data-nome>Alongamento de panturrilha</span> <span class="dose" data-dose>20 a 30s por lado</span>
-      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
-    <label class="feito"><input type="checkbox" data-chave="sexta:calf" aria-label="Feito"></label>
-  </summary>
-  <div class="so-js" data-retorno hidden></div>
-  <div class="so-js" data-sugestao hidden></div>
-  <div class="so-js variacao" data-variacao hidden></div>
-  <div class="ex-corpo">
-    <div><div class="anim anim-calf" data-anim role="img" aria-label="Animação 3D, vista lateral esquerda, levemente por trás, de alongamento de panturrilha. Fases: Mãos na parede, pé esquerdo atrás; Dobre o joelho da frente e leve o corpo à frente; Sustente 20–30 s com o calcanhar no chão; Volte devagar e troque de lado. Em destaque como alongado: Gastrocnêmio."></div></div>
-    <div>
-      <ol class="passos"><li>Apoie as mãos na parede. Coloque um pé à frente e outro atrás.</li><li>Dobre o joelho da frente, mantendo a perna de trás esticada e o calcanhar no chão.</li><li>Sinta alongar a panturrilha sem dor; troque o lado.</li></ol>
-      
-      <dl class="tecnica">
-        <dt>Respiração</dt><dd>Respire normalmente durante a sustentação.</dd>
-        <dt>Evite</dt><dd>Elevar o calcanhar traseiro, virar o pé para fora ou forçar até sentir dor.</dd>
-      </dl>
-    </div>
-  </div>
-  <details>
-    <summary>Músculos e objetivo</summary>
-    <div class="legenda" aria-hidden="true"><span style="--c:#397DBA">Alongado</span></div>
-    <ul class="musculos" aria-label="Músculos destacados na animação"><li style="--c:#397DBA">Gastrocnêmio <span class="sr">(alongado)</span></li></ul>
-    <p class="regioes"><strong>Região principal:</strong> Gastrocnêmio e sóleo da perna de trás (alongamento)<br>
-    <strong>Auxiliares / controle:</strong> Tornozelo: mobilidade<br>
-    <strong>Para quê:</strong> Mobilidade do tornozelo para a caminhada.</p>
-    <p class="regioes"><strong>Padrão de movimento:</strong> Mobilidade — alongamento estático<br>
-    <strong>Confiança:</strong> Alongamento/mobilidade: útil para amplitude e bem-estar; sem promessa de prevenir lesão. Dose (tempo por posição): orientação prática, não protocolo.</p>
-    <p class="regioes"><a href="https://www.nhs.uk/live-well/exercise/flexibility-exercises/" rel="noopener noreferrer" target="_blank">Referência de execução</a> (abre só com internet)</p>
   </details>
   <div class="so-js" data-trocar hidden></div>
 </details>
@@ -1505,7 +1555,8 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
     <h2 id="titulo-sabado">Sábado</h2>
     <span class="etiqueta">Resistência + mobilidade</span>
   </header>
-  <p class="resumo-dia">Duração aproximada: 30 a 45min (teto flexível). 5 exercícios.
+  <p class="resumo-dia">Duração aproximada: 35 a 50min (teto flexível). 6 exercícios.
+    Foco: circuito moderado depois da caminhada e alongamento no fim.
     <span class="contador so-js" data-contador aria-live="polite"></span></p>
   
 <details class="item" id="sabado-caminhada" data-ex="caminhada">
@@ -1514,14 +1565,47 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
     <label class="feito"><input type="checkbox" data-chave="sabado:caminhada" aria-label="Feito"></label>
   </summary>
   <p>Intensidade leve: você consegue conversar (teste da fala).</p>
-  <p><strong>A partir da fase 3, opcional:</strong> intervalos moderados — 6 a 10 vezes, 20 a 30s de marcha rápida
+  <p><strong>A partir da fase 3, opcional (no lugar do circuito, se preferir):</strong> intervalos moderados — 6 a 10 vezes, 20 a 30s de marcha rápida
   (esforço 5 a 6 de 10: ainda fala frases curtas) e 60 a 90s leves. Só se a caminhada contínua já for confortável.
   Não é preciso esforço máximo; com doença cardíaca, pressão alta não controlada ou sintomas ao esforço, combine a
   intensidade com um profissional.</p>
 </details>
+<details class="item" id="sabado-circuito" data-ex="circuito">
+  <summary class="cab">
+    <h3><span class="num">1.</span> <span data-nome>Circuito de resistência (30s por estação)</span> <span class="dose" data-dose>1 volta de 6 estações (opcional)</span>
+      <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
+    <label class="feito"><input type="checkbox" data-chave="sabado:circuito" aria-label="Feito"></label>
+  </summary>
+  <div class="so-js" data-retorno hidden></div>
+  <div class="so-js" data-sugestao hidden></div>
+  <div class="so-js variacao" data-variacao hidden></div>
+  <div class="ex-corpo">
+    <div><div class="anim pendente" role="img" aria-label="Sem animação para circuito de resistência (30s por estação)">Exercício novo desta versão: ainda sem animação 3D. Siga os passos.</div></div>
+    <div>
+      <ol class="passos"><li>30s em cada estação, com 15 a 30s de transição leve: marcha rápida no lugar → sentar e levantar → flexão na parede.</li><li>Continue: subida no degrau baixo (ou marcha com joelho alto) → remada com mochila → passo lateral com braços (polichinelo sem salto).</li><li>Da fase 3 em diante, pode somar: avanço com apoio e escalador lento com as mãos na bancada.</li><li>Entre voltas, 2 a 3min andando devagar. Esforço 5 a 6 de 10: você ainda fala frases curtas.</li></ol>
+      <p><strong>Atenção:</strong> Faça depois da caminhada (já aquecido). Pare com dor no peito, falta de ar desproporcional ou tontura. Com doença do coração, pressão alta não controlada ou sintomas ao esforço, combine a intensidade com um profissional.</p>
+      <dl class="tecnica">
+        <dt>Respiração</dt><dd>Respire o tempo todo, sem prender; a fala curta é o seu medidor.</dd>
+        <dt>Evite</dt><dd>Correr contra o relógio, perder a técnica para fazer mais repetições ou ir até o esforço máximo.</dd>
+      </dl>
+    </div>
+  </div>
+  <details>
+    <summary>Músculos e objetivo</summary>
+    <div class="legenda" aria-hidden="true"><span style="--c:#C64940">Principal</span><span style="--c:#DB873B">Auxiliar</span><span style="--c:#E3B23C">Estabilizador</span></div>
+    <ul class="musculos" aria-label="Músculos envolvidos"><li style="--c:#C64940">Quadríceps (reto femoral) <span class="sr">(principal)</span></li><li style="--c:#C64940">Glúteo máximo <span class="sr">(principal)</span></li><li style="--c:#DB873B">Peitoral maior <span class="sr">(auxiliar)</span></li><li style="--c:#DB873B">Grande dorsal <span class="sr">(auxiliar)</span></li><li style="--c:#E3B23C">Reto abdominal <span class="sr">(estabilizador)</span></li></ul>
+    <p class="regioes"><strong>Região principal:</strong> Corpo inteiro, com ênfase em pernas<br>
+    <strong>Auxiliares / controle:</strong> Peito, costas e braços; tronco estabiliza<br>
+    <strong>Para quê:</strong> Resistência cardiorrespiratória e muscular sem equipamento caro.</p>
+    <p class="regioes"><strong>Padrão de movimento:</strong> Condicionamento — circuito e locomoção<br>
+    <strong>Confiança:</strong> Exercício em casa por intervalos melhora o condicionamento (VO2pico) frente a não treinar em estudos pequenos e muito diferentes entre si; o protocolo ideal não é conhecido. Estações: orientação prática.</p>
+    <p class="regioes">Base: relatório científico, seção 5. Participação muscular esperada, não medição.</p>
+  </details>
+  <div class="so-js" data-trocar hidden></div>
+</details>
 <details class="item" id="sabado-cat" data-ex="cat">
   <summary class="cab">
-    <h3><span class="num">1.</span> <span data-nome>Gato-vaca</span> <span class="dose" data-dose>6 a 10 movimentos</span>
+    <h3><span class="num">2.</span> <span data-nome>Gato-vaca</span> <span class="dose" data-dose>6 a 10 movimentos</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:cat" aria-label="Feito"></label>
   </summary>
@@ -1554,7 +1638,7 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 </details>
 <details class="item" id="sabado-hip" data-ex="hip">
   <summary class="cab">
-    <h3><span class="num">2.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20 a 30s por lado</span>
+    <h3><span class="num">3.</span> <span data-nome>Alongamento do flexor do quadril</span> <span class="dose" data-dose>20 a 30s por lado</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:hip" aria-label="Feito"></label>
   </summary>
@@ -1587,7 +1671,7 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 </details>
 <details class="item" id="sabado-butterfly" data-ex="butterfly">
   <summary class="cab">
-    <h3><span class="num">3.</span> <span data-nome>Alongamento borboleta</span> <span class="dose" data-dose>20 a 30s</span>
+    <h3><span class="num">4.</span> <span data-nome>Alongamento borboleta</span> <span class="dose" data-dose>20 a 30s</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:butterfly" aria-label="Feito"></label>
   </summary>
@@ -1620,7 +1704,7 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 </details>
 <details class="item" id="sabado-calf" data-ex="calf">
   <summary class="cab">
-    <h3><span class="num">4.</span> <span data-nome>Alongamento de panturrilha</span> <span class="dose" data-dose>20 a 30s por lado</span>
+    <h3><span class="num">5.</span> <span data-nome>Alongamento de panturrilha</span> <span class="dose" data-dose>20 a 30s por lado</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:calf" aria-label="Feito"></label>
   </summary>
@@ -1653,7 +1737,7 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
 </details>
 <details class="item" id="sabado-breath" data-ex="breath">
   <summary class="cab">
-    <h3><span class="num">5.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3 a 5min</span>
+    <h3><span class="num">6.</span> <span data-nome>Respiração diafragmática</span> <span class="dose" data-dose>3 a 5min</span>
       <span class="selo so-js" data-selo hidden>Novo nível</span></h3>
     <label class="feito"><input type="checkbox" data-chave="sabado:breath" aria-label="Feito"></label>
   </summary>
@@ -1839,7 +1923,7 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
     <p class="rodape">Versão do manual: <span data-versao>c495675861</span> + base científica 2026-12 (cópia para comparação)</p>
   </div>
 </section>
-<script type="application/json" id="dados-app">{"fases":[{"periodo":"Semanas 1 a 2","forca":"1 a 2 séries, segunda (A) e quinta (B); 1 série já é um começo válido","caminhada":"10 a 25min conforme a ficha; domingo opcional","tempo":"20 a 45min nos dias ativos"},{"periodo":"Semanas 3 a 4","forca":"2 séries conforme tolerância","caminhada":"20 a 25min em 5 a 6 dias, dias leves mantidos","tempo":"30 a 50min"},{"periodo":"Semanas 5 a 8","forca":"2 séries; passar para 10 a 12 repetições quando o topo da faixa sair com técnica válida em 2 sessões; core 6 a 8 por lado ou 15 a 25s; terceira sessão opcional (seg/qua/sex alternando A/B) só se recuperado","caminhada":"25 a 30min em 5 dias; no sábado, intervalos moderados opcionais","tempo":"Até 50 a 55min"},{"periodo":"Semanas 9 a 12","forca":"2 a 3 séries quando toleradas, A/B em dias não consecutivos; mudar uma variável por vez","caminhada":"Avançar até 150min moderados semanais, por exemplo 30min × 5; somar os minutos reais","tempo":"Até 60min/dia"}],"automatica":{"sessoes_forca":2,"minimo_itens_forca":5,"dias_caminhada":3,"semanas_para_fase":[0,2,4,8],"sessoes_para_sugerir":6,"adiar_sessoes":4,"sessoes_topo_para_sugerir":2},"caminhada_por_fase":{"normal":[null,"20 a 25min","25 a 30min","30min"],"quarta":[null,"15 a 20min","20 a 25min","20 a 30min"],"domingo":[null,"0 a 20min (opcional)","0 a 25min (opcional)","0 a 30min (opcional)"],"sabado":[null,"20 a 25min","25 a 30min (intervalos opcionais)","30min (intervalos opcionais)"]},"exercicios":{"squat":{"doses":["1 a 2 séries de 8 a 10 repetições","2 séries de 8 a 10 repetições","2 séries de 10 a 12 repetições","2 a 3 séries de 10 a 12 repetições"],"niveis":[{"id":"squat-sem-maos","nome":"Sentar e levantar sem as mãos, descendo em 3s","nivel":2,"fase_min":1,"equipamento":"Cadeira firme encostada na parede","diferenca":"Braços cruzados no peito e descida lenta: as coxas e os glúteos trabalham mais tempo sob carga.","passos":["Cruze os braços no peito.","Desça contando 3 segundos até tocar o assento de leve, sem desabar.","Levante empurrando o chão, soltando o ar."]},{"id":"squat-afundo","nome":"Afundo parado com apoio na parede","nivel":2,"fase_min":1,"equipamento":"Parede ou encosto de cadeira para apoiar uma mão","diferenca":"Variação para não enjoar: trabalha uma perna de cada vez e o equilíbrio.","passos":["Fique de lado para a parede, com uma mão apoiada; dê um passo largo à frente.","Desça o joelho de trás em direção ao chão, tronco reto, joelho da frente sobre o pé.","Suba empurrando com a perna da frente. Faça todas de um lado e troque."],"doses":["1 a 2 séries de 6 repetições por lado","2 séries de 6 a 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 a 3 séries de 8 a 10 repetições por lado"],"variedade":true},{"id":"squat-mochila","nome":"Agachamento até a cadeira abraçando a mochila","nivel":3,"fase_min":2,"equipamento":"Cadeira firme + mochila com carga leve (livros, garrafas)","diferenca":"Carga extra: segure a mochila junto ao peito. Comece leve (2 a 4 kg) e só aumente se a técnica continuar igual.","passos":["Abrace a mochila junto ao peito.","Leve o quadril para trás e desça até tocar a cadeira de leve.","Suba sem impulso, soltando o ar."]},{"id":"squat-bulgaro","nome":"Agachamento búlgaro (pé de trás na cadeira)","nivel":4,"fase_min":3,"equipamento":"Cadeira firme encostada na parede; mochila opcional","diferenca":"Bem mais difícil: quase todo o peso numa perna. Use uma mão na parede no começo.","passos":["De costas para a cadeira, apoie o peito do pé de trás no assento.","Desça o joelho de trás com o tronco levemente inclinado à frente.","Suba com a perna da frente. Todas de um lado, depois troque."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 a 8 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"]}]},"push":{"doses":["1 a 2 séries de 6 a 10 repetições","2 séries de 8 a 10 repetições","2 séries de 10 a 12 repetições","2 a 3 séries de 10 a 12 repetições"],"niveis":[{"id":"push-bancada","nome":"Flexão inclinada na bancada","nivel":2,"fase_min":1,"equipamento":"Bancada ou mesa pesada na altura do quadril (não pode deslizar)","diferenca":"O corpo fica mais inclinado: mais peso nas mãos, peitoral e tríceps trabalham mais.","passos":["Mãos na borda da bancada, um pouco além da largura dos ombros.","Corpo reto da cabeça aos calcanhares, abdômen firme.","Desça o peito até perto da borda e empurre de volta."]},{"id":"push-fechada","nome":"Flexão na parede com mãos próximas","nivel":2,"fase_min":1,"equipamento":"Parede","diferenca":"Variação para não enjoar: mãos na largura do peito e cotovelos junto ao corpo, mais tríceps.","passos":["Mãos na parede, na altura do peito, quase juntas.","Desça mantendo os cotovelos perto do corpo.","Empurre de volta sem deixar o quadril cair."],"variedade":true},{"id":"push-cadeira","nome":"Flexão inclinada na cadeira","nivel":3,"fase_min":2,"equipamento":"Cadeira firme encostada na parede (altura do joelho)","diferenca":"Apoio mais baixo: degrau entre a bancada e o chão.","passos":["Encoste a cadeira na parede e apoie as mãos no assento.","Corpo reto, abdômen firme.","Desça até o peito chegar perto do assento e empurre."]},{"id":"push-joelhos","nome":"Flexão com joelhos no chão","nivel":4,"fase_min":2,"equipamento":"Colchonete","diferenca":"Quase no chão; o joelho apoiado reduz a carga.","passos":["Mãos no chão abaixo dos ombros, joelhos no colchonete.","Linha reta dos ombros aos joelhos.","Desça o peito até perto do chão e empurre."]},{"id":"push-chao","nome":"Flexão no chão","nivel":5,"fase_min":3,"equipamento":"Chão","diferenca":"Último degrau: o peso do corpo quase todo nas mãos.","passos":["Mãos abaixo dos ombros, pés juntos, corpo reto.","Desça com cotovelos a cerca de 45° do tronco.","Empurre sem deixar o quadril cair. Se perder a forma, volte para os joelhos."],"doses":["1 série de 3 a 5 repetições","1 a 2 séries de 4 a 6 repetições","2 séries de 5 a 8 repetições","2 a 3 séries de 6 a 10 repetições"]}]},"bridge":{"doses":["1 a 2 séries de 10 a 12 repetições","2 séries de 10 a 12 repetições","2 séries de 12 a 15 repetições","2 a 3 séries de 12 a 15 repetições"],"niveis":[{"id":"bridge-pausa","nome":"Elevação pélvica com pausa de 2s em cima","nivel":2,"fase_min":1,"equipamento":"Chão","diferenca":"Segurar no alto mantém o glúteo contraído por mais tempo, sem precisar de peso.","passos":["Suba como de costume.","No alto, segure 2 segundos contraindo os glúteos.","Desça devagar, sem arquear a lombar."]},{"id":"bridge-peso","nome":"Elevação pélvica com mochila no quadril","nivel":2,"fase_min":1,"equipamento":"Mochila com carga (segure-a sobre o quadril)","diferenca":"Carga extra: mais força nos glúteos. Comece com 3 a 5 kg e uma toalha dobrada embaixo da mochila.","passos":["Deite e apoie a mochila sobre o quadril, segurando com as duas mãos.","Suba até alinhar ombros, quadril e joelhos.","Desça devagar."]},{"id":"bridge-marcha","nome":"Elevação pélvica com marcha","nivel":3,"fase_min":2,"equipamento":"Chão","diferenca":"Variação: no alto, levante um pé de cada vez sem deixar o quadril cair ou girar.","passos":["Suba e fique no alto.","Tire um pé do chão alguns centímetros, volte, troque.","Cada levantada conta como uma repetição; desça ao final."],"doses":["1 a 2 séries de 6 repetições por lado","2 séries de 6 repetições por lado","2 séries de 8 repetições por lado","2 a 3 séries de 8 a 10 repetições por lado"],"variedade":true},{"id":"bridge-uma-perna","nome":"Elevação pélvica com uma perna","nivel":3,"fase_min":2,"equipamento":"Chão","diferenca":"Um glúteo segura o quadril sozinho: bem mais difícil e evita que a pelve gire.","passos":["Uma perna dobrada com o pé no chão; a outra estendida, na altura da coxa.","Suba empurrando com o pé apoiado, sem girar o quadril.","Desça devagar. Todas de um lado, depois troque."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 a 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 a 3 séries de 10 repetições por lado"]},{"id":"bridge-sofa","nome":"Elevação pélvica com costas no sofá e mochila","nivel":4,"fase_min":3,"equipamento":"Sofá ou banco firme encostado na parede + mochila","diferenca":"Maior amplitude (as costas apoiadas no alto) e carga: o passo seguinte quando a de uma perna ficar fácil.","passos":["Apoie a parte de baixo das escápulas na borda do sofá, pés no chão, mochila no quadril.","Suba até o tronco ficar alinhado com as coxas, queixo levemente para baixo.","Desça controlando, sem arquear a lombar."]}]},"row":{"doses":["1 a 2 séries de 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 séries de 10 a 12 repetições por lado","2 a 3 séries de 10 a 12 repetições por lado"],"niveis":[{"id":"row-pausa","nome":"Remada com mochila mais pesada e pausa","nivel":2,"fase_min":1,"equipamento":"Mochila (acrescente 1 a 2 kg) + bancada","diferenca":"Mais carga e 1s parado com a mochila junto às costelas.","passos":["Acrescente 1 a 2 kg à mochila.","Puxe até as costelas e segure 1 segundo.","Desça devagar, sem girar o tronco."]},{"id":"row-elastico","nome":"Remada sentada com elástico","nivel":2,"fase_min":1,"equipamento":"Elástico (tubo com pegadores ou faixa longa) passando pela sola dos pés","diferenca":"Variação para não enjoar: tronco reto e sentado, poupa a lombar; o elástico pesa mais no fim da puxada.","passos":["Sente no chão, joelhos levemente dobrados, elástico passando pela sola dos pés.","Tronco reto; puxe os cotovelos para trás, junto ao corpo, aproximando as escápulas.","Volte devagar, sem curvar as costas."],"doses":["1 a 2 séries de 10 repetições","2 séries de 10 a 12 repetições","2 séries de 12 a 15 repetições","2 a 3 séries de 12 a 15 repetições"],"variedade":true},{"id":"row-duas-maos","nome":"Remada curvada com mochila nas duas mãos","nivel":3,"fase_min":2,"equipamento":"Mochila com carga","diferenca":"Sem a mão de apoio: as costas e o abdômen seguram a inclinação. Só com a lombar sem dor.","passos":["Pés na largura do quadril, joelhos levemente dobrados, segure a mochila pelas duas alças.","Incline o tronco (cerca de 45°) com costas neutras.","Puxe a mochila até a barriga e desça devagar."],"doses":["1 a 2 séries de 8 repetições","2 séries de 8 a 10 repetições","2 séries de 10 repetições","2 a 3 séries de 10 a 12 repetições"],"alerta":"Pare se sentir a lombar; volte para a remada apoiada."}]},"bird":{"doses":["1 a 2 séries de 5 a 6 repetições por lado","2 séries de 6 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"],"niveis":[{"id":"bird-pausa","nome":"Bird dog com pausa de 3s","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Segurar estendido 3 segundos exige mais controle do abdômen e do glúteo.","passos":["Estenda braço e perna opostos.","Segure 3 segundos sem o quadril girar.","Volte devagar e alterne."]},{"id":"bird-toque","nome":"Bird dog com toque cotovelo-joelho","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"Variação: depois de estender, encolha e toque o cotovelo no joelho por baixo do corpo.","passos":["Estenda braço e perna opostos.","Encolha os dois até o cotovelo tocar o joelho embaixo do tronco.","Estenda de novo; faça todas de um lado e troque."],"variedade":true}]},"dead":{"doses":["1 a 2 séries de 5 a 6 repetições por lado","2 séries de 6 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"],"niveis":[{"id":"dead-completo","nome":"Dead bug completo (braço e perna opostos)","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Mexe braço e perna opostos ao mesmo tempo: mais trabalho para o abdômen manter a lombar no chão.","passos":["Joelhos dobrados sobre o quadril, braços para cima.","Solte o ar e leve um braço para trás e a perna oposta para frente, juntos.","Volte ao centro e alterne, sem a lombar arquear."]},{"id":"dead-estendido","nome":"Dead bug com perna mais estendida","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"A perna vai mais longe e mais reta: alavanca maior.","passos":["Como o completo, mas estenda a perna quase reta, perto do chão.","Pare antes da lombar sair do chão.","Volte e alterne."]}]},"plank":{"doses":["1 a 2 séries de 10 a 20s","2 séries de 15 a 20s","2 séries de 15 a 25s","2 a 3 séries de 20 a 30s"],"niveis":[{"id":"plank-lateral","nome":"Prancha lateral com joelhos","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Variação: trabalha a lateral do abdômen (oblíquos) e o glúteo médio.","passos":["Deite de lado apoiado no antebraço, joelhos dobrados.","Eleve o quadril formando uma linha dos ombros aos joelhos.","Segure respirando; troque de lado."],"doses":["1 a 2 séries de 10 a 15s por lado","2 séries de 15 a 20s por lado","2 séries de 20s por lado","2 a 3 séries de 20 a 30s por lado"],"variedade":true},{"id":"plank-completa","nome":"Prancha completa (sobre os pés)","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"Sem os joelhos no chão: o abdômen segura o corpo inteiro.","passos":["Antebraços no chão, cotovelos abaixo dos ombros, pernas estendidas.","Corpo reto da cabeça aos calcanhares.","Segure sem prender a respiração; pare se a lombar arquear."],"doses":["1 série de 10s","1 a 2 séries de 10 a 15s","2 séries de 15 a 25s","2 a 3 séries de 20 a 30s"]},{"id":"plank-ombro","nome":"Prancha alta com toque no ombro","nivel":4,"fase_min":3,"equipamento":"Colchonete","diferenca":"Braços estendidos e tirar uma mão de cada vez: o tronco não pode girar.","passos":["Posição de flexão, braços estendidos, pés afastados.","Toque uma mão no ombro oposto, volte, troque.","O quadril fica parado."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 repetições por lado","2 séries de 8 repetições por lado","2 a 3 séries de 10 repetições por lado"]}]},"hip":{"doses":["20 a 30s por lado","30s por lado","30 a 40s por lado","30 a 45s por lado"],"niveis":[{"id":"hip-braco","nome":"Flexor do quadril com braço para cima","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Elevar o braço do lado de trás aumenta o alongamento da frente do quadril e do abdômen.","passos":["Na mesma posição, eleve o braço do lado do joelho de trás.","Incline levemente o tronco para o lado oposto.","Respire e segure, sem arquear a lombar."]}]},"cat":{"doses":["6 a 10 movimentos","8 a 10 movimentos","10 movimentos","10 a 12 movimentos"],"niveis":[]},"butterfly":{"doses":["20 a 30s","30s","30 a 40s","30 a 45s"],"niveis":[]},"child":{"doses":["20 a 40s","30 a 45s","40 a 60s","45 a 60s"],"niveis":[{"id":"child-lateral","nome":"Postura da criança com mãos para o lado","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Variação: leve as duas mãos para um lado e depois para o outro, alongando a lateral das costas.","passos":["Na postura da criança, caminhe as mãos para a direita.","Respire 3 a 4 vezes e volte ao centro.","Repita para a esquerda."],"variedade":true}]},"calf":{"doses":["20 a 30s por lado","30s por lado","30 a 40s por lado","30 a 45s por lado"],"niveis":[{"id":"calf-soleo","nome":"Panturrilha com joelho dobrado","nivel":2,"fase_min":1,"equipamento":"Parede","diferenca":"Com o joelho de trás dobrado, o alongamento vai para a parte de baixo da panturrilha (sóleo).","passos":["Na mesma posição, dobre o joelho de trás mantendo o calcanhar no chão.","Sinta mais embaixo, perto do tornozelo.","Segure e troque de lado."]}]},"breath":{"doses":["3 a 5min","5min","5 a 6min","5 a 8min"],"niveis":[]},"split":{"doses":["1 a 2 séries de 6 a 8 repetições por lado","2 séries de 6 a 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 a 3 séries de 8 a 10 repetições por lado"],"niveis":[{"id":"split-sem-apoio","nome":"Agachamento dividido sem apoio","nivel":2,"fase_min":1,"equipamento":"Chão; parede por perto","diferenca":"Sem a mão de apoio: equilíbrio e glúteo médio trabalham mais.","passos":["Mesma posição, mãos na cintura.","Desça devagar até a amplitude que controla.","Se perder o equilíbrio, volte a apoiar a mão."]},{"id":"split-degrau","nome":"Subida no degrau baixo (step-up)","nivel":2,"fase_min":1,"variedade":true,"equipamento":"Degrau firme e baixo (escada da casa) e corrimão ou parede para a mão","diferenca":"Variação: sobe com uma perna e desce devagar. Use degrau baixo; cadeira não serve.","passos":["Apoie o pé inteiro no degrau e segure o corrimão.","Suba empurrando com a perna de cima, sem impulso da de baixo.","Desça devagar com a mesma perna. Todas de um lado e troque."],"alerta":"Nunca use cadeira ou banquinho instável como degrau."},{"id":"split-carga","nome":"Agachamento dividido com mochila ou halter","nivel":3,"fase_min":2,"equipamento":"Mochila bem fechada ou halter leve; apoio por perto","diferenca":"Carga extra: comece leve e só aumente se a técnica continuar igual.","passos":["Segure a carga junto ao peito ou ao lado do corpo.","Desça com controle, pelve nivelada.","Suba sem impulso."]},{"id":"split-reverso","nome":"Passada para trás (avanço reverso)","nivel":3,"fase_min":2,"variedade":true,"equipamento":"Chão livre; parede por perto","diferenca":"Variação: o passo para trás treina desaceleração e equilíbrio.","passos":["Em pé, dê um passo longo para trás.","Desça o joelho de trás com controle.","Volte empurrando com a perna da frente e alterne."]},{"id":"split-bulgaro","nome":"Agachamento búlgaro (pé de trás na cadeira)","nivel":4,"fase_min":3,"equipamento":"Cadeira firme encostada na parede; mochila opcional","diferenca":"Bem mais difícil: quase todo o peso numa perna. Use uma mão na parede no começo.","passos":["De costas para a cadeira, apoie o peito do pé de trás no assento.","Desça o joelho de trás com o tronco levemente inclinado.","Suba com a perna da frente. Todas de um lado, depois troque."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 a 8 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"]}]},"press":{"doses":["1 a 2 séries de 8 a 10 repetições por lado","2 séries de 8 a 10 repetições por lado","2 séries de 10 a 12 repetições por lado","2 a 3 séries de 10 a 12 repetições por lado"],"niveis":[{"id":"press-pe","nome":"Desenvolvimento unilateral em pé","nivel":2,"fase_min":1,"equipamento":"Mochila ou halter leve","diferenca":"Em pé, o tronco precisa resistir à rotação e à inclinação.","passos":["Pés na largura do quadril, costelas para baixo.","Empurre o peso para cima sem inclinar o corpo.","Desça devagar e troque de lado."]},{"id":"press-carga","nome":"Desenvolvimento unilateral com mais carga","nivel":3,"fase_min":2,"equipamento":"Mochila (acrescente 0,5 a 1 kg) ou halter","diferenca":"O menor aumento possível de carga, mantendo a mesma técnica. Volte ao início da faixa de repetições.","passos":["Acrescente pouco peso.","Mesma execução, sem arquear a lombar.","Se perder a forma, volte à carga anterior."]},{"id":"press-pike","nome":"Pike push-up com mãos elevadas","nivel":3,"fase_min":2,"variedade":true,"equipamento":"Sofá, bancada ou cadeira firme encostada na parede","diferenca":"Variação sem carga: quadril alto deixa o empurrar mais vertical.","passos":["Mãos no apoio firme, quadril alto, corpo em V invertido.","Dobre os cotovelos levando a cabeça à frente das mãos, com controle.","Empurre de volta. Pare antes de sentir punho ou ombro."],"alerta":"Não faça com dor no punho ou no ombro, nem com sintomas neurológicos.","doses":["1 série de 4 a 6 repetições","1 a 2 séries de 5 a 8 repetições","2 séries de 6 a 8 repetições","2 a 3 séries de 8 a 10 repetições"]}]},"hinge":{"doses":["1 a 2 séries de 8 a 10 repetições","2 séries de 8 a 10 repetições","2 séries de 10 a 12 repetições","2 a 3 séries de 10 a 12 repetições"],"niveis":[{"id":"hinge-pausa","nome":"Dobradiça com descida em 3s e pausa","nivel":2,"fase_min":1,"equipamento":"Mochila ou halter","diferenca":"Mais tempo sob tensão sem aumentar a carga.","passos":["Desça contando 3 segundos.","Pare 1 segundo no ponto mais baixo controlado.","Suba estendendo o quadril."]},{"id":"hinge-carga","nome":"Dobradiça com mais carga","nivel":3,"fase_min":2,"equipamento":"Mochila (acrescente 1 a 2 kg) ou halter mais pesado","diferenca":"Mais carga com a mesma amplitude e técnica; volte ao início da faixa de repetições.","passos":["Acrescente pouco peso.","Mesma execução, carga perto das pernas.","Pare se sentir a lombar e volte à carga anterior."]},{"id":"hinge-uma-perna","nome":"Terra romeno em uma perna com apoio","nivel":4,"fase_min":3,"equipamento":"Parede ou encosto firme; mochila ou halter","diferenca":"Uma perna por vez: mais glúteo e equilíbrio. Use a mão livre no apoio.","passos":["Apoie uma mão na parede; carga na mão oposta.","Leve o quadril para trás enquanto a perna livre vai para trás, pelve nivelada.","Volte com controle. Todas de um lado e troque."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 a 8 repetições por lado","2 séries de 8 repetições por lado","2 a 3 séries de 8 a 10 repetições por lado"]}]},"lateral":{"doses":["1 a 2 séries de 10 a 15s por lado","2 séries de 15 a 20s por lado","2 séries de 20s por lado","2 a 3 séries de 20 a 30s por lado"],"niveis":[{"id":"lateral-suitcase","nome":"Caminhada com peso em uma mão (suitcase carry)","nivel":2,"fase_min":1,"variedade":true,"equipamento":"Mochila bem fechada ou halter; corredor livre","diferenca":"Variação: andar com carga de um lado só, sem deixar o tronco inclinar.","passos":["Segure a carga ao lado do corpo, ombros nivelados.","Caminhe devagar, tronco reto, sem inclinar para o lado da carga.","Troque de mão e volte."],"doses":["2 séries de 10 a 15 passos por lado","2 séries de 15 a 20 passos por lado","2 séries de 20 a 30 passos por lado","2 a 3 séries de 30 passos por lado"]},{"id":"lateral-pernas","nome":"Prancha lateral com pernas estendidas","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"Apoio nos pés em vez dos joelhos: alavanca maior.","passos":["Pernas estendidas, pés um sobre o outro (ou um à frente do outro).","Eleve o quadril em linha reta.","Segure respirando e troque de lado."],"doses":["1 série de 10s por lado","1 a 2 séries de 10 a 15s por lado","2 séries de 15 a 20s por lado","2 a 3 séries de 20 a 30s por lado"]},{"id":"lateral-abducao","nome":"Prancha lateral com elevação da perna de cima","nivel":4,"fase_min":3,"equipamento":"Colchonete","diferenca":"Levantar a perna de cima exige mais do glúteo médio e do tronco.","passos":["Na prancha lateral, eleve a perna de cima alguns centímetros.","Desça devagar sem a pelve cair.","Troque de lado."],"doses":["1 série de 5 repetições por lado","1 a 2 séries de 5 a 6 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"]}]},"calfraise":{"doses":["1 a 2 séries de 10 a 15 repetições","2 séries de 12 a 15 repetições","2 séries de 15 a 20 repetições","2 a 3 séries de 15 a 20 repetições"],"niveis":[{"id":"calfraise-degrau","nome":"Panturrilha na borda do degrau","nivel":2,"fase_min":1,"equipamento":"Degrau firme e corrimão ou parede","diferenca":"Maior amplitude: o calcanhar desce um pouco abaixo do degrau, só até onde é confortável.","passos":["Apoie a frente dos pés na borda do degrau, segurando o corrimão.","Suba na ponta e pause.","Desça devagar até um alongamento confortável."]},{"id":"calfraise-sentada","nome":"Panturrilha sentada com mochila nos joelhos","nivel":2,"fase_min":1,"variedade":true,"equipamento":"Cadeira firme e mochila com carga","diferenca":"Variação: joelho dobrado dá mais ênfase ao sóleo.","passos":["Sente com os pés apoiados e a mochila sobre os joelhos.","Eleve os calcanhares e pause.","Desça devagar."]},{"id":"calfraise-uma","nome":"Panturrilha em uma perna com apoio","nivel":3,"fase_min":2,"equipamento":"Parede ou corrimão","diferenca":"Todo o peso numa perna: bem mais difícil.","passos":["Segure o apoio e tire um pé do chão.","Suba e desça devagar com a outra perna.","Todas de um lado e troque."],"doses":["1 série de 6 a 8 repetições por lado","1 a 2 séries de 8 a 10 repetições por lado","2 séries de 10 a 12 repetições por lado","2 a 3 séries de 12 a 15 repetições por lado"]}]}},"base":{"squat":{"nome":"Sentar e levantar","dose":"1 a 2 séries de 8 a 10 repetições","tipo":"forca"},"push":{"nome":"Flexão na parede","dose":"1 a 2 séries de 6 a 10 repetições","tipo":"forca"},"bridge":{"nome":"Elevação pélvica","dose":"1 a 2 séries de 10 a 12 repetições","tipo":"forca"},"bird":{"nome":"Bird dog (quatro apoios)","dose":"1 a 2 séries de 5 a 6 repetições por lado","tipo":"forca"},"row":{"nome":"Remada com mochila","dose":"1 a 2 séries de 8 repetições por lado","tipo":"forca"},"hip":{"nome":"Alongamento do flexor do quadril","dose":"20 a 30s por lado","tipo":"alongamento"},"breath":{"nome":"Respiração diafragmática","dose":"3 a 5min","tipo":"respiracao"},"cat":{"nome":"Gato-vaca","dose":"6 a 10 movimentos","tipo":"mobilidade"},"butterfly":{"nome":"Alongamento borboleta","dose":"20 a 30s","tipo":"alongamento"},"child":{"nome":"Postura da criança","dose":"20 a 40s","tipo":"alongamento"},"calf":{"nome":"Alongamento de panturrilha","dose":"20 a 30s por lado","tipo":"alongamento"},"dead":{"nome":"Dead bug simplificado","dose":"1 a 2 séries de 5 a 6 repetições por lado","tipo":"forca"},"plank":{"nome":"Prancha com joelhos","dose":"1 a 2 séries de 10 a 20s","tipo":"sustentacao"},"split":{"nome":"Agachamento dividido com apoio","dose":"1 a 2 séries de 6 a 8 repetições por lado","tipo":"forca"},"press":{"nome":"Desenvolvimento unilateral leve","dose":"1 a 2 séries de 8 a 10 repetições por lado","tipo":"forca"},"hinge":{"nome":"Dobradiça de quadril com mochila (terra romeno)","dose":"1 a 2 séries de 8 a 10 repetições","tipo":"forca"},"lateral":{"nome":"Prancha lateral com joelhos","dose":"1 a 2 séries de 10 a 15s por lado","tipo":"sustentacao"},"calfraise":{"nome":"Elevação de panturrilha em pé","dose":"1 a 2 séries de 10 a 15 repetições","tipo":"forca"}},"dias":[{"id":"segunda","nome":"Segunda","tipo":"forca","caminhada":"10 a 15min","exercicios":["squat","push","bridge","bird","row","hip","breath"]},{"id":"terca","nome":"Terça","tipo":"mobilidade","caminhada":"15 a 20min","exercicios":["cat","hip","butterfly","child","calf","breath"]},{"id":"quarta","nome":"Quarta","tipo":"recuperacao","caminhada":"10 a 15min","exercicios":["cat","child","breath"]},{"id":"quinta","nome":"Quinta","tipo":"forca","caminhada":"10 a 15min","exercicios":["split","press","hinge","row","dead","lateral","calfraise","breath"]},{"id":"sexta","nome":"Sexta","tipo":"mobilidade","caminhada":"15 a 20min","exercicios":["cat","hip","butterfly","child","calf","breath"]},{"id":"sabado","nome":"Sábado","tipo":"resistencia","caminhada":"20 a 25min","exercicios":["cat","hip","butterfly","calf","breath"]},{"id":"domingo","nome":"Domingo","tipo":"descanso","caminhada":"0 a 15min (opcional)","exercicios":["child","breath"]}],"padroes":{"squat":"Agachar","push":"Empurrar horizontal","bridge":"Extensão de quadril","bird":"Anti-rotação (tronco)","row":"Puxar horizontal","dead":"Anti-extensão (tronco)","plank":"Anti-extensão (tronco)","hip":"Mobilidade — alongamento estático","butterfly":"Mobilidade — alongamento estático","child":"Mobilidade — alongamento estático","calf":"Mobilidade — alongamento estático","cat":"Mobilidade dinâmica — flexão e extensão controladas do tronco","breath":"Respiração e relaxamento (não é padrão de força)","split":"Unilateral de membros inferiores","press":"Empurrar vertical","hinge":"Dobradiça de quadril (hinge)","lateral":"Anti-flexão lateral (tronco)","calfraise":"Flexão plantar"}}</script>
+<script type="application/json" id="dados-app">{"fases":[{"periodo":"Semanas 1 a 2","forca":"1 a 2 séries, segunda (A) e quinta (B); 1 série já é um começo válido","caminhada":"10 a 25min conforme a ficha; domingo opcional","tempo":"20 a 45min nos dias ativos"},{"periodo":"Semanas 3 a 4","forca":"2 séries conforme tolerância","caminhada":"20 a 25min em 5 a 6 dias, dias leves mantidos","tempo":"30 a 50min"},{"periodo":"Semanas 5 a 8","forca":"2 séries; passar para 10 a 12 repetições quando o topo da faixa sair com técnica válida em 2 sessões; core 6 a 8 por lado ou 15 a 25s; terceira sessão opcional (seg/qua/sex alternando A/B) só se recuperado","caminhada":"25 a 30min em 5 dias; no sábado, intervalos moderados opcionais","tempo":"Até 50 a 55min"},{"periodo":"Semanas 9 a 12","forca":"2 a 3 séries quando toleradas, A/B em dias não consecutivos; mudar uma variável por vez","caminhada":"Avançar até 150min moderados semanais, por exemplo 30min × 5; somar os minutos reais","tempo":"Até 60min/dia"}],"automatica":{"sessoes_forca":2,"minimo_itens_forca":5,"dias_caminhada":3,"semanas_para_fase":[0,2,4,8],"sessoes_para_sugerir":6,"adiar_sessoes":4,"sessoes_topo_para_sugerir":2},"caminhada_por_fase":{"normal":[null,"20 a 25min","25 a 30min","30min"],"quarta":[null,"15 a 20min","20 a 25min","20 a 30min"],"domingo":[null,"0 a 20min (opcional)","0 a 25min (opcional)","0 a 30min (opcional)"],"sabado":[null,"20 a 25min","25 a 30min (intervalos opcionais)","30min (intervalos opcionais)"]},"exercicios":{"squat":{"doses":["1 a 2 séries de 8 a 10 repetições","2 séries de 8 a 10 repetições","2 séries de 10 a 12 repetições","2 a 3 séries de 10 a 12 repetições"],"niveis":[{"id":"squat-sem-maos","nome":"Sentar e levantar sem as mãos, descendo em 3s","nivel":2,"fase_min":1,"equipamento":"Cadeira firme encostada na parede","diferenca":"Braços cruzados no peito e descida lenta: as coxas e os glúteos trabalham mais tempo sob carga.","passos":["Cruze os braços no peito.","Desça contando 3 segundos até tocar o assento de leve, sem desabar.","Levante empurrando o chão, soltando o ar."]},{"id":"squat-afundo","nome":"Afundo parado com apoio na parede","nivel":2,"fase_min":1,"equipamento":"Parede ou encosto de cadeira para apoiar uma mão","diferenca":"Variação para não enjoar: trabalha uma perna de cada vez e o equilíbrio.","passos":["Fique de lado para a parede, com uma mão apoiada; dê um passo largo à frente.","Desça o joelho de trás em direção ao chão, tronco reto, joelho da frente sobre o pé.","Suba empurrando com a perna da frente. Faça todas de um lado e troque."],"doses":["1 a 2 séries de 6 repetições por lado","2 séries de 6 a 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 a 3 séries de 8 a 10 repetições por lado"],"variedade":true},{"id":"squat-mochila","nome":"Agachamento até a cadeira abraçando a mochila","nivel":3,"fase_min":2,"equipamento":"Cadeira firme + mochila com carga leve (livros, garrafas)","diferenca":"Carga extra: segure a mochila junto ao peito. Comece leve (2 a 4 kg) e só aumente se a técnica continuar igual.","passos":["Abrace a mochila junto ao peito.","Leve o quadril para trás e desça até tocar a cadeira de leve.","Suba sem impulso, soltando o ar."]},{"id":"squat-bulgaro","nome":"Agachamento búlgaro (pé de trás na cadeira)","nivel":4,"fase_min":3,"equipamento":"Cadeira firme encostada na parede; mochila opcional","diferenca":"Bem mais difícil: quase todo o peso numa perna. Use uma mão na parede no começo.","passos":["De costas para a cadeira, apoie o peito do pé de trás no assento.","Desça o joelho de trás com o tronco levemente inclinado à frente.","Suba com a perna da frente. Todas de um lado, depois troque."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 a 8 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"]}]},"push":{"doses":["1 a 2 séries de 6 a 10 repetições","2 séries de 8 a 10 repetições","2 séries de 10 a 12 repetições","2 a 3 séries de 10 a 12 repetições"],"niveis":[{"id":"push-bancada","nome":"Flexão inclinada na bancada","nivel":2,"fase_min":1,"equipamento":"Bancada ou mesa pesada na altura do quadril (não pode deslizar)","diferenca":"O corpo fica mais inclinado: mais peso nas mãos, peitoral e tríceps trabalham mais.","passos":["Mãos na borda da bancada, um pouco além da largura dos ombros.","Corpo reto da cabeça aos calcanhares, abdômen firme.","Desça o peito até perto da borda e empurre de volta."]},{"id":"push-fechada","nome":"Flexão na parede com mãos próximas","nivel":2,"fase_min":1,"equipamento":"Parede","diferenca":"Variação para não enjoar: mãos na largura do peito e cotovelos junto ao corpo, mais tríceps.","passos":["Mãos na parede, na altura do peito, quase juntas.","Desça mantendo os cotovelos perto do corpo.","Empurre de volta sem deixar o quadril cair."],"variedade":true},{"id":"push-cadeira","nome":"Flexão inclinada na cadeira","nivel":3,"fase_min":2,"equipamento":"Cadeira firme encostada na parede (altura do joelho)","diferenca":"Apoio mais baixo: degrau entre a bancada e o chão.","passos":["Encoste a cadeira na parede e apoie as mãos no assento.","Corpo reto, abdômen firme.","Desça até o peito chegar perto do assento e empurre."]},{"id":"push-joelhos","nome":"Flexão com joelhos no chão","nivel":4,"fase_min":2,"equipamento":"Colchonete","diferenca":"Quase no chão; o joelho apoiado reduz a carga.","passos":["Mãos no chão abaixo dos ombros, joelhos no colchonete.","Linha reta dos ombros aos joelhos.","Desça o peito até perto do chão e empurre."]},{"id":"push-chao","nome":"Flexão no chão","nivel":5,"fase_min":3,"equipamento":"Chão","diferenca":"Último degrau: o peso do corpo quase todo nas mãos.","passos":["Mãos abaixo dos ombros, pés juntos, corpo reto.","Desça com cotovelos a cerca de 45° do tronco.","Empurre sem deixar o quadril cair. Se perder a forma, volte para os joelhos."],"doses":["1 série de 3 a 5 repetições","1 a 2 séries de 4 a 6 repetições","2 séries de 5 a 8 repetições","2 a 3 séries de 6 a 10 repetições"]}]},"bridge":{"doses":["1 a 2 séries de 10 a 12 repetições","2 séries de 10 a 12 repetições","2 séries de 12 a 15 repetições","2 a 3 séries de 12 a 15 repetições"],"niveis":[{"id":"bridge-pausa","nome":"Elevação pélvica com pausa de 2s em cima","nivel":2,"fase_min":1,"equipamento":"Chão","diferenca":"Segurar no alto mantém o glúteo contraído por mais tempo, sem precisar de peso.","passos":["Suba como de costume.","No alto, segure 2 segundos contraindo os glúteos.","Desça devagar, sem arquear a lombar."]},{"id":"bridge-peso","nome":"Elevação pélvica com mochila no quadril","nivel":2,"fase_min":1,"equipamento":"Mochila com carga (segure-a sobre o quadril)","diferenca":"Carga extra: mais força nos glúteos. Comece com 3 a 5 kg e uma toalha dobrada embaixo da mochila.","passos":["Deite e apoie a mochila sobre o quadril, segurando com as duas mãos.","Suba até alinhar ombros, quadril e joelhos.","Desça devagar."]},{"id":"bridge-marcha","nome":"Elevação pélvica com marcha","nivel":3,"fase_min":2,"equipamento":"Chão","diferenca":"Variação: no alto, levante um pé de cada vez sem deixar o quadril cair ou girar.","passos":["Suba e fique no alto.","Tire um pé do chão alguns centímetros, volte, troque.","Cada levantada conta como uma repetição; desça ao final."],"doses":["1 a 2 séries de 6 repetições por lado","2 séries de 6 repetições por lado","2 séries de 8 repetições por lado","2 a 3 séries de 8 a 10 repetições por lado"],"variedade":true},{"id":"bridge-uma-perna","nome":"Elevação pélvica com uma perna","nivel":3,"fase_min":2,"equipamento":"Chão","diferenca":"Um glúteo segura o quadril sozinho: bem mais difícil e evita que a pelve gire.","passos":["Uma perna dobrada com o pé no chão; a outra estendida, na altura da coxa.","Suba empurrando com o pé apoiado, sem girar o quadril.","Desça devagar. Todas de um lado, depois troque."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 a 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 a 3 séries de 10 repetições por lado"]},{"id":"bridge-sofa","nome":"Elevação pélvica com costas no sofá e mochila","nivel":4,"fase_min":3,"equipamento":"Sofá ou banco firme encostado na parede + mochila","diferenca":"Maior amplitude (as costas apoiadas no alto) e carga: o passo seguinte quando a de uma perna ficar fácil.","passos":["Apoie a parte de baixo das escápulas na borda do sofá, pés no chão, mochila no quadril.","Suba até o tronco ficar alinhado com as coxas, queixo levemente para baixo.","Desça controlando, sem arquear a lombar."]}]},"row":{"doses":["1 a 2 séries de 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 séries de 10 a 12 repetições por lado","2 a 3 séries de 10 a 12 repetições por lado"],"niveis":[{"id":"row-pausa","nome":"Remada com mochila mais pesada e pausa","nivel":2,"fase_min":1,"equipamento":"Mochila (acrescente 1 a 2 kg) + bancada","diferenca":"Mais carga e 1s parado com a mochila junto às costelas.","passos":["Acrescente 1 a 2 kg à mochila.","Puxe até as costelas e segure 1 segundo.","Desça devagar, sem girar o tronco."]},{"id":"row-elastico","nome":"Remada sentada com elástico","nivel":2,"fase_min":1,"equipamento":"Elástico (tubo com pegadores ou faixa longa) passando pela sola dos pés","diferenca":"Variação para não enjoar: tronco reto e sentado, poupa a lombar; o elástico pesa mais no fim da puxada.","passos":["Sente no chão, joelhos levemente dobrados, elástico passando pela sola dos pés.","Tronco reto; puxe os cotovelos para trás, junto ao corpo, aproximando as escápulas.","Volte devagar, sem curvar as costas."],"doses":["1 a 2 séries de 10 repetições","2 séries de 10 a 12 repetições","2 séries de 12 a 15 repetições","2 a 3 séries de 12 a 15 repetições"],"variedade":true},{"id":"row-duas-maos","nome":"Remada curvada com mochila nas duas mãos","nivel":3,"fase_min":2,"equipamento":"Mochila com carga","diferenca":"Sem a mão de apoio: as costas e o abdômen seguram a inclinação. Só com a lombar sem dor.","passos":["Pés na largura do quadril, joelhos levemente dobrados, segure a mochila pelas duas alças.","Incline o tronco (cerca de 45°) com costas neutras.","Puxe a mochila até a barriga e desça devagar."],"doses":["1 a 2 séries de 8 repetições","2 séries de 8 a 10 repetições","2 séries de 10 repetições","2 a 3 séries de 10 a 12 repetições"],"alerta":"Pare se sentir a lombar; volte para a remada apoiada."}]},"bird":{"doses":["1 a 2 séries de 5 a 6 repetições por lado","2 séries de 6 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"],"niveis":[{"id":"bird-pausa","nome":"Bird dog com pausa de 3s","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Segurar estendido 3 segundos exige mais controle do abdômen e do glúteo.","passos":["Estenda braço e perna opostos.","Segure 3 segundos sem o quadril girar.","Volte devagar e alterne."]},{"id":"bird-toque","nome":"Bird dog com toque cotovelo-joelho","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"Variação: depois de estender, encolha e toque o cotovelo no joelho por baixo do corpo.","passos":["Estenda braço e perna opostos.","Encolha os dois até o cotovelo tocar o joelho embaixo do tronco.","Estenda de novo; faça todas de um lado e troque."],"variedade":true}]},"dead":{"doses":["1 a 2 séries de 5 a 6 repetições por lado","2 séries de 6 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"],"niveis":[{"id":"dead-completo","nome":"Dead bug completo (braço e perna opostos)","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Mexe braço e perna opostos ao mesmo tempo: mais trabalho para o abdômen manter a lombar no chão.","passos":["Joelhos dobrados sobre o quadril, braços para cima.","Solte o ar e leve um braço para trás e a perna oposta para frente, juntos.","Volte ao centro e alterne, sem a lombar arquear."]},{"id":"dead-estendido","nome":"Dead bug com perna mais estendida","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"A perna vai mais longe e mais reta: alavanca maior.","passos":["Como o completo, mas estenda a perna quase reta, perto do chão.","Pare antes da lombar sair do chão.","Volte e alterne."]}]},"plank":{"doses":["1 a 2 séries de 10 a 20s","2 séries de 15 a 20s","2 séries de 15 a 25s","2 a 3 séries de 20 a 30s"],"niveis":[{"id":"plank-lateral","nome":"Prancha lateral com joelhos","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Variação: trabalha a lateral do abdômen (oblíquos) e o glúteo médio.","passos":["Deite de lado apoiado no antebraço, joelhos dobrados.","Eleve o quadril formando uma linha dos ombros aos joelhos.","Segure respirando; troque de lado."],"doses":["1 a 2 séries de 10 a 15s por lado","2 séries de 15 a 20s por lado","2 séries de 20s por lado","2 a 3 séries de 20 a 30s por lado"],"variedade":true},{"id":"plank-completa","nome":"Prancha completa (sobre os pés)","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"Sem os joelhos no chão: o abdômen segura o corpo inteiro.","passos":["Antebraços no chão, cotovelos abaixo dos ombros, pernas estendidas.","Corpo reto da cabeça aos calcanhares.","Segure sem prender a respiração; pare se a lombar arquear."],"doses":["1 série de 10s","1 a 2 séries de 10 a 15s","2 séries de 15 a 25s","2 a 3 séries de 20 a 30s"]},{"id":"plank-ombro","nome":"Prancha alta com toque no ombro","nivel":4,"fase_min":3,"equipamento":"Colchonete","diferenca":"Braços estendidos e tirar uma mão de cada vez: o tronco não pode girar.","passos":["Posição de flexão, braços estendidos, pés afastados.","Toque uma mão no ombro oposto, volte, troque.","O quadril fica parado."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 repetições por lado","2 séries de 8 repetições por lado","2 a 3 séries de 10 repetições por lado"]}]},"hip":{"doses":["20 a 30s por lado","30s por lado","30 a 40s por lado","30 a 45s por lado"],"niveis":[{"id":"hip-braco","nome":"Flexor do quadril com braço para cima","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Elevar o braço do lado de trás aumenta o alongamento da frente do quadril e do abdômen.","passos":["Na mesma posição, eleve o braço do lado do joelho de trás.","Incline levemente o tronco para o lado oposto.","Respire e segure, sem arquear a lombar."]}]},"cat":{"doses":["6 a 10 movimentos","8 a 10 movimentos","10 movimentos","10 a 12 movimentos"],"niveis":[]},"butterfly":{"doses":["20 a 30s","30s","30 a 40s","30 a 45s"],"niveis":[]},"child":{"doses":["20 a 40s","30 a 45s","40 a 60s","45 a 60s"],"niveis":[{"id":"child-lateral","nome":"Postura da criança com mãos para o lado","nivel":2,"fase_min":1,"equipamento":"Colchonete","diferenca":"Variação: leve as duas mãos para um lado e depois para o outro, alongando a lateral das costas.","passos":["Na postura da criança, caminhe as mãos para a direita.","Respire 3 a 4 vezes e volte ao centro.","Repita para a esquerda."],"variedade":true}]},"calf":{"doses":["20 a 30s por lado","30s por lado","30 a 40s por lado","30 a 45s por lado"],"niveis":[{"id":"calf-soleo","nome":"Panturrilha com joelho dobrado","nivel":2,"fase_min":1,"equipamento":"Parede","diferenca":"Com o joelho de trás dobrado, o alongamento vai para a parte de baixo da panturrilha (sóleo).","passos":["Na mesma posição, dobre o joelho de trás mantendo o calcanhar no chão.","Sinta mais embaixo, perto do tornozelo.","Segure e troque de lado."]}]},"breath":{"doses":["3 a 5min","5min","5 a 6min","5 a 8min"],"niveis":[]},"split":{"doses":["1 a 2 séries de 6 a 8 repetições por lado","2 séries de 6 a 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 a 3 séries de 8 a 10 repetições por lado"],"niveis":[{"id":"split-sem-apoio","nome":"Agachamento dividido sem apoio","nivel":2,"fase_min":1,"equipamento":"Chão; parede por perto","diferenca":"Sem a mão de apoio: equilíbrio e glúteo médio trabalham mais.","passos":["Mesma posição, mãos na cintura.","Desça devagar até a amplitude que controla.","Se perder o equilíbrio, volte a apoiar a mão."]},{"id":"split-degrau","nome":"Subida no degrau baixo (step-up)","nivel":2,"fase_min":1,"variedade":true,"equipamento":"Degrau firme e baixo (escada da casa) e corrimão ou parede para a mão","diferenca":"Variação: sobe com uma perna e desce devagar. Use degrau baixo; cadeira não serve.","passos":["Apoie o pé inteiro no degrau e segure o corrimão.","Suba empurrando com a perna de cima, sem impulso da de baixo.","Desça devagar com a mesma perna. Todas de um lado e troque."],"alerta":"Nunca use cadeira ou banquinho instável como degrau."},{"id":"split-carga","nome":"Agachamento dividido com mochila ou halter","nivel":3,"fase_min":2,"equipamento":"Mochila bem fechada ou halter leve; apoio por perto","diferenca":"Carga extra: comece leve e só aumente se a técnica continuar igual.","passos":["Segure a carga junto ao peito ou ao lado do corpo.","Desça com controle, pelve nivelada.","Suba sem impulso."]},{"id":"split-reverso","nome":"Passada para trás (avanço reverso)","nivel":3,"fase_min":2,"variedade":true,"equipamento":"Chão livre; parede por perto","diferenca":"Variação: o passo para trás treina desaceleração e equilíbrio.","passos":["Em pé, dê um passo longo para trás.","Desça o joelho de trás com controle.","Volte empurrando com a perna da frente e alterne."]},{"id":"split-bulgaro","nome":"Agachamento búlgaro (pé de trás na cadeira)","nivel":4,"fase_min":3,"equipamento":"Cadeira firme encostada na parede; mochila opcional","diferenca":"Bem mais difícil: quase todo o peso numa perna. Use uma mão na parede no começo.","passos":["De costas para a cadeira, apoie o peito do pé de trás no assento.","Desça o joelho de trás com o tronco levemente inclinado.","Suba com a perna da frente. Todas de um lado, depois troque."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 a 8 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"]}]},"press":{"doses":["1 a 2 séries de 8 a 10 repetições por lado","2 séries de 8 a 10 repetições por lado","2 séries de 10 a 12 repetições por lado","2 a 3 séries de 10 a 12 repetições por lado"],"niveis":[{"id":"press-pe","nome":"Desenvolvimento unilateral em pé","nivel":2,"fase_min":1,"equipamento":"Mochila ou halter leve","diferenca":"Em pé, o tronco precisa resistir à rotação e à inclinação.","passos":["Pés na largura do quadril, costelas para baixo.","Empurre o peso para cima sem inclinar o corpo.","Desça devagar e troque de lado."]},{"id":"press-carga","nome":"Desenvolvimento unilateral com mais carga","nivel":3,"fase_min":2,"equipamento":"Mochila (acrescente 0,5 a 1 kg) ou halter","diferenca":"O menor aumento possível de carga, mantendo a mesma técnica. Volte ao início da faixa de repetições.","passos":["Acrescente pouco peso.","Mesma execução, sem arquear a lombar.","Se perder a forma, volte à carga anterior."]},{"id":"press-pike","nome":"Pike push-up com mãos elevadas","nivel":3,"fase_min":2,"variedade":true,"equipamento":"Sofá, bancada ou cadeira firme encostada na parede","diferenca":"Variação sem carga: quadril alto deixa o empurrar mais vertical.","passos":["Mãos no apoio firme, quadril alto, corpo em V invertido.","Dobre os cotovelos levando a cabeça à frente das mãos, com controle.","Empurre de volta. Pare antes de sentir punho ou ombro."],"alerta":"Não faça com dor no punho ou no ombro, nem com sintomas neurológicos.","doses":["1 série de 4 a 6 repetições","1 a 2 séries de 5 a 8 repetições","2 séries de 6 a 8 repetições","2 a 3 séries de 8 a 10 repetições"]}]},"hinge":{"doses":["1 a 2 séries de 8 a 10 repetições","2 séries de 8 a 10 repetições","2 séries de 10 a 12 repetições","2 a 3 séries de 10 a 12 repetições"],"niveis":[{"id":"hinge-pausa","nome":"Dobradiça com descida em 3s e pausa","nivel":2,"fase_min":1,"equipamento":"Mochila ou halter","diferenca":"Mais tempo sob tensão sem aumentar a carga.","passos":["Desça contando 3 segundos.","Pare 1 segundo no ponto mais baixo controlado.","Suba estendendo o quadril."]},{"id":"hinge-carga","nome":"Dobradiça com mais carga","nivel":3,"fase_min":2,"equipamento":"Mochila (acrescente 1 a 2 kg) ou halter mais pesado","diferenca":"Mais carga com a mesma amplitude e técnica; volte ao início da faixa de repetições.","passos":["Acrescente pouco peso.","Mesma execução, carga perto das pernas.","Pare se sentir a lombar e volte à carga anterior."]},{"id":"hinge-uma-perna","nome":"Terra romeno em uma perna com apoio","nivel":4,"fase_min":3,"equipamento":"Parede ou encosto firme; mochila ou halter","diferenca":"Uma perna por vez: mais glúteo e equilíbrio. Use a mão livre no apoio.","passos":["Apoie uma mão na parede; carga na mão oposta.","Leve o quadril para trás enquanto a perna livre vai para trás, pelve nivelada.","Volte com controle. Todas de um lado e troque."],"doses":["1 série de 6 repetições por lado","1 a 2 séries de 6 a 8 repetições por lado","2 séries de 8 repetições por lado","2 a 3 séries de 8 a 10 repetições por lado"]}]},"lateral":{"doses":["1 a 2 séries de 10 a 15s por lado","2 séries de 15 a 20s por lado","2 séries de 20s por lado","2 a 3 séries de 20 a 30s por lado"],"niveis":[{"id":"lateral-suitcase","nome":"Caminhada com peso em uma mão (suitcase carry)","nivel":2,"fase_min":1,"variedade":true,"equipamento":"Mochila bem fechada ou halter; corredor livre","diferenca":"Variação: andar com carga de um lado só, sem deixar o tronco inclinar.","passos":["Segure a carga ao lado do corpo, ombros nivelados.","Caminhe devagar, tronco reto, sem inclinar para o lado da carga.","Troque de mão e volte."],"doses":["2 séries de 10 a 15 passos por lado","2 séries de 15 a 20 passos por lado","2 séries de 20 a 30 passos por lado","2 a 3 séries de 30 passos por lado"]},{"id":"lateral-pernas","nome":"Prancha lateral com pernas estendidas","nivel":3,"fase_min":2,"equipamento":"Colchonete","diferenca":"Apoio nos pés em vez dos joelhos: alavanca maior.","passos":["Pernas estendidas, pés um sobre o outro (ou um à frente do outro).","Eleve o quadril em linha reta.","Segure respirando e troque de lado."],"doses":["1 série de 10s por lado","1 a 2 séries de 10 a 15s por lado","2 séries de 15 a 20s por lado","2 a 3 séries de 20 a 30s por lado"]},{"id":"lateral-abducao","nome":"Prancha lateral com elevação da perna de cima","nivel":4,"fase_min":3,"equipamento":"Colchonete","diferenca":"Levantar a perna de cima exige mais do glúteo médio e do tronco.","passos":["Na prancha lateral, eleve a perna de cima alguns centímetros.","Desça devagar sem a pelve cair.","Troque de lado."],"doses":["1 série de 5 repetições por lado","1 a 2 séries de 5 a 6 repetições por lado","2 séries de 6 a 8 repetições por lado","2 a 3 séries de 8 repetições por lado"]}]},"calfraise":{"doses":["1 a 2 séries de 10 a 15 repetições","2 séries de 12 a 15 repetições","2 séries de 15 a 20 repetições","2 a 3 séries de 15 a 20 repetições"],"niveis":[{"id":"calfraise-degrau","nome":"Panturrilha na borda do degrau","nivel":2,"fase_min":1,"equipamento":"Degrau firme e corrimão ou parede","diferenca":"Maior amplitude: o calcanhar desce um pouco abaixo do degrau, só até onde é confortável.","passos":["Apoie a frente dos pés na borda do degrau, segurando o corrimão.","Suba na ponta e pause.","Desça devagar até um alongamento confortável."]},{"id":"calfraise-sentada","nome":"Panturrilha sentada com mochila nos joelhos","nivel":2,"fase_min":1,"variedade":true,"equipamento":"Cadeira firme e mochila com carga","diferenca":"Variação: joelho dobrado dá mais ênfase ao sóleo.","passos":["Sente com os pés apoiados e a mochila sobre os joelhos.","Eleve os calcanhares e pause.","Desça devagar."]},{"id":"calfraise-uma","nome":"Panturrilha em uma perna com apoio","nivel":3,"fase_min":2,"equipamento":"Parede ou corrimão","diferenca":"Todo o peso numa perna: bem mais difícil.","passos":["Segure o apoio e tire um pé do chão.","Suba e desça devagar com a outra perna.","Todas de um lado e troque."],"doses":["1 série de 6 a 8 repetições por lado","1 a 2 séries de 8 a 10 repetições por lado","2 séries de 10 a 12 repetições por lado","2 a 3 séries de 12 a 15 repetições por lado"]}]},"tornozelo":{"doses":["2 séries de 8 repetições por lado","2 séries de 8 a 10 repetições por lado","2 a 3 séries de 10 repetições por lado","3 séries de 10 a 12 repetições por lado"],"niveis":[]},"equilibrio":{"doses":["2 vezes de 10 a 20s por lado","2 a 3 vezes de 20s por lado","3 vezes de 20 a 30s por lado","3 vezes de 30s por lado"],"niveis":[{"id":"equilibrio-sem-mao","nome":"Apoio em uma perna sem a mão","nivel":2,"fase_min":1,"equipamento":"Parede ou bancada ao alcance","diferenca":"Sem a mão, o tornozelo e o quadril fazem todo o controle.","passos":["Mesma posição, mão perto da parede sem tocar.","Sustente o tempo da dose.","Toque a parede se desequilibrar."]},{"id":"equilibrio-tandem","nome":"Caminhada calcanhar-ponta","nivel":2,"fase_min":1,"variedade":true,"equipamento":"Corredor livre com parede ao lado","diferenca":"Variação: base estreita em movimento, como andar numa linha.","passos":["Ao lado da parede, ponha o calcanhar encostado na ponta do outro pé.","Ande 10 a 15 passos devagar, olhar à frente.","Volte da mesma forma."],"doses":["2 vezes de 10 passos","2 vezes de 15 passos","3 vezes de 15 passos","3 vezes de 20 passos"]},{"id":"equilibrio-alcance","nome":"Apoio em uma perna alcançando à frente","nivel":3,"fase_min":2,"equipamento":"Parede ou bancada ao alcance","diferenca":"Inclinar e alcançar tira o centro de massa da base: mais controle do quadril.","passos":["Em uma perna, leve as mãos à frente inclinando o tronco devagar.","Volte à posição em pé sem apoiar o outro pé.","Faça 5 a 8 por lado."],"doses":["2 séries de 5 por lado","2 séries de 6 por lado","2 séries de 8 por lado","3 séries de 8 por lado"]}]},"toracica":{"doses":["6 movimentos por lado","6 a 8 movimentos por lado","8 movimentos por lado","8 a 10 movimentos por lado"],"niveis":[]},"ombro":{"doses":["1 a 2 séries de 8 repetições","2 séries de 8 a 10 repetições","2 séries de 10 a 12 repetições","2 a 3 séries de 10 a 12 repetições"],"niveis":[{"id":"ombro-plus","nome":"Flexão plus na parede","nivel":2,"fase_min":1,"variedade":true,"equipamento":"Parede","diferenca":"Variação: no fim da flexão na parede, afaste mais as escápulas (protração), sem encolher os ombros.","passos":["Faça a flexão na parede.","Com os braços estendidos, empurre a parede mais um pouco, afastando as escápulas.","Volte devagar."]},{"id":"ombro-elastico","nome":"Rotação externa com elástico","nivel":3,"fase_min":2,"equipamento":"Elástico leve (sem ancoragem)","diferenca":"Resistência leve para os rotadores do ombro, com os cotovelos junto ao corpo.","passos":["Segure o elástico com as duas mãos, cotovelos dobrados a 90° e colados ao corpo.","Gire os antebraços para fora, abrindo o elástico, sem afastar os cotovelos.","Volte devagar. Tensão baixa ou moderada."],"doses":["1 a 2 séries de 10 repetições","2 séries de 10 a 12 repetições","2 séries de 12 a 15 repetições","2 a 3 séries de 12 a 15 repetições"]}]},"circuito":{"doses":["1 volta de 6 estações (opcional)","1 a 2 voltas de 6 estações","2 voltas de 6 a 8 estações","2 a 3 voltas de 6 a 8 estações"],"niveis":[{"id":"circuito-vigoroso","nome":"Intervalos vigorosos (só se já adaptado)","nivel":2,"fase_min":3,"equipamento":"Degrau baixo ou espaço para marcha","diferenca":"4 blocos de 2 a 4min em esforço 7 a 8 de 10 (poucas palavras), com 2 a 3min leves entre eles. Não é necessário esforço máximo.","passos":["Aqueça 8 a 10min.","Faça 4 blocos de 2 a 4min de marcha rápida ou subida no degrau, em esforço 7 a 8.","Entre os blocos, 2 a 3min leves."],"alerta":"Só para quem já tolera bem o circuito moderado e não tem sintomas ao esforço.","doses":["4 blocos de 2min","4 blocos de 2min","4 blocos de 2min","4 blocos de 2 a 4min"]}]}},"base":{"squat":{"nome":"Sentar e levantar","dose":"1 a 2 séries de 8 a 10 repetições","tipo":"forca"},"push":{"nome":"Flexão na parede","dose":"1 a 2 séries de 6 a 10 repetições","tipo":"forca"},"bridge":{"nome":"Elevação pélvica","dose":"1 a 2 séries de 10 a 12 repetições","tipo":"forca"},"bird":{"nome":"Bird dog (quatro apoios)","dose":"1 a 2 séries de 5 a 6 repetições por lado","tipo":"forca"},"row":{"nome":"Remada com mochila","dose":"1 a 2 séries de 8 repetições por lado","tipo":"forca"},"hip":{"nome":"Alongamento do flexor do quadril","dose":"20 a 30s por lado","tipo":"alongamento"},"breath":{"nome":"Respiração diafragmática","dose":"3 a 5min","tipo":"respiracao"},"cat":{"nome":"Gato-vaca","dose":"6 a 10 movimentos","tipo":"mobilidade"},"butterfly":{"nome":"Alongamento borboleta","dose":"20 a 30s","tipo":"alongamento"},"child":{"nome":"Postura da criança","dose":"20 a 40s","tipo":"alongamento"},"calf":{"nome":"Alongamento de panturrilha","dose":"20 a 30s por lado","tipo":"alongamento"},"dead":{"nome":"Dead bug simplificado","dose":"1 a 2 séries de 5 a 6 repetições por lado","tipo":"forca"},"plank":{"nome":"Prancha com joelhos","dose":"1 a 2 séries de 10 a 20s","tipo":"sustentacao"},"split":{"nome":"Agachamento dividido com apoio","dose":"1 a 2 séries de 6 a 8 repetições por lado","tipo":"forca"},"press":{"nome":"Desenvolvimento unilateral leve","dose":"1 a 2 séries de 8 a 10 repetições por lado","tipo":"forca"},"hinge":{"nome":"Dobradiça de quadril com mochila (terra romeno)","dose":"1 a 2 séries de 8 a 10 repetições","tipo":"forca"},"lateral":{"nome":"Prancha lateral com joelhos","dose":"1 a 2 séries de 10 a 15s por lado","tipo":"sustentacao"},"calfraise":{"nome":"Elevação de panturrilha em pé","dose":"1 a 2 séries de 10 a 15 repetições","tipo":"forca"},"tornozelo":{"nome":"Mobilidade de tornozelo (joelho em direção à parede)","dose":"2 séries de 8 repetições por lado","tipo":"mobilidade"},"equilibrio":{"nome":"Apoio em uma perna com a mão na parede","dose":"2 vezes de 10 a 20s por lado","tipo":"equilibrio"},"toracica":{"nome":"Rotação torácica deitado de lado (livro aberto)","dose":"6 movimentos por lado","tipo":"mobilidade"},"ombro":{"nome":"Deslizamento na parede (ombros e escápulas)","dose":"1 a 2 séries de 8 repetições","tipo":"controle"},"circuito":{"nome":"Circuito de resistência (30s por estação)","dose":"1 volta de 6 estações (opcional)","tipo":"condicionamento"}},"dias":[{"id":"segunda","nome":"Segunda","tipo":"forca","caminhada":"10 a 15min","exercicios":["squat","push","bridge","bird","row","hip","breath"]},{"id":"terca","nome":"Terça","tipo":"mobilidade","caminhada":"15 a 20min","exercicios":["cat","tornozelo","hip","butterfly","calf","breath"]},{"id":"quarta","nome":"Quarta","tipo":"recuperacao","caminhada":"10 a 15min","exercicios":["cat","tornozelo","equilibrio","dead","calfraise","breath"]},{"id":"quinta","nome":"Quinta","tipo":"forca","caminhada":"10 a 15min","exercicios":["split","press","hinge","row","lateral","breath"]},{"id":"sexta","nome":"Sexta","tipo":"mobilidade","caminhada":"15 a 20min","exercicios":["cat","toracica","ombro","hip","child","breath"]},{"id":"sabado","nome":"Sábado","tipo":"resistencia","caminhada":"20 a 25min","exercicios":["circuito","cat","hip","butterfly","calf","breath"]},{"id":"domingo","nome":"Domingo","tipo":"descanso","caminhada":"0 a 15min (opcional)","exercicios":["child","breath"]}],"padroes":{"squat":"Agachar","push":"Empurrar horizontal","bridge":"Extensão de quadril","bird":"Anti-rotação (tronco)","row":"Puxar horizontal","dead":"Anti-extensão (tronco)","plank":"Anti-extensão (tronco)","hip":"Mobilidade — alongamento estático","butterfly":"Mobilidade — alongamento estático","child":"Mobilidade — alongamento estático","calf":"Mobilidade — alongamento estático","cat":"Mobilidade dinâmica — flexão e extensão controladas do tronco","breath":"Respiração e relaxamento (não é padrão de força)","split":"Unilateral de membros inferiores","press":"Empurrar vertical","hinge":"Dobradiça de quadril (hinge)","lateral":"Anti-flexão lateral (tronco)","calfraise":"Flexão plantar","tornozelo":"Mobilidade dinâmica — tornozelo","equilibrio":"Equilíbrio e transferência","toracica":"Mobilidade dinâmica — coluna torácica","ombro":"Controle de ombro e escápula","circuito":"Condicionamento — circuito e locomoção"}}</script>
 
 </main>
 <script>
@@ -2044,7 +2128,9 @@ a { color: color-mix(in srgb, var(--g1) 70%, #fff); }
     caixa.appendChild(el("p", {}, [el("strong", { texto: "Hora de evoluir? " }),
       dec === "evoluir"
         ? "Você chegou ao topo da faixa com técnica válida em " + D.automatica.sessoes_topo_para_sugerir + " sessões seguidas. Mude só uma coisa e recomece no início da faixa de repetições. Experimente:"
-        : "Você já fez " + n + " sessões deste jeito, sem dizer como foram. Se a última série terminou com 2 a 3 repetições sobrando e sem dor, experimente:"]));
+        : ehForca(ex)
+          ? "Você já fez " + n + " sessões deste jeito, sem dizer como foram. Se a última série terminou com 2 a 3 repetições sobrando e sem dor, experimente:"
+          : "Você já fez " + n + " sessões deste jeito. Se ficou confortável e sem dor, experimente:"]));
     lista.forEach(function (v) {
       var b = el("button", { type: "button", "class": "botao", texto: (v.variedade ? "Para variar: " : "Experimentar: ") + v.nome });
       b.addEventListener("click", function () { escolherNivel(ex, v.id); });
