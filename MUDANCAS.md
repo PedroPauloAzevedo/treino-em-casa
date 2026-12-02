@@ -39,7 +39,7 @@ equilíbrio, e o sábado "Resistência" era só caminhada e alongamento.
   "intervalos vigorosos" opcionais, só para quem já se adaptou.
 - Novos níveis: apoio sem a mão, caminhada calcanhar-ponta, alcance em uma perna, flexão plus na parede e rotação
   externa com elástico (sem ancoragem).
-- Nova caixa **Equilíbrio da semana**, logo após as regras do dia.
+- A tabela da semana fica na `BASE_CONHECIMENTO.md` (a caixa no manual foi retirada).
 
 ## Progressão (seção 7.1)
 
@@ -54,14 +54,34 @@ equilíbrio, e o sábado "Resistência" era só caminhada e alongamento.
 
 ## Textos
 
-- Intro: aviso de que o material não é prescrição e não libera exercício.
-- Nova seção **Antes de começar**: triagem rápida (um "sim" não proíbe, mas pede conversa com um profissional) e
-  checklist de equipamento e ambiente (elástico, ancoragem, degrau, carga).
-- Regras do dia: aquecimento de 5 a 10min, 1 a 3 repetições em reserva, falha desnecessária, alongamento longo no fim,
-  teste da fala moderado e vigoroso.
-- Segurança: sinais de emergência (SAMU 192), sinais musculoesqueléticos e lombares para avaliação, dor muscular tardia.
-- Cada exercício mostra o **padrão de movimento** e a **confiança** da evidência.
-- Fontes: escala de evidência, limites do conhecimento e as referências novas do relatório.
+- **Retirados do manual** (o conteúdo foi preservado na `BASE_CONHECIMENTO.md`):
+  - os textos de abertura de "Condicionamento em casa" (ficou só o título e o botão de tela ligada);
+  - "Antes de começar";
+  - "Regras de todos os dias";
+  - "Equilíbrio da semana";
+  - o parágrafo inicial de "Fontes e limites".
+- **Segurança:** sinais de emergência (SAMU 192), sinais musculoesqueléticos e lombares para avaliação, dor muscular
+  tardia.
+- **Padrão e confiança:** cada exercício mostra o padrão de movimento e a confiança da evidência.
+- **Fontes e limites:** agora é **uma única "Base de conhecimento"**, com como ler a evidência, limites e as
+  referências antigas e novas juntas, por tema (diretrizes, força, biomecânica e condicionamento, segurança, saúde
+  sexual/pélvica/sono/nutrição, execução, modelo 3D).
+
+## Documentos
+
+- `BASE_CONHECIMENTO.md` — base consolidada, pronta para o Notion. Reúne:
+  - princípios;
+  - semana e fases;
+  - regras de progressão;
+  - segurança e triagem;
+  - escala de evidência e limites;
+  - catálogo completo dos 21 exercícios (execução, músculos, doses por fase, níveis, confiança);
+  - referências.
+- `ANIMACOES_PENDENTES.md` — briefing para criar as 10 animações 3D que faltam, no padrão das existentes.
+- `ferramentas/` — os geradores. `gerar_copia.py index.html manual-atualizado.html` recria a cópia.
+  `gerar_base_md.py manual-atualizado.html` gera o catálogo, que se junta a `base_cabecalho.md`.
+  Se o manual for editado direto (por exemplo, para colocar as animações), não rode o gerador de novo sem incorporar
+  essas edições nele.
 
 ## Técnico
 
