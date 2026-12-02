@@ -1,0 +1,155 @@
+{
+ "hinge": {
+  "aria_label": "Animação 3D, vista lateral esquerda, de dobradiça de quadril com mochila. Fases: Em pé, joelhos levemente dobrados; Inspire: leve o quadril para trás com as costas retas; Mochila na altura dos joelhos; Expire: estenda o quadril e suba; Em pé, sem inclinar para trás. Em destaque como principal: Glúteo máximo, Isquiotibiais (bíceps femoral), Isquiotibiais (semitendíneo/semimembranáceo). Em destaque como auxiliar: Adutor magno. Em destaque como estabilizador: Eretores da espinha, Reto abdominal.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#C64940\">Principal</span><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#E3B23C\">Estabilizador</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#C64940\">Glúteo máximo <span class=\"sr\">(principal)</span></li><li style=\"--c:#C64940\">Isquiotibiais (bíceps femoral) <span class=\"sr\">(principal)</span></li><li style=\"--c:#C64940\">Isquiotibiais (semitendíneo/semimembranáceo) <span class=\"sr\">(principal)</span></li><li style=\"--c:#DB873B\">Adutor magno <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#E3B23C\">Eretores da espinha <span class=\"sr\">(estabilizador)</span></li><li style=\"--c:#E3B23C\">Reto abdominal <span class=\"sr\">(estabilizador)</span></li></ul>",
+  "vista": "lateral esquerda",
+  "fases": [
+   "Em pé, joelhos levemente dobrados",
+   "Inspire: leve o quadril para trás com as costas retas",
+   "Mochila na altura dos joelhos",
+   "Expire: estenda o quadril e suba",
+   "Em pé, sem inclinar para trás"
+  ],
+  "bytes": {
+   "webp": 143692,
+   "png": 29520
+  }
+ },
+ "split": {
+  "aria_label": "Animação 3D, vista lateral esquerda, levemente de frente, de agachamento dividido com apoio. Fases: Passo longo, mão na parede; Inspire: desça o joelho de trás na vertical; Pausa breve embaixo; Expire: suba empurrando com o pé da frente; Topo, pelve nivelada. Em destaque como principal: Quadríceps (reto femoral), Quadríceps (vasto lateral), Glúteo máximo. Em destaque como auxiliar: Adutores, Isquiotibiais (bíceps femoral). Em destaque como estabilizador: Glúteo médio, Oblíquo externo.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#C64940\">Principal</span><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#E3B23C\">Estabilizador</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#C64940\">Quadríceps (reto femoral) <span class=\"sr\">(principal)</span></li><li style=\"--c:#C64940\">Quadríceps (vasto lateral) <span class=\"sr\">(principal)</span></li><li style=\"--c:#C64940\">Glúteo máximo <span class=\"sr\">(principal)</span></li><li style=\"--c:#DB873B\">Adutores <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#DB873B\">Isquiotibiais (bíceps femoral) <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#E3B23C\">Glúteo médio <span class=\"sr\">(estabilizador)</span></li><li style=\"--c:#E3B23C\">Oblíquo externo <span class=\"sr\">(estabilizador)</span></li></ul>",
+  "vista": "lateral esquerda, levemente de frente",
+  "fases": [
+   "Passo longo, mão na parede",
+   "Inspire: desça o joelho de trás na vertical",
+   "Pausa breve embaixo",
+   "Expire: suba empurrando com o pé da frente",
+   "Topo, pelve nivelada"
+  ],
+  "bytes": {
+   "webp": 185580,
+   "png": 28862
+  }
+ },
+ "press": {
+  "aria_label": "Animação 3D, vista de frente, levemente pela esquerda, de desenvolvimento unilateral leve. Fases: Sentado, carga na altura do ombro direito; Expire: empurre para cima sem inclinar o tronco; Breve pausa em cima; Inspire: desça devagar; Carga de volta ao ombro. Em destaque como principal: Deltoide anterior, Deltoide lateral, Tríceps braquial. Em destaque como auxiliar: Trapézio superior, Serrátil anterior. Em destaque como estabilizador: Oblíquo externo, Reto abdominal.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#C64940\">Principal</span><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#E3B23C\">Estabilizador</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#C64940\">Deltoide anterior <span class=\"sr\">(principal)</span></li><li style=\"--c:#C64940\">Deltoide lateral <span class=\"sr\">(principal)</span></li><li style=\"--c:#C64940\">Tríceps braquial <span class=\"sr\">(principal)</span></li><li style=\"--c:#DB873B\">Trapézio superior <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#DB873B\">Serrátil anterior <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#E3B23C\">Oblíquo externo <span class=\"sr\">(estabilizador)</span></li><li style=\"--c:#E3B23C\">Reto abdominal <span class=\"sr\">(estabilizador)</span></li></ul>",
+  "vista": "de frente, levemente pela esquerda",
+  "fases": [
+   "Sentado, carga na altura do ombro direito",
+   "Expire: empurre para cima sem inclinar o tronco",
+   "Breve pausa em cima",
+   "Inspire: desça devagar",
+   "Carga de volta ao ombro"
+  ],
+  "bytes": {
+   "webp": 132628,
+   "png": 38830
+  }
+ },
+ "lateral": {
+  "aria_label": "Animação 3D, vista de frente, levemente de cima, de prancha lateral com joelhos. Fases: Deitado de lado, apoio no antebraço; Eleve o quadril até alinhar cabeça e joelhos; Sustente respirando; Desça devagar; Relaxe. Em destaque como principal: Oblíquo externo, Quadrado lombar. Em destaque como auxiliar: Glúteo médio. Em destaque como estabilizador: Reto abdominal, Deltoide lateral.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#C64940\">Principal</span><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#E3B23C\">Estabilizador</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#C64940\">Oblíquo externo <span class=\"sr\">(principal)</span></li><li style=\"--c:#C64940\">Quadrado lombar <span class=\"sr\">(principal)</span></li><li style=\"--c:#DB873B\">Glúteo médio <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#E3B23C\">Reto abdominal <span class=\"sr\">(estabilizador)</span></li><li style=\"--c:#E3B23C\">Deltoide lateral <span class=\"sr\">(estabilizador)</span></li></ul>",
+  "vista": "de frente, levemente de cima",
+  "fases": [
+   "Deitado de lado, apoio no antebraço",
+   "Eleve o quadril até alinhar cabeça e joelhos",
+   "Sustente respirando",
+   "Desça devagar",
+   "Relaxe"
+  ],
+  "bytes": {
+   "webp": 131920,
+   "png": 44245
+  }
+ },
+ "calfraise": {
+  "aria_label": "Animação 3D, vista lateral esquerda, levemente por trás, de elevação de panturrilha em pé. Fases: Em pé, mãos na parede; Suba na ponta dos pés; Pausa de 1 segundo no alto; Desça devagar até o calcanhar tocar o chão; Pausa sem quicar. Em destaque como principal: Gastrocnêmio. Em destaque como auxiliar: Sóleo. Em destaque como estabilizador: Fibulares.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#C64940\">Principal</span><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#E3B23C\">Estabilizador</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#C64940\">Gastrocnêmio <span class=\"sr\">(principal)</span></li><li style=\"--c:#DB873B\">Sóleo <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#E3B23C\">Fibulares <span class=\"sr\">(estabilizador)</span></li></ul>",
+  "vista": "lateral esquerda, levemente por trás",
+  "fases": [
+   "Em pé, mãos na parede",
+   "Suba na ponta dos pés",
+   "Pausa de 1 segundo no alto",
+   "Desça devagar até o calcanhar tocar o chão",
+   "Pausa sem quicar"
+  ],
+  "bytes": {
+   "webp": 149432,
+   "png": 35142
+  }
+ },
+ "equilibrio": {
+  "aria_label": "Animação 3D, vista de frente, levemente pela direita, de apoio em uma perna com a ponta dos dedos apoiada. Fases: Em pé, ponta dos dedos na bancada; Transfira o peso e tire um pé do chão; Sustente com o quadril nivelado; Apoie o pé de volta; Em pé. Em destaque como principal: Glúteo médio. Em destaque como auxiliar: Fibulares, Sóleo. Em destaque como estabilizador: Oblíquo externo.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#C64940\">Principal</span><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#E3B23C\">Estabilizador</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#C64940\">Glúteo médio <span class=\"sr\">(principal)</span></li><li style=\"--c:#DB873B\">Fibulares <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#DB873B\">Sóleo <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#E3B23C\">Oblíquo externo <span class=\"sr\">(estabilizador)</span></li></ul>",
+  "vista": "de frente, levemente pela direita",
+  "fases": [
+   "Em pé, ponta dos dedos na bancada",
+   "Transfira o peso e tire um pé do chão",
+   "Sustente com o quadril nivelado",
+   "Apoie o pé de volta",
+   "Em pé"
+  ],
+  "bytes": {
+   "webp": 187132,
+   "png": 46005
+  }
+ },
+ "tornozelo": {
+  "aria_label": "Animação 3D, vista lateral esquerda, de mobilidade de tornozelo. Fases: De frente para a parede, pé a um palmo dela; Leve o joelho em direção à parede sem tirar o calcanhar do chão; Joelho perto da parede; Volte devagar; Repita em ritmo lento. Em destaque como auxiliar: Tibial anterior. Em destaque como estabilizador: Quadríceps (reto femoral). Em destaque como alongado: Sóleo, Gastrocnêmio.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#E3B23C\">Estabilizador</span><span style=\"--c:#397DBA\">Alongado</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#DB873B\">Tibial anterior <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#E3B23C\">Quadríceps (reto femoral) <span class=\"sr\">(estabilizador)</span></li><li style=\"--c:#397DBA\">Sóleo <span class=\"sr\">(alongado)</span></li><li style=\"--c:#397DBA\">Gastrocnêmio <span class=\"sr\">(alongado)</span></li></ul>",
+  "vista": "lateral esquerda",
+  "fases": [
+   "De frente para a parede, pé a um palmo dela",
+   "Leve o joelho em direção à parede sem tirar o calcanhar do chão",
+   "Joelho perto da parede",
+   "Volte devagar",
+   "Repita em ritmo lento"
+  ],
+  "bytes": {
+   "webp": 143622,
+   "png": 27250
+  }
+ },
+ "ombro": {
+  "aria_label": "Animação 3D, vista por trás e de lado, de deslizamento na parede. Fases: Antebraços na parede na altura dos ombros; Expire: deslize os braços para cima em V, escápulas girando; Breve pausa em cima; Inspire: desça devagar; Posição inicial. Em destaque como principal: Serrátil anterior, Trapézio inferior. Em destaque como auxiliar: Deltoide anterior. Em destaque como estabilizador: Reto abdominal.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#C64940\">Principal</span><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#E3B23C\">Estabilizador</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#C64940\">Serrátil anterior <span class=\"sr\">(principal)</span></li><li style=\"--c:#C64940\">Trapézio inferior <span class=\"sr\">(principal)</span></li><li style=\"--c:#DB873B\">Deltoide anterior <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#E3B23C\">Reto abdominal <span class=\"sr\">(estabilizador)</span></li></ul>",
+  "vista": "por trás e de lado",
+  "fases": [
+   "Antebraços na parede na altura dos ombros",
+   "Expire: deslize os braços para cima em V, escápulas girando",
+   "Breve pausa em cima",
+   "Inspire: desça devagar",
+   "Posição inicial"
+  ],
+  "bytes": {
+   "webp": 144294,
+   "png": 33244
+  }
+ },
+ "toracica": {
+  "aria_label": "Animação 3D, vista de cima e um pouco dos pés, de rotação torácica deitado de lado. Fases: Deitado de lado, joelhos dobrados, mãos juntas; Expire: abra o braço de cima girando o peito para o teto; Pausa aberto; Inspire: volte o braço em arco; Mãos juntas. Em destaque como auxiliar: Romboides e trapézio médio. Em destaque como alongado: Peitoral maior, Oblíquo externo.",
+  "legenda_html": "<div class=\"legenda\" aria-hidden=\"true\"><span style=\"--c:#DB873B\">Auxiliar</span><span style=\"--c:#397DBA\">Alongado</span></div>",
+  "musculos_html": "<ul class=\"musculos\" aria-label=\"Músculos destacados na animação\"><li style=\"--c:#DB873B\">Romboides e trapézio médio <span class=\"sr\">(auxiliar)</span></li><li style=\"--c:#397DBA\">Peitoral maior <span class=\"sr\">(alongado)</span></li><li style=\"--c:#397DBA\">Oblíquo externo <span class=\"sr\">(alongado)</span></li></ul>",
+  "vista": "de cima e um pouco dos pés",
+  "fases": [
+   "Deitado de lado, joelhos dobrados, mãos juntas",
+   "Expire: abra o braço de cima girando o peito para o teto",
+   "Pausa aberto",
+   "Inspire: volte o braço em arco",
+   "Mãos juntas"
+  ],
+  "bytes": {
+   "webp": 168716,
+   "png": 54479
+  }
+ }
+}
