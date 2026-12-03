@@ -23,21 +23,21 @@
 | Quarta | Controle e equilíbrio (carga baixa) | caminhada + gato-vaca, mobilidade de tornozelo, apoio em uma perna, dead bug, elevação de panturrilha, respiração |
 | Quinta | Força B: unilateral, empurrar vertical, dobradiça, puxar, anti-flexão lateral | caminhada + agachamento dividido, desenvolvimento unilateral, dobradiça de quadril, remada, prancha lateral, respiração |
 | Sexta | Mobilidade: coluna e ombros | caminhada + gato-vaca, rotação torácica, deslizamento na parede, flexor do quadril, postura da criança, respiração |
-| Sábado | Resistência + mobilidade | caminhada + circuito de resistência, gato-vaca, flexor do quadril, borboleta, panturrilha, respiração |
+| Sábado | Força C (corpo inteiro): agachar, empurrar horizontal, extensão de quadril, anti-flexão lateral | caminhada + gato-vaca, sentar e levantar, flexão na parede, elevação pélvica, prancha lateral, flexor do quadril, respiração |
 | Domingo | Descanso ativo (opcional) | caminhada opcional + postura da criança, respiração |
 
-A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa só carga baixa. Um programa completo cobre ao menos agachar/unilateral, dobradiça/extensão de quadril, empurrar, puxar e tronco. Uma rotina só com flexões e agachamentos é incompleta.
+A força fica em dias não seguidos (segunda, quinta e sábado), com pelo menos 48h entre as sessões, e a quarta usa só carga baixa. Cada dia mistura exercícios isolados mais pesados com mobilidade ou alongamento; não há circuito. Um programa completo cobre ao menos agachar/unilateral, dobradiça/extensão de quadril, empurrar, puxar e tronco. Uma rotina só com flexões e agachamentos é incompleta.
 
 ## 3. Fases (12 semanas)
 
 | Fase | Força | Caminhada | Tempo/dia |
 |---|---|---|---|
-| 1 — Semanas 1–2 | 1 a 2 séries, segunda (A) e quinta (B); 1 série já é um começo válido | 10 a 25min conforme a ficha; domingo opcional | 20 a 45min |
+| 1 — Semanas 1–2 | 1 a 2 séries, segunda (A) e quinta (B); no sábado (C), 1 série de cada; 1 série já é um começo válido | 10 a 25min conforme a ficha; domingo opcional | 20 a 45min |
 | 2 — Semanas 3–4 | 2 séries conforme tolerância | 20 a 25min em 5 a 6 dias | 30 a 50min |
-| 3 — Semanas 5–8 | 2 séries; 10 a 12 repetições quando o topo da faixa sair bem em 2 sessões; terceira sessão opcional só se recuperado | 25 a 30min em 5 dias; sábado com intervalos moderados opcionais | até 50 a 55min |
-| 4 — Semanas 9–12 | 2 a 3 séries, A/B em dias não consecutivos; uma variável por vez | até 150min moderados/semana (ex.: 30min × 5) | até 60min |
+| 3 — Semanas 5–8 | 2 séries; 10 a 12 repetições quando o topo da faixa sair bem em 2 sessões; no sábado (C), 2 séries só se recuperado | 25 a 30min em 5 dias; sábado com intervalos moderados opcionais | até 50 a 55min |
+| 4 — Semanas 9–12 | 2 a 3 séries, A, B e C em dias não seguidos (seg, qui, sáb); uma variável por vez | até 150min moderados/semana (ex.: 30min × 5) | até 60min |
 
-**Semana cumprida:** 2 dias de força concluídos (pelo menos 5 itens cada) e 3 ou mais caminhadas. A fase muda pelas semanas cumpridas, não pelo calendário (0, 2, 4 e 8 semanas cumpridas). Com dor ou cansaço fora do normal, segure a fase.
+**Semana cumprida:** 2 dos 3 dias de força concluídos (pelo menos 5 itens cada) e 3 ou mais caminhadas. A fase muda pelas semanas cumpridas, não pelo calendário (0, 2, 4 e 8 semanas cumpridas). Com dor ou cansaço fora do normal, segure a fase.
 
 ## 4. Regras de progressão
 
@@ -99,7 +99,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Sentar e levantar
 
-- **ID:** `squat` · **Tipo:** forca · **Padrão:** Agachar · **Dias:** Segunda · **Animação 3D:** sim
+- **ID:** `squat` · **Tipo:** forca · **Padrão:** Agachar · **Dias:** Segunda, Sábado · **Animação 3D:** sim
 - **Objetivo:** Pernas e glúteos; sustentação do corpo. Região principal: Quadríceps e glúteo máximo. Auxiliares/controle: Abdômen e posteriores da coxa.
 - **Músculos:** Glúteo máximo (principal); Quadríceps (reto femoral) (principal); Quadríceps (vasto lateral) (principal); Quadríceps (vasto medial) (principal); Isquiotibiais (bíceps femoral) (auxiliar); Isquiotibiais (semitendíneo/semimembranáceo) (auxiliar); Reto abdominal (estabilizador); Oblíquo externo (estabilizador); Eretores da espinha (estabilizador)
 - **Execução:**
@@ -118,7 +118,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Flexão na parede
 
-- **ID:** `push` · **Tipo:** forca · **Padrão:** Empurrar horizontal · **Dias:** Segunda · **Animação 3D:** sim
+- **ID:** `push` · **Tipo:** forca · **Padrão:** Empurrar horizontal · **Dias:** Segunda, Sábado · **Animação 3D:** sim
 - **Objetivo:** Peito, ombros e braços; suporte do peso corporal. Região principal: Peitoral e tríceps. Auxiliares/controle: Deltoide anterior e abdômen.
 - **Músculos:** Peitoral maior (principal); Tríceps braquial (principal); Deltoide anterior (auxiliar); Reto abdominal (estabilizador); Oblíquo externo (estabilizador)
 - **Execução:**
@@ -138,7 +138,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Elevação pélvica
 
-- **ID:** `bridge` · **Tipo:** forca · **Padrão:** Extensão de quadril · **Dias:** Segunda · **Animação 3D:** sim
+- **ID:** `bridge` · **Tipo:** forca · **Padrão:** Extensão de quadril · **Dias:** Segunda, Sábado · **Animação 3D:** sim
 - **Objetivo:** Glúteos e controle do quadril. Região principal: Glúteo máximo. Auxiliares/controle: Posteriores da coxa e estabilizadores abdominais.
 - **Músculos:** Glúteo máximo (principal); Isquiotibiais (bíceps femoral) (auxiliar); Isquiotibiais (semitendíneo/semimembranáceo) (auxiliar); Reto abdominal (estabilizador); Oblíquo externo (estabilizador); Eretores da espinha (estabilizador)
 - **Execução:**
@@ -255,7 +255,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Alongamento borboleta
 
-- **ID:** `butterfly` · **Tipo:** alongamento · **Padrão:** Mobilidade — alongamento estático · **Dias:** Terça, Sábado · **Animação 3D:** sim
+- **ID:** `butterfly` · **Tipo:** alongamento · **Padrão:** Mobilidade — alongamento estático · **Dias:** Terça · **Animação 3D:** sim
 - **Objetivo:** Mobilidade da parte interna das coxas. Região principal: Adutores, parte interna das coxas (alongamento). Auxiliares/controle: Tronco e quadril: sustentação leve.
 - **Músculos:** Eretores da espinha (estabilizador); Adutores (alongado)
 - **Execução:**
@@ -269,7 +269,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Alongamento de panturrilha
 
-- **ID:** `calf` · **Tipo:** alongamento · **Padrão:** Mobilidade — alongamento estático · **Dias:** Terça, Sábado · **Animação 3D:** sim
+- **ID:** `calf` · **Tipo:** alongamento · **Padrão:** Mobilidade — alongamento estático · **Dias:** Terça · **Animação 3D:** sim
 - **Objetivo:** Mobilidade do tornozelo para a caminhada. Região principal: Gastrocnêmio e sóleo da perna de trás (alongamento). Auxiliares/controle: Tornozelo: mobilidade.
 - **Músculos:** Gastrocnêmio (alongado)
 - **Execução:**
@@ -401,7 +401,7 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 
 ### Prancha lateral com joelhos
 
-- **ID:** `lateral` · **Tipo:** sustentacao · **Padrão:** Anti-flexão lateral (tronco) · **Dias:** Quinta · **Animação 3D:** sim
+- **ID:** `lateral` · **Tipo:** sustentacao · **Padrão:** Anti-flexão lateral (tronco) · **Dias:** Quinta, Sábado · **Animação 3D:** sim
 - **Objetivo:** Resistir à inclinação para o lado: completa o trabalho do bird dog e do dead bug. Região principal: Oblíquos e quadrado lombar. Auxiliares/controle: Glúteo médio; ombro de apoio estabiliza.
 - **Músculos:** Oblíquo externo (principal); Quadrado lombar (principal); Glúteo médio (auxiliar); Reto abdominal (estabilizador); Deltoide lateral (estabilizador)
 - **Execução:**
@@ -466,24 +466,6 @@ A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa s�
 - **Confiança:** Alongamento/mobilidade: útil para amplitude e bem-estar; sem promessa de prevenir lesão. Dose (tempo por posição): orientação prática, não protocolo.
 - **Níveis e variações:**
   - Nível 2 (variação, a partir da fase 2) — **Postura da criança com mãos para o lado**. Variação: leve as duas mãos para um lado e depois para o outro, alongando a lateral das costas. Material: Colchonete.
-
-### Circuito de resistência (30s por estação)
-
-- **ID:** `circuito` · **Tipo:** condicionamento · **Padrão:** Condicionamento — circuito e locomoção · **Dias:** Sábado · **Animação 3D:** miniaturas das estações
-- **Objetivo:** Resistência cardiorrespiratória e muscular sem equipamento caro. Região principal: Corpo inteiro, com ênfase em pernas. Auxiliares/controle: Peito, costas e braços; tronco estabiliza.
-- **Músculos:** Quadríceps (reto femoral) (principal); Glúteo máximo (principal); Peitoral maior (auxiliar); Grande dorsal (auxiliar); Reto abdominal (estabilizador)
-- **Execução:**
-  1. 30s em cada estação, com 15 a 30s de transição leve: marcha rápida no lugar → sentar e levantar → flexão na parede.
-  2. Continue: subida no degrau baixo (ou marcha com joelho alto) → remada com mochila → passo lateral com braços (polichinelo sem salto).
-  3. Da fase 3 em diante, pode somar: avanço com apoio e escalador lento com as mãos na bancada.
-  4. Entre voltas, 2 a 3min andando devagar. Esforço 5 a 6 de 10: você ainda fala frases curtas.
-- **Respiração:** Respire o tempo todo, sem prender; a fala curta é o seu medidor.
-- **Evite:** Correr contra o relógio, perder a técnica para fazer mais repetições ou ir até o esforço máximo.
-- **Atenção:** Faça depois da caminhada (já aquecido). Pare com dor no peito, falta de ar desproporcional ou tontura. Com doença do coração, pressão alta não controlada ou sintomas ao esforço, combine a intensidade com um profissional.
-- **Dose por fase:** Semanas 1–2: 1 volta de 6 estações (opcional) · Semanas 3–4: 1 a 2 voltas de 6 estações · Semanas 5–8: 2 voltas de 6 a 8 estações · Semanas 9–12: 2 a 3 voltas de 6 a 8 estações
-- **Confiança:** Exercício em casa por intervalos melhora o condicionamento (VO2pico) frente a não treinar em estudos pequenos e muito diferentes entre si; o protocolo ideal não é conhecido. Estações: orientação prática.
-- **Níveis e variações:**
-  - Nível 2 (progressão, a partir da fase 4) — **Intervalos vigorosos (só se já adaptado)**. 4 blocos de 2 a 4min em esforço 7 a 8 de 10 (poucas palavras), com 2 a 3min leves entre eles. Não é necessário esforço máximo. Material: Degrau baixo ou espaço para marcha. ⚠️ Só para quem já tolera bem o circuito moderado e não tem sintomas ao esforço.
 
 
 ## 8. Referências

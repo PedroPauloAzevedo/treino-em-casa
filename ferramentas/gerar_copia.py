@@ -291,27 +291,6 @@ NOVOS = {
                 "Volte devagar. Tensão baixa ou moderada."],
         doses=["1 a 2 séries de 10 repetições", "2 séries de 10 a 12 repetições", "2 séries de 12 a 15 repetições", "2 a 3 séries de 12 a 15 repetições"]),
   ]),
- "circuito": dict(
-  nome="Circuito de resistência (30s por estação)", tipo="condicionamento", padrao="Condicionamento — circuito e locomoção",
-  conf="Exercício em casa por intervalos melhora o condicionamento (VO2pico) frente a não treinar em estudos pequenos e muito diferentes entre si; o protocolo ideal não é conhecido. Estações: orientação prática.",
-  dose=["1 volta de 6 estações (opcional)", "1 a 2 voltas de 6 estações", "2 voltas de 6 a 8 estações", "2 a 3 voltas de 6 a 8 estações"],
-  passos=["30s em cada estação, com 15 a 30s de transição leve: marcha rápida no lugar → sentar e levantar → flexão na parede.",
-          "Continue: subida no degrau baixo (ou marcha com joelho alto) → remada com mochila → passo lateral com braços (polichinelo sem salto).",
-          "Da fase 3 em diante, pode somar: avanço com apoio e escalador lento com as mãos na bancada.",
-          "Entre voltas, 2 a 3min andando devagar. Esforço 5 a 6 de 10: você ainda fala frases curtas."],
-  resp="Respire o tempo todo, sem prender; a fala curta é o seu medidor.",
-  evite="Correr contra o relógio, perder a técnica para fazer mais repetições ou ir até o esforço máximo.",
-  atencao="Faça depois da caminhada (já aquecido). Pare com dor no peito, falta de ar desproporcional ou tontura. Com doença do coração, pressão alta não controlada ou sintomas ao esforço, combine a intensidade com um profissional.",
-  musc=[("Quadríceps (reto femoral)", P), ("Glúteo máximo", P), ("Peitoral maior", A), ("Grande dorsal", A), ("Reto abdominal", E)],
-  regiao="Corpo inteiro, com ênfase em pernas", aux="Peito, costas e braços; tronco estabiliza",
-  praque="Resistência cardiorrespiratória e muscular sem equipamento caro.", secao="5",
-  niveis=[
-   dict(id="circuito-vigoroso", nome="Intervalos vigorosos (só se já adaptado)", nivel=2, fase_min=3, equipamento="Degrau baixo ou espaço para marcha",
-        diferenca="4 blocos de 2 a 4min em esforço 7 a 8 de 10 (poucas palavras), com 2 a 3min leves entre eles. Não é necessário esforço máximo.",
-        passos=["Aqueça 8 a 10min.", "Faça 4 blocos de 2 a 4min de marcha rápida ou subida no degrau, em esforço 7 a 8.", "Entre os blocos, 2 a 3min leves."],
-        alerta="Só para quem já tolera bem o circuito moderado e não tem sintomas ao esforço.",
-        doses=["4 blocos de 2min", "4 blocos de 2min", "4 blocos de 2min", "4 blocos de 2 a 4min"]),
-  ]),
 }
 
 
@@ -390,9 +369,9 @@ SEMANA = {
     "sexta": ("Caminhada + mobilidade", "Mobilidade: coluna e ombros", "30 a 40min",
               "Foco: rotação da coluna torácica, controle das escápulas e frente do quadril.",
               ["cat", "toracica", "ombro", "hip", "child", "breath"]),
-    "sabado": ("Resistência + mobilidade", "Resistência + mobilidade", "35 a 50min",
-               "Foco: circuito moderado depois da caminhada e alongamento no fim.",
-               ["circuito", "cat", "hip", "butterfly", "calf", "breath"]),
+    "sabado": ("Resistência + mobilidade", "Força C (corpo inteiro)", "35 a 50min",
+               "Padrões: agachar, empurrar horizontal, extensão de quadril e anti-flexão lateral, entre o gato-vaca e o alongamento. Nas semanas 1 a 4, 1 série de cada basta.",
+               ["cat", "squat", "push", "bridge", "lateral", "hip", "breath"]),
 }
 cartoes_base = {}  # congela os cartões existentes antes de reconstruir
 for dia, (et_old, et_new, dur, foco, ordem) in SEMANA.items():
@@ -428,7 +407,7 @@ troca('''<section class="secao" id="cores">''',
   <tr><th scope="row">Qua</th><td data-rotulo="Foco">Equilíbrio, controle do tronco e panturrilha (carga baixa)</td><td data-rotulo="Itens">6</td></tr>
   <tr><th scope="row">Qui</th><td data-rotulo="Foco">Força B — uma perna, empurrar vertical, dobradiça, puxar, prancha lateral</td><td data-rotulo="Itens">6</td></tr>
   <tr><th scope="row">Sex</th><td data-rotulo="Foco">Mobilidade de coluna torácica e ombros</td><td data-rotulo="Itens">6</td></tr>
-  <tr><th scope="row">Sáb</th><td data-rotulo="Foco">Resistência: caminhada + circuito moderado</td><td data-rotulo="Itens">6</td></tr>
+  <tr><th scope="row">Sáb</th><td data-rotulo="Foco">Força C — agachar, empurrar, quadril, prancha lateral + mobilidade</td><td data-rotulo="Itens">7</td></tr>
   <tr><th scope="row">Dom</th><td data-rotulo="Foco">Descanso ativo</td><td data-rotulo="Itens">2</td></tr>
   </tbody></table>
   <p class="nota">Força pesada fica em dias não seguidos (seg e qui). Quarta usa carga baixa para não atrapalhar a
@@ -443,8 +422,8 @@ troca('''<label class="feito"><input type="checkbox" data-chave="sabado:caminhad
   <p>Intensidade leve: você consegue conversar (teste da fala). Em dia de força, pode dividir: parte antes como aquecimento, o restante depois.</p>''',
       '''<label class="feito"><input type="checkbox" data-chave="sabado:caminhada" aria-label="Feito"></label>
   </summary>
-  <p>Intensidade leve: você consegue conversar (teste da fala).</p>
-  <p><strong>A partir da fase 3, opcional (no lugar do circuito, se preferir):</strong> intervalos moderados — 6 a 10 vezes, 20 a 30s de marcha rápida
+  <p>Intensidade leve: você consegue conversar (teste da fala). Pode dividir: parte antes como aquecimento, o restante depois.</p>
+  <p><strong>A partir da fase 3, opcional:</strong> intervalos moderados — 6 a 10 vezes, 20 a 30s de marcha rápida
   (esforço 5 a 6 de 10: ainda fala frases curtas) e 60 a 90s leves. Só se a caminhada contínua já for confortável.
   Não é preciso esforço máximo; com doença cardíaca, pressão alta não controlada ou sintomas ao esforço, combine a
   intensidade com um profissional.</p>''')
@@ -601,11 +580,11 @@ troca('.sr{position:absolute;', '''.comparacao { border-color: var(--g1); }
 # ---------------------------------------------------------------- dados do app (JSON)
 m = re.search(r'(<script type="application/json" id="dados-app">)(.*?)(</script>)', s, re.S)
 D = json.loads(m.group(2))
-D["fases"][0]["forca"] = "1 a 2 séries, segunda (A) e quinta (B); 1 série já é um começo válido"
+D["fases"][0]["forca"] = "1 a 2 séries, segunda (A) e quinta (B); no sábado (C), 1 série de cada; 1 série já é um começo válido"
 D["fases"][2]["forca"] = ("2 séries; passar para 10 a 12 repetições quando o topo da faixa sair com técnica válida em 2 sessões; "
-                          "core 6 a 8 por lado ou 15 a 25s; terceira sessão opcional (seg/qua/sex alternando A/B) só se recuperado")
+                          "core 6 a 8 por lado ou 15 a 25s; no sábado (C), 2 séries só se estiver recuperado")
 D["fases"][2]["caminhada"] = "25 a 30min em 5 dias; no sábado, intervalos moderados opcionais"
-D["fases"][3]["forca"] = "2 a 3 séries quando toleradas, A/B em dias não consecutivos; mudar uma variável por vez"
+D["fases"][3]["forca"] = "2 a 3 séries quando toleradas, A, B e C em dias não seguidos (seg, qui, sáb); mudar uma variável por vez"
 D["automatica"]["sessoes_topo_para_sugerir"] = 2
 D["caminhada_por_fase"]["sabado"] = [None, "20 a 25min", "25 a 30min (intervalos opcionais)", "30min (intervalos opcionais)"]
 for ex, d in NOVOS.items():
@@ -614,8 +593,11 @@ for ex, d in NOVOS.items():
 for dia in D["dias"]:
     if dia["id"] in ordem_dias:
         dia["exercicios"] = ordem_dias[dia["id"]]
+    if dia["id"] == "sabado":
+        dia["tipo"] = "forca"  # sábado vira Força C: conta como dia de força na semana cumprida
 D["padroes"] = {k: v[0] for k, v in PADRAO.items()} | {k: v["padrao"] for k, v in NOVOS.items()}
 s = s[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + s[m.end(2):]
+troca('id="dia-sabado" data-dia="sabado" data-tipo="resistencia"', 'id="dia-sabado" data-dia="sabado" data-tipo="forca"')
 
 # ---------------------------------------------------------------- JavaScript
 troca('''  var PREFIXO = "manual-anatomico:";

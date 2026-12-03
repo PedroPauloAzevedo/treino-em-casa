@@ -23,21 +23,21 @@
 | Quarta | Controle e equilíbrio (carga baixa) | caminhada + gato-vaca, mobilidade de tornozelo, apoio em uma perna, dead bug, elevação de panturrilha, respiração |
 | Quinta | Força B: unilateral, empurrar vertical, dobradiça, puxar, anti-flexão lateral | caminhada + agachamento dividido, desenvolvimento unilateral, dobradiça de quadril, remada, prancha lateral, respiração |
 | Sexta | Mobilidade: coluna e ombros | caminhada + gato-vaca, rotação torácica, deslizamento na parede, flexor do quadril, postura da criança, respiração |
-| Sábado | Resistência + mobilidade | caminhada + circuito de resistência, gato-vaca, flexor do quadril, borboleta, panturrilha, respiração |
+| Sábado | Força C (corpo inteiro): agachar, empurrar horizontal, extensão de quadril, anti-flexão lateral | caminhada + gato-vaca, sentar e levantar, flexão na parede, elevação pélvica, prancha lateral, flexor do quadril, respiração |
 | Domingo | Descanso ativo (opcional) | caminhada opcional + postura da criança, respiração |
 
-A força pesada fica em dias não seguidos (segunda e quinta), e a quarta usa só carga baixa. Um programa completo cobre ao menos agachar/unilateral, dobradiça/extensão de quadril, empurrar, puxar e tronco. Uma rotina só com flexões e agachamentos é incompleta.
+A força fica em dias não seguidos (segunda, quinta e sábado), com pelo menos 48h entre as sessões, e a quarta usa só carga baixa. Cada dia mistura exercícios isolados mais pesados com mobilidade ou alongamento; não há circuito. Um programa completo cobre ao menos agachar/unilateral, dobradiça/extensão de quadril, empurrar, puxar e tronco. Uma rotina só com flexões e agachamentos é incompleta.
 
 ## 3. Fases (12 semanas)
 
 | Fase | Força | Caminhada | Tempo/dia |
 |---|---|---|---|
-| 1 — Semanas 1–2 | 1 a 2 séries, segunda (A) e quinta (B); 1 série já é um começo válido | 10 a 25min conforme a ficha; domingo opcional | 20 a 45min |
+| 1 — Semanas 1–2 | 1 a 2 séries, segunda (A) e quinta (B); no sábado (C), 1 série de cada; 1 série já é um começo válido | 10 a 25min conforme a ficha; domingo opcional | 20 a 45min |
 | 2 — Semanas 3–4 | 2 séries conforme tolerância | 20 a 25min em 5 a 6 dias | 30 a 50min |
-| 3 — Semanas 5–8 | 2 séries; 10 a 12 repetições quando o topo da faixa sair bem em 2 sessões; terceira sessão opcional só se recuperado | 25 a 30min em 5 dias; sábado com intervalos moderados opcionais | até 50 a 55min |
-| 4 — Semanas 9–12 | 2 a 3 séries, A/B em dias não consecutivos; uma variável por vez | até 150min moderados/semana (ex.: 30min × 5) | até 60min |
+| 3 — Semanas 5–8 | 2 séries; 10 a 12 repetições quando o topo da faixa sair bem em 2 sessões; no sábado (C), 2 séries só se recuperado | 25 a 30min em 5 dias; sábado com intervalos moderados opcionais | até 50 a 55min |
+| 4 — Semanas 9–12 | 2 a 3 séries, A, B e C em dias não seguidos (seg, qui, sáb); uma variável por vez | até 150min moderados/semana (ex.: 30min × 5) | até 60min |
 
-**Semana cumprida:** 2 dias de força concluídos (pelo menos 5 itens cada) e 3 ou mais caminhadas. A fase muda pelas semanas cumpridas, não pelo calendário (0, 2, 4 e 8 semanas cumpridas). Com dor ou cansaço fora do normal, segure a fase.
+**Semana cumprida:** 2 dos 3 dias de força concluídos (pelo menos 5 itens cada) e 3 ou mais caminhadas. A fase muda pelas semanas cumpridas, não pelo calendário (0, 2, 4 e 8 semanas cumpridas). Com dor ou cansaço fora do normal, segure a fase.
 
 ## 4. Regras de progressão
 

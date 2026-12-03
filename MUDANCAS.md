@@ -28,15 +28,19 @@ equilíbrio, e o sábado "Resistência" era só caminhada e alongamento.
 | Qua | gato-vaca, criança, respiração (3) | **Controle e equilíbrio (leve)** — gato-vaca, tornozelo, **apoio em uma perna**, dead bug (vindo da quinta), elevação de panturrilha (vinda da quinta), respiração | 6 |
 | Qui — Força B | 8 itens | dividido, desenvolvimento, dobradiça, remada, prancha lateral, respiração (igual ao modelo B do relatório) | 6 |
 | Sex | igual à terça | **Mobilidade: coluna e ombros** — gato-vaca, **rotação torácica (livro aberto)**, **deslizamento na parede**, quadril, criança, respiração | 6 |
-| Sáb | caminhada + 5 itens | **circuito de resistência** (6 a 8 estações de 30s, esforço 5–6/10) + gato-vaca, quadril, borboleta, panturrilha, respiração | 6 |
+| Sáb | caminhada + 5 itens | **Força C (corpo inteiro)** — gato-vaca, **sentar e levantar**, **flexão na parede**, **elevação pélvica**, **prancha lateral**, quadril, respiração | 7 |
 | Dom | — | sem mudança | 2 |
 
-- A força pesada continua em dias não seguidos (segunda e quinta). A quarta usa só carga baixa (dead bug,
-  panturrilha, equilíbrio), para não atrapalhar a Força B.
+- A força fica em dias não seguidos: segunda (A), quinta (B) e sábado (C), com pelo menos 48h entre eles. A quarta
+  usa só carga baixa (dead bug, panturrilha, equilíbrio), para não atrapalhar a Força B.
+- O sábado mistura exercícios isolados mais pesados (os básicos da Força A e a prancha lateral da B) com o gato-vaca
+  no início e o alongamento no fim. Assim, agachar, empurrar, extensão de quadril, puxar e prancha lateral aparecem
+  2 vezes por semana. Nas semanas 1 a 4, 1 série de cada basta. O sábado conta como dia de força: a semana está
+  cumprida com 2 dos 3 dias de força.
+- O circuito de resistência (várias estações seguidas) foi retirado: era muita coisa de uma vez e fugia do padrão
+  dos outros dias. A caminhada de sábado mantém os intervalos moderados opcionais a partir da fase 3.
 - Os novos itens de mobilidade são **dinâmicos**, como o relatório pede na seção 4. O alongamento parado fica no fim
-  dos dias de mobilidade e resistência.
-- O circuito segue a seção 5. As doses sobem por fase: de 1 volta opcional até 2 a 3 voltas. Da fase 4 em diante, há
-  "intervalos vigorosos" opcionais, só para quem já se adaptou.
+  dos dias de mobilidade e do sábado.
 - Novos níveis: apoio sem a mão, caminhada calcanhar-ponta, alcance em uma perna, flexão plus na parede e rotação
   externa com elástico (sem ancoragem).
 - A tabela da semana fica na `BASE_CONHECIMENTO.md` (a caixa no manual foi retirada).
@@ -94,8 +98,6 @@ commit `38c5683`).
   panturrilha, apoio em uma perna, tornozelo na parede (terça e quarta), deslizamento na parede e rotação torácica.
   Seguem o padrão das antigas: animação de 72 quadros, quadro parado "Início / Ponto final" ao tocar, e versão parada
   para quem pede menos movimento.
-- **Circuito de sábado:** em vez de uma animação, uma grade com as estações. As que já têm animação (sentar e
-  levantar, flexão, remada, avanço) mostram o quadro "Início / Ponto final". As demais aparecem só como texto.
 - Cada cartão novo ganhou a legenda de cores e a lista "Músculos destacados na animação", iguais ao que a animação
   pinta.
 - **Diferenças em relação ao briefing:** o desenvolvimento usa um halter leve. O apoio em uma perna usa a ponta dos
@@ -107,7 +109,7 @@ commit `38c5683`).
 
 - O progresso fica em `manual-anatomico-v2:dados`. Na primeira abertura, ele copia o do original, só lendo.
   Depois disso, os dois não se misturam, e o original nunca é alterado.
-- Os dados do app (JSON) ganharam `split`, `press`, `hinge`, `lateral`, `calfraise`, `tornozelo`, `equilibrio`, `toracica`, `ombro`, `circuito`, `padroes`,
+- Os dados do app (JSON) ganharam `split`, `press`, `hinge`, `lateral`, `calfraise`, `tornozelo`, `equilibrio`, `toracica`, `ombro`, `padroes`,
   `sessoes_topo_para_sugerir` e `caminhada_por_fase.sabado`.
 - Atenção: no site publicado, o service worker (`sw.js`) responde toda navegação com `index.html`. Por isso, para
   comparar, abra o arquivo direto, sem passar pelo app instalado.
